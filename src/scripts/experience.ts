@@ -96,6 +96,12 @@ export function initExperience() {
       if (!box) return;
       e.preventDefault();
       setOpen(box, !box.checked);
+      // A mouse or touch click focuses the title label; Chrome would then show its
+      // focus ring on the next key press. Drop that focus (keyboard toggles go through
+      // keydown below and keep theirs). The Tab position stays where the click was.
+      if (e.detail > 0 && document.activeElement instanceof HTMLElement && jr.contains(document.activeElement)) {
+        document.activeElement.blur();
+      }
       return;
     }
     // A closed role row opens its company from anywhere inside it (blank space, gaps).
