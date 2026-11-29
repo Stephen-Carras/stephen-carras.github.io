@@ -627,9 +627,10 @@
          Anchor links land there, already latched.
        - About, Experience, How I work and Beyond work have their own entrances over a
          photo (below).
-       - Expertise & Tools is at least 130svh tall, so Experience never peeks in below
-         it while collapsed. Contact is at least 100svh so the page can scroll far
-         enough for its fade to finish, even on very tall screens. */
+       - Expertise & Tools sizes to its content (no minimum height), so it is compact
+         while collapsed and grows when "Show all" opens. Contact is at least 100svh so
+         the page can scroll far enough for its fade to finish, even on very tall
+         screens. */
     :root {
       --band: 20svh;
       --runway: 12svh;
@@ -648,10 +649,6 @@
     section#recommendations,
     section#contact {
       view-timeline: --sec block;
-    }
-    section#focus {
-      box-sizing: border-box;
-      min-height: 130svh;
     }
     section#contact {
       box-sizing: border-box;
