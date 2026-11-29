@@ -1,6 +1,8 @@
 # Experience, newest company first; roles inside each company newest first.
 # Dates are YYYY-MM. `end: null` means Present. Durations and company tenure are computed, never typed.
-# Every role is full-time. Inside an expanded role: summary paragraph (with optional bold lead), bullets, skills.
+# Every role is full-time. Inside an expanded role, in order: pills, Key accomplishments
+# (`bullets`; **…** marks a metric shown semi-bold), Role Overview (`lead` + `summary`,
+# then `overviewBullets`), Skills.
 #
 # Pills: kind is one of
 #   neutral  - status pill (e.g. "Company shut down")
@@ -20,8 +22,9 @@
       lead: "Subsidiary Strategy & Risk Lead:"
       summary: Created as the prior role’s scope expanded; serve as the primary point of contact for technology strategy and governance across Boeing Commercial Airplanes’ subsidiaries, reporting status directly to the VP-level business partner and organizational directors.
       bullets:
-        - Partner with cross-functional leaders to shape $30M in capital funding for multi-subsidiary analytics and monitoring platforms, aligning technical requirements with long-range capital allocation priorities.
-        - Translate subsidiary risk and asset data into VP briefings that reach Boeing’s CIO, CEO, and Board, providing the analysis executives used to prioritize remediations in the long-range business plan.
+        - Partner with cross-functional leaders to shape **$30M** in capital funding for multi-subsidiary analytics and monitoring platforms, aligning technical requirements with long-range capital allocation priorities.
+        - Align 7 cross-functional teams across a 22-milestone multi-year transformation roadmap, keeping enterprise technology and governance deliverables on schedule.
+        - Translate subsidiary risk and asset data into VP briefings that reach Boeing’s CIO, CEO, and Board, providing the analysis executives used to prioritize **$5M** in remediation in the long-range business plan.
         - Shape IT, security, and digital-transformation roadmaps for subsidiaries on 2 continents, including Boeing Composites Malaysia and Spirit AeroSystems.
       skills: [Strategic Leadership, Business Strategy, Executive Reporting, Strategy, Amazon Kiro, Tableau, Dashboards, Business Operations, Strategic Planning, Generative AI]
 
@@ -33,10 +36,19 @@
       workplace: On-site
       lead: "Dual-Scope Business Partner (Subsidiaries & Manufacturing):"
       summary: Led technology strategy and risk governance across Boeing Commercial Airplanes’ subsidiaries, briefing VPs on enterprise risk, while directing operational technology and execution for 3 high-rate manufacturing facilities.
+      overviewBullets:
+        - Acted as the link between fabrication operations leaders and IT, turning production needs into technology requirements and priorities.
+        - Managed IT demand and the project roadmap for the facilities, ranking requests by budget and impact on production.
+        - Built business cases and risk assessments for infrastructure and capital requests.
+        - Coordinated network, infrastructure, and application teams on upgrades, outages, and changes so production kept running.
+        - Tracked IT spend, vendors, and project status, and reported progress to facility and division leadership.
+        - Monitored technology and cybersecurity risk across the facilities and briefed leaders on it.
       bullets:
-        - Delivering a $3.46M network modernization on budget across 1.5M square feet of factory and office space, the division’s largest recent infrastructure investment.
-        - Drafted a joint-venture operating framework using generative AI that earned Legal approval as the company standard, saving ~$35K in labor for a 12-person audit committee.
-        - Oversaw IT governance and operational continuity for 3 manufacturing facilities where 2,000+ workers produce wing and stabilizer components for a $41B business unit.
+        - Built an AI-assisted business case and risk assessment to guide capital budgeting decisions, securing **$1.3M** out of a **$10M** shared budget for a manufacturing facility upgrade over competing enterprise priorities.
+        - Delivered a **$3.46M** network modernization 1 year ahead of schedule and on budget across **1.5M** square feet of factory and office space, the division’s largest recent infrastructure investment.
+        - Drafted a joint-venture operating framework using generative AI that earned Legal approval as the company standard, saving ~**$35K** in labor for a 12-person audit committee.
+        - Built AI-assisted workflows with Amazon Kiro that save me ~4 hours a week (~200 hours a year).
+        - Oversaw IT governance and operational continuity for 3 manufacturing facilities where 2,000+ workers produce wing and stabilizer components for a **$41B** business unit.
         - Completed a factory WiFi infrastructure upgrade in 37 days by orchestrating rapid cross-functional execution across network, cabling, and fabrication teams, maintaining CEO-mandated production rate targets.
       skills: [Business Operations, Business Strategy, Strategic Leadership, Cross-functional Team Leadership, Strategic Planning, Executive Reporting, Generative AI, Amazon Kiro, Tableau, Dashboards, Strategy]
 
@@ -47,9 +59,16 @@
       location: Seattle, Washington, United States
       workplace: Hybrid
       summary: Directed enterprise compliance, portfolio governance, and cross-functional delivery across 59 complex engineering and supply chain programs.
+      overviewBullets:
+        - Owned the security posture of assigned information systems, keeping their system security documentation current.
+        - Applied and assessed NIST SP 800-171 controls to keep systems aligned with DFARS and CMMC requirements.
+        - Tracked vulnerabilities and plans of action and milestones (POA&Ms) to closure with system owners and engineering teams.
+        - Reviewed system and configuration changes for security impact before they were approved.
+        - Investigated and reported security incidents and policy violations through the required channels.
+        - Briefed system administrators and users on their security responsibilities and kept access and training records current.
       bullets:
         - Directed DFARS, CMMC, and NIST SP 800-171 compliance across 59 programs, protecting contract eligibility and closing critical audit gaps up to 3 months ahead of schedule.
-        - Mentored and led a team of 5, standardizing execution frameworks and delivery playbooks that reduced program delivery timelines by 20% across all initiatives.
+        - Mentored and led a team of 5, standardizing execution frameworks and delivery playbooks that reduced program delivery timelines by **20%** across all initiatives.
         - Drove multi-stakeholder risk alignment across cybersecurity, engineering, and supply chain programs supporting Air Force One (VC-25B) and other high-criticality defense platforms.
         - Modernized compliance reporting by integrating real-time metrics dashboards, improving executive visibility for 20+ stakeholders and accelerating decision cycles across the Northwest portfolio.
       skills: [Cross-functional Team Leadership, Strategic Leadership, Business Operations, Strategic Planning, Executive Reporting, Dashboards, Strategy, Generative AI]
@@ -59,17 +78,23 @@
   logo: logo-tmobile.png
   roles:
     - id: tmo
-      title: Engineer, Cybersecurity
+      title: Engineer, Cybersecurity | Strategy & Transformation Lead
       start: 2020-06
       end: 2023-11
       location: Bellevue, Washington, United States
       workplace: Hybrid
-      summary: Worked within T-Mobile’s Enterprise Strategy & Transformation group, consolidating vendor contracts, standardizing reporting across business units, and building the frameworks and analysis behind capital allocation and enterprise deployment decisions.
+      summary: Worked within T-Mobile’s Technology Security Data & Operations (TSD&O) group, handling cybersecurity engineering tasks related to merger with Sprint.
+      overviewBullets:
+        - Triaged security alerts and vulnerabilities across enterprise systems and worked with system owners to get fixes prioritized and closed.
+        - Kept asset inventories and ownership records accurate so patching and decommissioning could be tracked.
+        - Reviewed network and system configurations against security standards as Sprint environments were brought into T-Mobile’s.
+        - Partnered with infrastructure, network, and application teams to align security requirements across both companies.
+        - Documented findings, tracked remediation progress, and reported status to leadership.
       bullets:
-        - Led end-to-end data migration for 4 teams onto hardened internal hosting platforms, designing and implementing granular Identity and Access Management (IAM) governance policies that strengthened data security posture and ensured audit readiness.
-        - Traced owners for 45K of 150K unassigned assets in ServiceNow, cutting the unknown-owner backlog by 30% and putting 39K of them back under active patching and decommissioning.
-        - Designed investment frameworks and portfolio dashboards that sped executive decisions on capital allocation and organizational design by 20%.
-        - Built the analysis behind $4M in enterprise deployment decisions, informing T-Mobile’s competitive positioning.
+        - Consolidated overlapping vendor contracts and standardized reporting across business units, generating **$3.5M** in recurring annual savings with AI-assisted processes.
+        - Traced owners for **45K of 150K** unassigned assets in ServiceNow, cutting the unknown-owner backlog by **30%** and putting **39K** of them back under active patching and decommissioning.
+        - Designed investment frameworks and portfolio dashboards that sped executive decisions on capital allocation and organizational design by **20%**.
+        - Built the analysis behind **$4M** in enterprise deployment decisions, informing T-Mobile’s competitive positioning.
       skills: [Cybersecurity Engineering, Engineering, Cross-functional Team Leadership, Strategic Planning, Dashboards, Tableau, Generative AI]
 
 - id: inductev
@@ -88,12 +113,19 @@
       location: Renton, Washington, United States
       workplace: Remote
       summary: Served as strategy lead reporting directly to the CEO for a 98-person Series C wireless EV charging company (formerly Momentum Dynamics; ~$300M valuation, later acquired).
+      overviewBullets:
+        - Owned the annual plan and quarterly company goals, and tracked progress against them with every team.
+        - Prepared board materials and strategy inputs for the CEO, including the Series C pitch.
+        - Ran market and competitor research to set go-to-market priorities.
+        - Managed the annual operating budget and headcount planning.
+        - Built financial models and dashboards to track performance and report results to the CEO.
+        - Ran the operating rhythm across operations and business development, clearing blockers so teams could hit their goals.
       bullets:
-        - Led a 5-person team across operations and business development, unlocking $13.4M in new revenue potential within 8 months.
-        - Owned a $570K annual operating budget, strategically allocating funds across headcount and software tools to support company-wide scaling.
+        - Led a 5-person team across operations and business development, unlocking **$13.4M** in new revenue potential within 8 months.
+        - Owned a **$570K** annual operating budget, strategically allocating funds across headcount and software tools to support company-wide scaling.
         - Reported directly to the CEO as strategy lead for a 98-person company, owning the annual plan, board materials, and the quarterly goals every team worked toward.
-        - Secured 2 non-dilutive grants and wrote the winning applications, bringing in $1.2M without giving up equity.
-        - Sized the ~$25B global electric bus market and competitive landscape, then refocused sales on the North American and European transit segments, shaping the Series C pitch.
+        - Secured 2 non-dilutive grants and wrote the winning applications, bringing in **$1.2M** without giving up equity.
+        - Sized the ~**$25B** global electric bus market and competitive landscape, then refocused sales on the North American and European transit segments, shaping the Series C pitch.
       skills: [Strategic Leadership, Business Strategy, Go-to-Market Strategy, Business Operations, Cross-functional Team Leadership, Strategic Planning, Executive Reporting, Financial Modeling, Budgeting, Startups, Startup Environments, Product Strategy, Strategy, Tableau, Dashboards]
 
 - id: ftse-russell
@@ -107,11 +139,23 @@
       location: Seattle, Washington, United States
       workplace: On-site
       summary: Conducted fundamental financial and governance analysis across 430 publicly traded companies (10-K and DEF-14A filings) to support index construction and rebalancing for institutional benchmarks.
+      overviewBullets:
+        - Pulled and read company filings to keep the data behind the indexes accurate and up to date.
+        - Maintained spreadsheets of company ownership, share counts, and governance details for the index team.
+        - Answered questions from index analysts on how specific companies should be treated.
+      bullets:
+        - Analyzed **430** publicly traded companies using 10-K and DEF 14A filings to support index construction and rebalancing for institutional benchmarks.
+        - Identified free float for each company by reading ownership disclosures and separating shares held by insiders and strategic holders from shares available to public investors.
+        - Reviewed governance disclosures, including share classes and voting rights, that affect a company’s eligibility and weighting in an index.
+        - Checked company data against the original filings and flagged discrepancies before they reached index calculations.
+        - Prepared research ahead of each rebalancing so index decisions rested on current, documented data.
+      skills: [Financial Filings, Financial Analysis, Equity Research, Index Construction, Excel, Data Analysis, Corporate Governance, Fundamental Analysis]
 
 - id: atlantian-labs
   name: Atlantian Labs
   initials: AL
   pills:
+    - { label: Bootstrapped, kind: neutral }
     - { label: Company shut down, kind: neutral }
   roles:
     - id: atlantian
@@ -120,9 +164,19 @@
       end: 2017-02
       location: Seattle, Washington, United States
       workplace: Hybrid
-      summary: Member of a 3-person founding team owning product strategy, market validation, and go-to-market execution from concept through customer testing; exercised disciplined capital stewardship by winding down operations when early metrics showed slow adoption.
+      summary: Member of the 3-person founding team of a bootstrapped startup, owning product strategy, market validation, and go-to-market execution from concept through customer testing; exercised disciplined capital stewardship by winding down operations when early metrics showed slow adoption.
+      overviewBullets:
+        - Talked with prospective customers to understand their problems and test the product idea.
+        - Worked day to day with the other two founders across product, engineering, and business decisions.
+        - Decided with the team what to build next, balancing customer feedback against limited time and money.
+        - Tracked adoption metrics in dashboards to see whether the product was gaining traction.
       bullets:
         - Co-led the founding team, owning go-to-market and product strategy from concept through early customer testing.
+        - Defined the product strategy and roadmap, taking the idea from concept to a version customers could test.
+        - Ran customer testing to validate demand, and used the results to decide whether to keep going.
+        - Turned customer feedback into product changes, working with teammates on design and engineering.
+        - Built the financial model and budget for a bootstrapped company, tracking spend to make limited funds last.
+        - Set the go-to-market plan, including target customers and how to reach them.
         - Made the call to wind down after testing showed slow adoption, preserving founder capital.
       skills: [Product Strategy, Go-to-Market Strategy, Strategic Leadership, Business Strategy, Early-Stage Startups, Startups, Startup Environments, Product Development, Product Innovation, Cross-functional Team Leadership, Business Operations, Strategic Planning, Financial Modeling, Budgeting, Executive Reporting, UI/UX Design, Engineering, Strategy, Dashboards, Tableau]
 
@@ -137,7 +191,16 @@
       location: Baltimore, Maryland, United States
       workplace: On-site
       summary: Directed go-to-market strategy, site selection analysis, and commercial execution for Compressed Natural Gas (CNG) fueling infrastructure across the Midwest and Southern U.S.
+      overviewBullets:
+        - Researched markets, customers, and competitors to size the CNG fueling opportunity.
+        - Tracked program milestones and status across teams and reported progress to leadership.
+        - Worked with commercial, engineering, and finance teams on site and customer decisions.
       skills: [Business Strategy, Strategic Leadership, Business Operations, Strategic Planning, Cross-functional Team Leadership, Financial Modeling, Strategy, Dashboards, Tableau]
+      bullets:
+        - Built the go-to-market strategy for CNG fueling infrastructure across the Midwest and Southern U.S.
+        - Analyzed potential fueling sites to decide which locations were worth pursuing.
+        - Built financial models to test the economics behind site and customer decisions.
+        - Coordinated teams across the company to carry the plan into commercial execution.
 
 - id: momentum-dynamics
   name: Momentum Dynamics
@@ -148,11 +211,28 @@
       start: 2013-08
       end: 2015-05
       summary: Partnered directly with the CEO at a startup to analyze the emerging EV market, competitive landscape, and commercialization pathways, shaping the company's early strategic vision.
+      overviewBullets:
+        - Researched EV adoption trends, competitors, and potential customers and partners.
+        - Turned research into briefings and recommendations the CEO could act on.
+        - Worked with the engineering and business teams to keep strategy grounded in what the product could do.
       skills: [Business Strategy, Strategic Leadership, Product Strategy, Financial Modeling, Research, Strategy, Dashboards]
+      bullets:
+        - Analyzed the emerging EV market and competitive landscape for the CEO, helping shape the company’s early strategic vision.
+        - Evaluated commercialization pathways for wireless EV charging to help decide where to focus first.
+        - Built financial models to size market opportunities and compare commercialization options.
+        - Presented findings and recommendations directly to the CEO.
 
     - id: mom2
       title: Junior Engineer, Circuit Boards & Hardware
       start: 2011-06
       end: 2013-08
       summary: Early employee (#1–10) working alongside the Head Electrical Engineer to design, solder, and prototype PCB boards for first-generation wireless EV charging systems.
+      overviewBullets:
+        - Assembled, tested, and debugged prototype boards in the lab.
+        - Documented designs and test results for the engineering team.
+        - Supported design revisions as the product moved from prototype toward its first systems.
       skills: [Electrical Engineering, Hardware Engineering, Engineering, Early-Stage Startups, Startups, Startup Environments, Product Development, Product Innovation]
+      bullets:
+        - Joined as one of the company’s first ten employees and helped build its first-generation wireless EV charging hardware.
+        - Designed circuit boards with the Head Electrical Engineer for the first-generation charging systems.
+        - Soldered and assembled prototype boards by hand for the team to test.

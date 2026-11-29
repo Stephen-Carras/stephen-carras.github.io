@@ -51,8 +51,8 @@ Every role shows three lines under its title:
 3. `{City, State, Country} · {On-site | Hybrid | Remote}` (a role may have only a country, or no location line)
 Every company header (left column) shows `Full-time · {total tenure}`, computed from the earliest start to the latest end (or today). Status pills (shown when the company is open):
 - InductEV: grey-blue "Company acquired", then an amber link pill "TIME Best Inventions 2024 ↗" to https://time.com/collections/best-inventions-2024/7094804/inductev-wireless-charging-network/ (opens in a new tab, screen-reader text says so).
-- Atlantian Labs (formerly shown as "Stealth Startup"): pill "Company shut down", and an "AL" initials tile in place of a logo.
-Inside an expanded role, in this order: pills ("Most recent" on the current role, dates, Full-time, short location), Role Overview paragraph, Key accomplishments bullets, Skills pills. No per-role toggles. The bullets for Boeing (3 roles), T-Mobile, InductEV Senior Manager, FTSE Russell and Atlantian Labs are Stephen's resume bullets word for word. Roles not on the resume (Constellation Energy, the two early Momentum Dynamics roles) keep their existing text.
+- Atlantian Labs (formerly shown as "Stealth Startup"): pills "Bootstrapped" then "Company shut down", and an "AL" initials tile in place of a logo.
+Inside an expanded role, in this order: pills ("Most recent" on the current role, dates, Full-time, short location), Key accomplishments bullets (16px, metrics semi-bold: `**…**` in `roles.yaml`), Role Overview (the sentence, then its `overviewBullets`), Skills pills. No per-role toggles. All Experience text (titles, accomplishments, overviews, overview bullets, skills, header pills) matches the approved design mock word for word (published design, 2026-11-29); dates, durations and locations come from `roles.yaml`.
 
 ## Search (built, must be ported)
 A full-screen search overlay opened by the nav button, ⌘/Ctrl+K, or `/`. Esc closes. Behavior:
@@ -144,6 +144,9 @@ GitHub Pages cannot set custom response headers (HSTS preload, `frame-ancestors`
 - Page title "Stephen Carras | AI, Strategy & Operations"; `og:title` and `twitter:title` equal it. Meta description (147 characters): "Stephen Carras works across AI, strategy, operations, engineering and security, and builds AI workflows used by teams and executives. Seattle area." One-sentence summary (JSON-LD `description`, `og:description`, `twitter:description`): the same sentence ending "Based in the Seattle area."
 - Use the approved strings exactly; no present-tense ownership claims ("I lead", "I own", "I run") unless Stephen approves them.
 - Left unchanged in #53, pending Stephen's wording: the Contact intro (still names Chief of Staff), the How I work lead ("data-driven"), the last About paragraph ("turning ideas into execution"), the OG image alt text (matches the text in `og-image.png`), and the JSON-LD `jobTitle` ("Strategy & Operations Leader").
+
+## Decisions made with Stephen (2026-11-29)
+- Experience text is taken from the published design mock (the `docs/design-ref/` content file was never committed). Key accomplishments now come before Role Overview, most roles gained overview bullets, T-Mobile's overview is the TSD&O sentence, and Atlantian Labs has a "Bootstrapped" pill.
 
 ## Decisions made with Stephen (2026-11-28)
 - Experience rebuilt as a company accordion from the Claude Design mock (Main.dc.html in the published design). InductEV shows one role: the Strategic Advisor role is removed. FTSE Russell has no Key accomplishments and no "An LSEG Business" pill. No per-role "Key impact +" buttons, no duplicate tenure pill, no role-count pills.

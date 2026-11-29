@@ -120,7 +120,11 @@ const role = z.object({
   location: text.optional(),
   workplace: z.enum(['On-site', 'Hybrid', 'Remote']).optional(),
   lead: text.optional(),
+  /** Role Overview sentence (after the optional lead). */
   summary: text,
+  /** Role Overview bullets, under the sentence. */
+  overviewBullets: z.array(text).optional(),
+  /** Key accomplishments. **…** marks a metric shown semi-bold. */
   bullets: z.array(text).optional(),
   skills: z.array(text).optional(),
 });
