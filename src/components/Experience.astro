@@ -101,8 +101,8 @@ import SectionBackground from './SectionBackground.astro';
                     {FT + duration(span.start, span.end)}
                   </div>
                   <label class="jr-hx jr-btn" tabindex="0" {...tog}>
-                    <span class="jr-k1">Expand all roles +</span>
-                    <span class="jr-k2">Hide roles −</span>
+                    <span class="jr-k1">{co.roles.length === 1 ? 'Expand role +' : 'Expand all roles +'}</span>
+                    <span class="jr-k2">{co.roles.length === 1 ? 'Hide role −' : 'Hide roles −'}</span>
                     <span class="sr-only"> at {co.name}</span>
                   </label>
                   {co.pills?.length ? (
