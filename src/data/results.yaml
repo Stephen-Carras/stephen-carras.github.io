@@ -16,6 +16,6 @@
   source: Boeing
 
 - id: assets
-  value: 150K
-  label: Unassigned assets traced; unknown-owner backlog cut 30%
+  value: "45,000"
+  label: Unassigned assets traced to owners with automated tools; unknown-owner backlog cut 30%
   source: T-Mobile
