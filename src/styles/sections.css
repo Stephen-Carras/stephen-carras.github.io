@@ -600,7 +600,7 @@ details:not([open]) > summary.aboutrole .ab-o {
    shadow, accent brightening) is a --wv* token from global.css, set per theme.
    Two blocks: .bstage (the title, in How I work also the lead) a quarter screen down,
    and .bbody (the rest) right beneath it. In dark mode the accent and focus ring are
-   the dark-theme blue and the accent text (Key impact +, Company acquired) is
+   the dark-theme blue and the accent text (Expand all roles +, Company acquired) is
    brightened, so it reads on the dark photo. */
 @media screen {
   .sec.wave {
@@ -670,12 +670,11 @@ details:not([open]) > summary.aboutrole .ab-o {
   .wave .bbody {
     padding-bottom: 112px;
   }
-  #about .bbody > .about,
-  #how .bbody > .how-grid {
+  #about .bbody > .about {
     margin-top: 56px;
   }
-  #experience .bbody > .rows {
-    margin-top: 40px;
+  #how .bbody > .hw-l {
+    margin-top: 72px;
   }
   .wave h2,
   .wave h3,
@@ -685,7 +684,8 @@ details:not([open]) > summary.aboutrole .ab-o {
     text-shadow: var(--wvts);
   }
   .wave summary.aboutrole,
-  .wave .pill-acq {
+  .wave .jr-btn,
+  .wave .jr-pa {
     filter: var(--wvacc);
   }
 }
@@ -820,7 +820,7 @@ details:not([open]) > summary.aboutrole .ab-o {
   }
 }
 
-/* ---- Experience and Education rows -------------------------------------- */
+/* ---- Education rows (the .logo tiles are shared with Experience) ------- */
 .rows {
   margin-top: 48px;
   border-bottom: 1px solid var(--hair);
@@ -907,26 +907,6 @@ details:not([open]) > summary.aboutrole .ab-o {
   letter-spacing: -0.02em;
   color: var(--t0);
 }
-.co-meta {
-  margin-top: 6px;
-  font-size: 15px;
-  line-height: 1.5;
-  color: var(--t3);
-}
-.pill-tag {
-  display: inline-block;
-  margin-top: 10px;
-  padding: 4px 12px;
-  border-radius: 999px;
-  font-size: 13px;
-  font-weight: 500;
-  background: var(--cardw);
-  color: var(--t3);
-}
-.pill-acq {
-  background: var(--accbg);
-  color: var(--accent);
-}
 .pill-award {
   display: inline-flex;
   align-items: center;
@@ -964,14 +944,6 @@ details:not([open]) > summary.aboutrole .ab-o {
   flex: 2 1 480px;
   min-width: 0;
 }
-.role {
-  padding: 0 0 28px;
-  scroll-margin-top: 72px;
-}
-.role + .role {
-  padding: 28px 0;
-  border-top: 1px solid var(--hair2);
-}
 .role-t {
   margin: 0;
   font-size: 21px;
@@ -980,74 +952,8 @@ details:not([open]) > summary.aboutrole .ab-o {
   letter-spacing: -0.01em;
   color: var(--t0);
 }
-.role-m {
-  margin-top: 2px;
-  font-size: 15px;
-  line-height: 1.5;
-  color: var(--t3);
-}
-.role-dur {
-  margin-top: 6px;
-}
-.role-loc {
-  margin-top: 2px;
-  font-size: 15px;
-  line-height: 1.5;
-  color: var(--m);
-}
-.role details,
 .degree details {
   margin-top: 8px;
-}
-.role-body {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  margin-top: 8px;
-}
-.role-body p {
-  margin: 0;
-  font-size: 17px;
-  line-height: 1.6;
-  color: var(--t2);
-}
-.role-body strong {
-  font-weight: 600;
-  color: var(--t1);
-}
-.role-body ul {
-  margin: 0;
-  padding-left: 20px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  font-size: 17px;
-  line-height: 1.6;
-  color: var(--t2);
-}
-.skills {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-.skills-h {
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--t3);
-}
-.skills-l {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-.skills-l span {
-  padding: 6px 12px;
-  border-radius: 999px;
-  background: var(--cardw);
-  font-size: 13px;
-  line-height: 1.3;
-  letter-spacing: -0.005em;
-  color: var(--t2);
 }
 
 /* Education degrees */
@@ -1083,6 +989,437 @@ details:not([open]) > summary.aboutrole .ab-o {
   line-height: 1.3;
   letter-spacing: -0.01em;
   color: var(--t2);
+}
+
+/* ---- Experience accordion (#experience) ---------------------------------- */
+/* One hidden checkbox per company (input.jr-in, jr-0..jr-9) before .jr-list holds the
+   open state; "#jr-N:checked ~ .jr-list > .jr-gN" is that company open. Several can be
+   open at once. Closed, a role card is its title and meta lines; open, the card gains
+   padding, a tint and an inset border, the meta lines collapse (grid rows 1fr to 0fr)
+   and the pills, body and company status pills grow in (0fr to 1fr). The transitions
+   and the stagger live in motion.css (no-preference only), so reduced motion toggles
+   instantly. Collapsed parts are visibility: hidden, so nothing inside them (the TIME
+   link) is focusable or read out while closed. */
+.jr-intro {
+  margin: 40px 0 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--m);
+}
+/* Focus never lands here (tabindex -1, and label clicks are handled in script), but if
+   a browser focuses it anyway, fixed at the viewport's corner means it can't scroll. */
+.jr-in {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.jr-list {
+  margin-top: 32px;
+}
+.jr-g {
+  display: grid;
+  grid-template-columns: 35.5% minmax(0, 1fr);
+  align-items: start;
+  padding: 56px 0 52px;
+  border-top: 1px solid var(--hair);
+  scroll-margin-top: 60px;
+}
+.jr-g:last-child {
+  border-bottom: 1px solid var(--hair);
+}
+.jr-gl {
+  min-width: 0;
+  padding-right: 32px;
+}
+.jr-hx {
+  cursor: pointer;
+}
+.jr-hx:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+.jr-lg {
+  display: inline-block;
+  line-height: 0;
+}
+.jr .logo {
+  width: 54px;
+  height: 54px;
+  box-sizing: border-box;
+}
+.jr .logo-initials {
+  background: #2c2c2e;
+  color: #ffffff;
+  font-size: 18px;
+}
+.jr-cn {
+  margin: 22px 0 0;
+  font-size: clamp(22px, 2.2vw, 28px);
+  line-height: 1.15;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--t0);
+}
+.jr-cn .jr-hx {
+  display: inline-block;
+}
+.jr-ct {
+  margin-top: 10px;
+  font-size: 16px;
+  line-height: 1.4;
+  color: var(--t3);
+}
+.jr-btn {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 18px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 38%, transparent);
+}
+.jr-btn.jr-hx:focus-visible {
+  border-radius: 999px;
+}
+.jr-k2 {
+  display: none;
+}
+.jr-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.jr-hp .jr-pills {
+  padding-top: 18px;
+}
+.jr-pl .jr-pills {
+  padding: 2px 0 4px;
+}
+.jr-pill {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  line-height: 1.3;
+  font-weight: 500;
+  background: color-mix(in srgb, color-mix(in srgb, var(--t0) 16%, var(--bg)) 75%, transparent);
+  color: var(--m);
+  box-shadow: inset 0 0 0 1px var(--hair);
+}
+.jr-pa {
+  font-weight: 600;
+  background: color-mix(in srgb, color-mix(in srgb, var(--accent) 30%, var(--bg)) 75%, transparent);
+  color: var(--accent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 40%, transparent);
+}
+.jr-hp .pill-award {
+  margin-top: 0;
+  padding: 5px 12px;
+}
+.jr-rr {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.jr-rb {
+  position: relative;
+  box-sizing: border-box;
+  margin: 0 0 38px;
+  padding: 0 0 38px;
+  border-radius: 24px;
+  scroll-margin-top: 72px;
+}
+.jr-rb::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--hair);
+}
+.jr-rb:last-child {
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+.jr-rb:last-child::after {
+  display: none;
+}
+.jr-rn {
+  margin: 0 0 12px;
+  font-size: clamp(19px, 1.9vw, 23px);
+  line-height: 1.25;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--t0);
+}
+.jr-ml {
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--t2);
+}
+.jr-mt,
+.jr-pl,
+.jr-bd,
+.jr-hp {
+  display: grid;
+}
+.jr-mt {
+  grid-template-rows: 1fr;
+  cursor: pointer;
+}
+.jr-pl,
+.jr-bd,
+.jr-hp {
+  grid-template-rows: 0fr;
+  visibility: hidden;
+}
+.jr-pl,
+.jr-hp {
+  opacity: 0;
+}
+.jr-mt > div,
+.jr-pl > div,
+.jr-bd > div,
+.jr-hp > div {
+  min-height: 0;
+  overflow: hidden;
+}
+.jr-h {
+  margin: 22px 0 10px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--t3);
+}
+.jr-ov {
+  margin: 0 0 10px;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--m);
+}
+.jr-ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.jr-ul li {
+  position: relative;
+  margin: 0 0 10px;
+  padding-left: 18px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--t2);
+}
+.jr-ul li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 8px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.jr-bi > div + div {
+  margin-top: 22px;
+}
+.jr-bi > div + div .jr-h {
+  margin-top: 0;
+}
+@media (hover: hover) {
+  .jr-btn:hover {
+    background: color-mix(in srgb, var(--accent) 22%, transparent);
+  }
+}
+
+/* Open */
+:is(
+  #jr-0:checked ~ .jr-list > .jr-g0,
+  #jr-1:checked ~ .jr-list > .jr-g1,
+  #jr-2:checked ~ .jr-list > .jr-g2,
+  #jr-3:checked ~ .jr-list > .jr-g3,
+  #jr-4:checked ~ .jr-list > .jr-g4,
+  #jr-5:checked ~ .jr-list > .jr-g5,
+  #jr-6:checked ~ .jr-list > .jr-g6,
+  #jr-7:checked ~ .jr-list > .jr-g7,
+  #jr-8:checked ~ .jr-list > .jr-g8,
+  #jr-9:checked ~ .jr-list > .jr-g9
+) .jr-rb {
+  padding: 28px;
+  background: color-mix(in srgb, color-mix(in srgb, var(--t0) 9%, var(--bg)) 96%, transparent);
+  box-shadow: inset 0 0 0 1px var(--hair);
+}
+:is(
+  #jr-0:checked ~ .jr-list > .jr-g0,
+  #jr-1:checked ~ .jr-list > .jr-g1,
+  #jr-2:checked ~ .jr-list > .jr-g2,
+  #jr-3:checked ~ .jr-list > .jr-g3,
+  #jr-4:checked ~ .jr-list > .jr-g4,
+  #jr-5:checked ~ .jr-list > .jr-g5,
+  #jr-6:checked ~ .jr-list > .jr-g6,
+  #jr-7:checked ~ .jr-list > .jr-g7,
+  #jr-8:checked ~ .jr-list > .jr-g8,
+  #jr-9:checked ~ .jr-list > .jr-g9
+) .jr-rb:not(:last-child) {
+  margin-bottom: 16px;
+}
+:is(
+  #jr-0:checked ~ .jr-list > .jr-g0,
+  #jr-1:checked ~ .jr-list > .jr-g1,
+  #jr-2:checked ~ .jr-list > .jr-g2,
+  #jr-3:checked ~ .jr-list > .jr-g3,
+  #jr-4:checked ~ .jr-list > .jr-g4,
+  #jr-5:checked ~ .jr-list > .jr-g5,
+  #jr-6:checked ~ .jr-list > .jr-g6,
+  #jr-7:checked ~ .jr-list > .jr-g7,
+  #jr-8:checked ~ .jr-list > .jr-g8,
+  #jr-9:checked ~ .jr-list > .jr-g9
+) .jr-rb.pr {
+  background: color-mix(in srgb, var(--accent) 10%, var(--bg));
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+:is(
+  #jr-0:checked ~ .jr-list > .jr-g0,
+  #jr-1:checked ~ .jr-list > .jr-g1,
+  #jr-2:checked ~ .jr-list > .jr-g2,
+  #jr-3:checked ~ .jr-list > .jr-g3,
+  #jr-4:checked ~ .jr-list > .jr-g4,
+  #jr-5:checked ~ .jr-list > .jr-g5,
+  #jr-6:checked ~ .jr-list > .jr-g6,
+  #jr-7:checked ~ .jr-list > .jr-g7,
+  #jr-8:checked ~ .jr-list > .jr-g8,
+  #jr-9:checked ~ .jr-list > .jr-g9
+) .jr-rb::after {
+  opacity: 0;
+}
+:is(
+  #jr-0:checked ~ .jr-list > .jr-g0,
+  #jr-1:checked ~ .jr-list > .jr-g1,
+  #jr-2:checked ~ .jr-list > .jr-g2,
+  #jr-3:checked ~ .jr-list > .jr-g3,
+  #jr-4:checked ~ .jr-list > .jr-g4,
+  #jr-5:checked ~ .jr-list > .jr-g5,
+  #jr-6:checked ~ .jr-list > .jr-g6,
+  #jr-7:checked ~ .jr-list > .jr-g7,
+  #jr-8:checked ~ .jr-list > .jr-g8,
+  #jr-9:checked ~ .jr-list > .jr-g9
+) .jr-mt {
+  grid-template-rows: 0fr;
+  opacity: 0;
+  visibility: hidden;
+}
+:is(
+  #jr-0:checked ~ .jr-list > .jr-g0,
+  #jr-1:checked ~ .jr-list > .jr-g1,
+  #jr-2:checked ~ .jr-list > .jr-g2,
+  #jr-3:checked ~ .jr-list > .jr-g3,
+  #jr-4:checked ~ .jr-list > .jr-g4,
+  #jr-5:checked ~ .jr-list > .jr-g5,
+  #jr-6:checked ~ .jr-list > .jr-g6,
+  #jr-7:checked ~ .jr-list > .jr-g7,
+  #jr-8:checked ~ .jr-list > .jr-g8,
+  #jr-9:checked ~ .jr-list > .jr-g9
+) .jr-pl,
+:is(
+  #jr-0:checked ~ .jr-list > .jr-g0,
+  #jr-1:checked ~ .jr-list > .jr-g1,
+  #jr-2:checked ~ .jr-list > .jr-g2,
+  #jr-3:checked ~ .jr-list > .jr-g3,
+  #jr-4:checked ~ .jr-list > .jr-g4,
+  #jr-5:checked ~ .jr-list > .jr-g5,
+  #jr-6:checked ~ .jr-list > .jr-g6,
+  #jr-7:checked ~ .jr-list > .jr-g7,
+  #jr-8:checked ~ .jr-list > .jr-g8,
+  #jr-9:checked ~ .jr-list > .jr-g9
+) .jr-bd,
+:is(
+  #jr-0:checked ~ .jr-list > .jr-g0,
+  #jr-1:checked ~ .jr-list > .jr-g1,
+  #jr-2:checked ~ .jr-list > .jr-g2,
+  #jr-3:checked ~ .jr-list > .jr-g3,
+  #jr-4:checked ~ .jr-list > .jr-g4,
+  #jr-5:checked ~ .jr-list > .jr-g5,
+  #jr-6:checked ~ .jr-list > .jr-g6,
+  #jr-7:checked ~ .jr-list > .jr-g7,
+  #jr-8:checked ~ .jr-list > .jr-g8,
+  #jr-9:checked ~ .jr-list > .jr-g9
+) .jr-hp {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  visibility: visible;
+}
+:is(
+  #jr-0:checked ~ .jr-list > .jr-g0,
+  #jr-1:checked ~ .jr-list > .jr-g1,
+  #jr-2:checked ~ .jr-list > .jr-g2,
+  #jr-3:checked ~ .jr-list > .jr-g3,
+  #jr-4:checked ~ .jr-list > .jr-g4,
+  #jr-5:checked ~ .jr-list > .jr-g5,
+  #jr-6:checked ~ .jr-list > .jr-g6,
+  #jr-7:checked ~ .jr-list > .jr-g7,
+  #jr-8:checked ~ .jr-list > .jr-g8,
+  #jr-9:checked ~ .jr-list > .jr-g9
+) .jr-k1 {
+  display: none;
+}
+:is(
+  #jr-0:checked ~ .jr-list > .jr-g0,
+  #jr-1:checked ~ .jr-list > .jr-g1,
+  #jr-2:checked ~ .jr-list > .jr-g2,
+  #jr-3:checked ~ .jr-list > .jr-g3,
+  #jr-4:checked ~ .jr-list > .jr-g4,
+  #jr-5:checked ~ .jr-list > .jr-g5,
+  #jr-6:checked ~ .jr-list > .jr-g6,
+  #jr-7:checked ~ .jr-list > .jr-g7,
+  #jr-8:checked ~ .jr-list > .jr-g8,
+  #jr-9:checked ~ .jr-list > .jr-g9
+) .jr-k2 {
+  display: inline;
+}
+
+@media (max-width: 820px) {
+  .jr-g {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 28px;
+    padding: 40px 0;
+  }
+  .jr-gl {
+    padding-right: 0;
+  }
+  :is(
+  #jr-0:checked ~ .jr-list > .jr-g0,
+  #jr-1:checked ~ .jr-list > .jr-g1,
+  #jr-2:checked ~ .jr-list > .jr-g2,
+  #jr-3:checked ~ .jr-list > .jr-g3,
+  #jr-4:checked ~ .jr-list > .jr-g4,
+  #jr-5:checked ~ .jr-list > .jr-g5,
+  #jr-6:checked ~ .jr-list > .jr-g6,
+  #jr-7:checked ~ .jr-list > .jr-g7,
+  #jr-8:checked ~ .jr-list > .jr-g8,
+  #jr-9:checked ~ .jr-list > .jr-g9
+) .jr-rb {
+    padding: 22px 20px;
+  }
+}
+/* Touch-size screens: the pill grows to a 44px tap target. */
+@media (max-width: 860px) {
+  .jr-btn {
+    min-height: 44px;
+    padding: 0 18px;
+    box-sizing: border-box;
+  }
 }
 
 /* ---- Recommendations ---------------------------------------------------- */
@@ -1215,18 +1552,30 @@ html:not(.js) .rec-more {
   letter-spacing: -0.02em;
   color: var(--t0);
 }
-.how-grid {
+/* Numbered rows 01 to 06, text and number swapping sides on every other row (.hw-e),
+   one column under 720px with the number on top. The numbers use the section's text
+   colour: white on the dark wave, near-black on the light one. */
+.hw-l {
+  margin: 72px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.hw-r {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 56px 48px;
-  margin-top: 72px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 56px;
+  padding: 56px 0;
+  border-top: 1px solid var(--hair);
 }
-.how-item {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
+.hw-r:first-child {
+  border-top: 0;
+  padding-top: 0;
 }
-.how-item h3 {
+.hw-t {
+  max-width: 480px;
+}
+.hw-t h3 {
   margin: 0;
   font-size: 22px;
   line-height: 1.2;
@@ -1234,11 +1583,66 @@ html:not(.js) .rec-more {
   letter-spacing: -0.015em;
   color: var(--t0);
 }
-.how-item p {
+.hw-t h3::after {
+  content: '';
+  display: block;
+  width: 44px;
+  height: 2px;
+  margin: 12px 0 18px;
+  background: var(--t0);
+}
+.hw-t p {
   margin: 0;
   font-size: 17px;
   line-height: 1.6;
   color: var(--t3);
+}
+.hw-n {
+  justify-self: end;
+  font-size: clamp(120px, 18vw, 230px);
+  line-height: 0.8;
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  color: var(--t0);
+  user-select: none;
+}
+.hw-e .hw-t {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: end;
+  text-align: right;
+}
+.hw-e .hw-t h3::after {
+  margin-left: auto;
+}
+.hw-e .hw-n {
+  grid-column: 1;
+  grid-row: 1;
+  justify-self: start;
+}
+@media (max-width: 720px) {
+  .hw-r {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    padding: 40px 0;
+  }
+  .hw-n,
+  .hw-e .hw-n {
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: start;
+    font-size: 104px;
+  }
+  .hw-t,
+  .hw-e .hw-t {
+    grid-column: 1;
+    grid-row: 2;
+    justify-self: start;
+    text-align: left;
+  }
+  .hw-e .hw-t h3::after {
+    margin-left: 0;
+  }
 }
 
 /* ---- Beyond work -------------------------------------------------------- */

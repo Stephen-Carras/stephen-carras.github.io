@@ -20,7 +20,7 @@ export interface SearchEntry {
   h: string; // haystack: normalized (lowercase, accents stripped) searchable text
   r: number; // kind rank, lower is better (for merged rows, the best of its kinds)
   i?: string; // element id to scroll to
-  o?: string; // element id to open first (<details>, About fold)
+  o?: string; // element id to open first (<details>); Experience companies open by themselves
   a?: 'contact' | 'linkedin' | 'rec'; // special action
   u?: string; // URL for linkedin
   rc?: string; // recommendation id for 'rec'
@@ -69,7 +69,7 @@ export async function buildSearchIndex(): Promise<SearchEntry[]> {
     }
     for (const r of co.roles) {
       out.push({
-        k: 'Role', t: r.title, s: co.name, i: `r-${r.id}`, o: `rd-${r.id}`,
+        k: 'Role', t: r.title, s: co.name, i: `r-${r.id}`,
         extra: [r.lead, r.summary, ...(r.bullets ?? [])].filter(Boolean).join(' '),
       });
       for (const sk of r.skills ?? []) {
@@ -83,7 +83,7 @@ export async function buildSearchIndex(): Promise<SearchEntry[]> {
     throw new Error(`search.yaml recognition.company "${cfg.recognition.company}" is not in roles.yaml`);
   }
   for (const [name, e] of skills) {
-    out.push({ k: 'Skill', t: name, s: e.companies.join(' · '), i: `r-${e.role}`, o: `rd-${e.role}` });
+    out.push({ k: 'Skill', t: name, s: e.companies.join(' · '), i: `r-${e.role}` });
   }
 
   // Expertise & Tools (all of them live in the "Show all" panel). The Tools block's items

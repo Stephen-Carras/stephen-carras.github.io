@@ -157,6 +157,136 @@
     to { opacity: 1; transform: none; }
   }
 
+  /* ---- Experience accordion (sections.css .jr): the role cards morph in place ---------
+     Padding, margin, tint and inset border ease over 0.55s; the grid rows (meta lines
+     out, pills and body in) over 0.55s with an opacity fade. Visibility flips at the
+     end when closing (so the content stays visible while it collapses) and at once
+     when opening. Opening, the body's blocks and then its bullets fade and lift in,
+     staggered (--sd per child, read only in the open state, so closing is not
+     delayed). */
+  .jr-rb {
+    transition:
+      padding 0.55s cubic-bezier(0.2, 0.8, 0.2, 1),
+      margin 0.55s cubic-bezier(0.2, 0.8, 0.2, 1),
+      background-color 0.45s,
+      box-shadow 0.45s;
+  }
+  .jr-rb::after {
+    transition: opacity 0.3s;
+  }
+  .jr-mt,
+  .jr-pl,
+  .jr-bd,
+  .jr-hp {
+    transition:
+      grid-template-rows 0.55s cubic-bezier(0.2, 0.8, 0.2, 1),
+      opacity 0.4s,
+      visibility 0s linear 0.55s;
+  }
+  :is(
+    #jr-0:checked ~ .jr-list > .jr-g0,
+    #jr-1:checked ~ .jr-list > .jr-g1,
+    #jr-2:checked ~ .jr-list > .jr-g2,
+    #jr-3:checked ~ .jr-list > .jr-g3,
+    #jr-4:checked ~ .jr-list > .jr-g4,
+    #jr-5:checked ~ .jr-list > .jr-g5,
+    #jr-6:checked ~ .jr-list > .jr-g6,
+    #jr-7:checked ~ .jr-list > .jr-g7,
+    #jr-8:checked ~ .jr-list > .jr-g8,
+    #jr-9:checked ~ .jr-list > .jr-g9
+  ) .jr-mt {
+    transition:
+      grid-template-rows 0.55s cubic-bezier(0.2, 0.8, 0.2, 1),
+      opacity 0.4s,
+      visibility 0s linear 0.55s;
+  }
+  :is(
+    #jr-0:checked ~ .jr-list > .jr-g0,
+    #jr-1:checked ~ .jr-list > .jr-g1,
+    #jr-2:checked ~ .jr-list > .jr-g2,
+    #jr-3:checked ~ .jr-list > .jr-g3,
+    #jr-4:checked ~ .jr-list > .jr-g4,
+    #jr-5:checked ~ .jr-list > .jr-g5,
+    #jr-6:checked ~ .jr-list > .jr-g6,
+    #jr-7:checked ~ .jr-list > .jr-g7,
+    #jr-8:checked ~ .jr-list > .jr-g8,
+    #jr-9:checked ~ .jr-list > .jr-g9
+  ) .jr-pl,
+  :is(
+    #jr-0:checked ~ .jr-list > .jr-g0,
+    #jr-1:checked ~ .jr-list > .jr-g1,
+    #jr-2:checked ~ .jr-list > .jr-g2,
+    #jr-3:checked ~ .jr-list > .jr-g3,
+    #jr-4:checked ~ .jr-list > .jr-g4,
+    #jr-5:checked ~ .jr-list > .jr-g5,
+    #jr-6:checked ~ .jr-list > .jr-g6,
+    #jr-7:checked ~ .jr-list > .jr-g7,
+    #jr-8:checked ~ .jr-list > .jr-g8,
+    #jr-9:checked ~ .jr-list > .jr-g9
+  ) .jr-bd,
+  :is(
+    #jr-0:checked ~ .jr-list > .jr-g0,
+    #jr-1:checked ~ .jr-list > .jr-g1,
+    #jr-2:checked ~ .jr-list > .jr-g2,
+    #jr-3:checked ~ .jr-list > .jr-g3,
+    #jr-4:checked ~ .jr-list > .jr-g4,
+    #jr-5:checked ~ .jr-list > .jr-g5,
+    #jr-6:checked ~ .jr-list > .jr-g6,
+    #jr-7:checked ~ .jr-list > .jr-g7,
+    #jr-8:checked ~ .jr-list > .jr-g8,
+    #jr-9:checked ~ .jr-list > .jr-g9
+  ) .jr-hp {
+    transition:
+      grid-template-rows 0.55s cubic-bezier(0.2, 0.8, 0.2, 1),
+      opacity 0.4s,
+      visibility 0s;
+  }
+  .jr-btn {
+    transition: background-color 0.2s;
+  }
+  .jr-bi > *,
+  .jr-bi li {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+    transition:
+      opacity 0.4s,
+      transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  :is(
+    #jr-0:checked ~ .jr-list > .jr-g0,
+    #jr-1:checked ~ .jr-list > .jr-g1,
+    #jr-2:checked ~ .jr-list > .jr-g2,
+    #jr-3:checked ~ .jr-list > .jr-g3,
+    #jr-4:checked ~ .jr-list > .jr-g4,
+    #jr-5:checked ~ .jr-list > .jr-g5,
+    #jr-6:checked ~ .jr-list > .jr-g6,
+    #jr-7:checked ~ .jr-list > .jr-g7,
+    #jr-8:checked ~ .jr-list > .jr-g8,
+    #jr-9:checked ~ .jr-list > .jr-g9
+  ) .jr-bi > *,
+  :is(
+    #jr-0:checked ~ .jr-list > .jr-g0,
+    #jr-1:checked ~ .jr-list > .jr-g1,
+    #jr-2:checked ~ .jr-list > .jr-g2,
+    #jr-3:checked ~ .jr-list > .jr-g3,
+    #jr-4:checked ~ .jr-list > .jr-g4,
+    #jr-5:checked ~ .jr-list > .jr-g5,
+    #jr-6:checked ~ .jr-list > .jr-g6,
+    #jr-7:checked ~ .jr-list > .jr-g7,
+    #jr-8:checked ~ .jr-list > .jr-g8,
+    #jr-9:checked ~ .jr-list > .jr-g9
+  ) .jr-bi li {
+    opacity: 1;
+    transform: none;
+    transition-delay: var(--sd, 0s);
+  }
+  .jr-bi > :nth-child(1) { --sd: 0.2s; } .jr-bi > :nth-child(2) { --sd: 0.28s; }
+  .jr-bi > :nth-child(3) { --sd: 0.36s; }
+  .jr-bi li:nth-child(1) { --sd: 0.34s; } .jr-bi li:nth-child(2) { --sd: 0.4s; }
+  .jr-bi li:nth-child(3) { --sd: 0.46s; } .jr-bi li:nth-child(4) { --sd: 0.52s; }
+  .jr-bi li:nth-child(5) { --sd: 0.58s; } .jr-bi li:nth-child(6) { --sd: 0.64s; }
+  .jr-bi li:nth-child(7) { --sd: 0.7s; } .jr-bi li:nth-child(n + 8) { --sd: 0.76s; }
+
   /* ---- Heading cursors (sections.css): blink about once a second ---------------------- */
   .cur {
     animation: curblink 1.1s step-end infinite;
@@ -574,8 +704,8 @@
        reaches the screen top (cover 100svh), and the title sits a quarter screen down.
        On --sec the title fades in from cover 88svh to 100svh, How I work's lead from
        90 to 102svh, and the content right beneath from 92 to 104svh: About's
-       paragraphs, How I work's six items and Experience's first company. Every later
-       company (.rv-own) fades on its own view() timeline as it enters (entry 0px to
+       paragraphs, Experience's intro and first company, How I work's first row. Every
+       later company and row (.rv-own) fades on its own view() timeline as it enters (entry 0px to
        260px), latched per element. Opacity only, nothing slides up. --rise-end 120 is
        the latch threshold. Anchor links land with the title just under the nav, past
        the end of every fade. */
@@ -595,7 +725,8 @@
     .wave .bstage p.rise-a {
       animation-range: cover 90svh cover 102svh;
     }
-    #experience .row-co.rv-own {
+    #experience .jr-g.rv-own,
+    #how .hw-r.rv-own {
       animation-timeline: view();
       animation-range: entry 0px entry 260px;
     }
@@ -879,6 +1010,24 @@
   .co-side {
     position: static !important;
   }
+  /* Experience accordion: every company printed open, without the toggles. */
+  .jr-intro,
+  .jr-btn,
+  .jr-mt {
+    display: none !important;
+  }
+  .jr-pl,
+  .jr-bd,
+  .jr-hp {
+    grid-template-rows: 1fr !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+  .jr-bi > *,
+  .jr-bi li {
+    opacity: 1 !important;
+    transform: none !important;
+  }
   /* Space hero prints as plain text: no photo, dark text on white. */
   .hbg,
   .hscrim,
@@ -912,7 +1061,8 @@
   .trip,
   .gal-slide,
   .res-tile,
-  .how-item,
+  .hw-r,
+  .jr-rb,
   .card,
   .degree {
     break-inside: avoid;

@@ -3,8 +3,12 @@ import { getEntry } from 'astro:content';
 
 const h = (await getEntry('howIWork', 'main'))!.data;
 // Wave section, like About (sections.css .wave): .bstage holds the title and the lead
-// sentence, .bbody the six items. Entrance (motion.css): title, then lead, then the
-// items. The bar cursor after the title is decorative (aria-hidden).
+// sentence, .bbody the six items as numbered rows (01 to 06), text and number swapping
+// sides on every other row (.hw-e). The numbers are decorative (aria-hidden): the
+// items are an ordered list. Entrance (motion.css): title, then lead, then the first
+// row on the section timeline; every later row (.rv-own) fades on its own view()
+// timeline as it enters. The bar cursor after the title is decorative (aria-hidden).
+const num = (n: number) => String(n + 1).padStart(2, '0');
 ---
 
 <section id="how" class="sec wave">
@@ -13,15 +17,18 @@ const h = (await getEntry('howIWork', 'main'))!.data;
     <p class="lead-p rise-a">{h.lead}</p>
   </div>
   <div class="wrap bbody">
-    <div class="how-grid">
+    <ol class="hw-l">
       {
         h.items.map((it, n) => (
-          <div class:list={['how-item rise-b', `i${n % 3}`]}>
-            <h3>{it.title}</h3>
-            <p>{it.text}</p>
-          </div>
+          <li class:list={['hw-r rise-b', n % 2 === 1 && 'hw-e', n > 0 && 'rv-own']}>
+            <div class="hw-t">
+              <h3>{it.title}</h3>
+              <p>{it.text}</p>
+            </div>
+            <div class="hw-n" aria-hidden="true">{num(n)}</div>
+          </li>
         ))
       }
-    </div>
+    </ol>
   </div>
 </section>

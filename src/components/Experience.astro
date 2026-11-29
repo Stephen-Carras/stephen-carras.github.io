@@ -1,12 +1,22 @@
 ---
-// Experience: per company a sticky left column (logo, name, pills, tenure) and a right
-// column of roles, each collapsed behind "Key impact +" (native <details>).
-// Durations are computed from start/end. Open-ended ones carry data-dur-* so the
-// browser recomputes them and they never go stale.
-// Wave section (sections.css .wave): .bstage holds the title, .bbody the companies.
-// Entrance (motion.css): the title, then the first company on the section timeline;
-// every later company (.rv-own) fades on its own view() timeline as it enters. The
-// block cursor after the title is decorative (aria-hidden).
+// Experience: an accordion of company groups (newest first). Each group is a two-column
+// grid: the company (logo, name, tenure, "Expand all roles +" pill, status pills) on the
+// left, its roles on the right. Closed, a role shows its title and meta lines (duration,
+// dates, location). Open, every role card of that company morphs in place: the meta lines
+// collapse, and the pills, overview, key accomplishments and skills grow in, staggered.
+//
+// State is CSS-first: one hidden checkbox per company (input.jr-in, ids jr-0..jr-N) sits
+// before .jr-list, and sections.css styles "#jr-N:checked ~ .jr-list .jr-gN". The logo,
+// name, pill, role titles and meta lines are <label for> that checkbox, so it works with
+// no script. scripts/experience.ts adds the rest: no jump to the checkbox on click, the
+// closed group's top stays put, Enter/Space/Escape on the labels, aria-expanded, and
+// opening a company for #co-... / #r-... links and search.
+//
+// Durations are computed from start/end. Open-ended ones carry data-dur-* so the browser
+// recomputes them and they never go stale.
+// Wave section (sections.css .wave). Entrance (motion.css): the title, then the intro and
+// the first company on the section timeline; every later company (.rv-own) fades on its
+// own view() timeline as it enters.
 import { inFileOrder } from '../lib/order';
 import { Image } from 'astro:assets';
 import { img } from '../lib/images';
@@ -16,7 +26,32 @@ interface Props {
   heading: string;
 }
 const companies = await inFileOrder('roles');
+// sections.css has open-state selectors for jr-0 to jr-9.
+const MAX_GROUPS = 10;
+if (companies.length > MAX_GROUPS) {
+  throw new Error(`Experience supports ${MAX_GROUPS} companies; add selectors for more in sections.css (.jr open state)`);
+}
 const FT = 'Full-time · ';
+
+// "Auburn, Washington, United States" -> "Auburn, WA" for the compact pill. Anything else
+// (no city, another country) keeps its full text.
+const STATES: Record<string, string> = {
+  Alabama: 'AL', Alaska: 'AK', Arizona: 'AZ', Arkansas: 'AR', California: 'CA', Colorado: 'CO',
+  Connecticut: 'CT', Delaware: 'DE', 'District of Columbia': 'DC', Florida: 'FL', Georgia: 'GA',
+  Hawaii: 'HI', Idaho: 'ID', Illinois: 'IL', Indiana: 'IN', Iowa: 'IA', Kansas: 'KS', Kentucky: 'KY',
+  Louisiana: 'LA', Maine: 'ME', Maryland: 'MD', Massachusetts: 'MA', Michigan: 'MI', Minnesota: 'MN',
+  Mississippi: 'MS', Missouri: 'MO', Montana: 'MT', Nebraska: 'NE', Nevada: 'NV', 'New Hampshire': 'NH',
+  'New Jersey': 'NJ', 'New Mexico': 'NM', 'New York': 'NY', 'North Carolina': 'NC', 'North Dakota': 'ND',
+  Ohio: 'OH', Oklahoma: 'OK', Oregon: 'OR', Pennsylvania: 'PA', 'Rhode Island': 'RI',
+  'South Carolina': 'SC', 'South Dakota': 'SD', Tennessee: 'TN', Texas: 'TX', Utah: 'UT', Vermont: 'VT',
+  Virginia: 'VA', Washington: 'WA', 'West Virginia': 'WV', Wisconsin: 'WI', Wyoming: 'WY',
+};
+function shortPlace(location: string): string {
+  const m = location.match(/^(.+), (.+), United States$/);
+  return m && STATES[m[2]] ? `${m[1]}, ${STATES[m[2]]}` : location;
+}
+const place = (r: { location?: string; workplace?: string }, short = false) =>
+  r.location ? [short ? shortPlace(r.location) : r.location, r.workplace].filter(Boolean).join(' · ') : '';
 ---
 
 <section id="experience" class="sec wave">
@@ -24,103 +59,140 @@ const FT = 'Full-time · ';
     <h2 class="h2 rise-a">{Astro.props.heading}<span class="cur cur-b" aria-hidden="true"></span></h2>
   </div>
   <div class="wrap bbody">
-    <div class="rows">
+    <div class="jr">
+      <p class="jr-intro rise-b">Select a company to see every role, the key accomplishments and the skills.</p>
       {
-        companies.map(({ id, data: co }, n) => {
-          const span = tenureSpan(co.roles);
-          const logo = co.logo ? img(co.logo) : null;
-          return (
-            <div class:list={['row-co rise-b', n > 0 && 'rv-own']} id={`co-${id}`}>
-              <div class="co-side">
-                {logo ? (
-                  <div class:list={['logo', `logo-${id}`]}>
-                    <Image src={logo.src} alt={logo.alt} width={56} height={56} densities={[1, 2]} />
-                  </div>
-                ) : (
-                  <div class="logo logo-initials" role="img" aria-label={co.name}>
-                    {co.initials}
-                  </div>
-                )}
-                <div>
-                  <h3 class="co-name">{co.name}</h3>
-                  {co.pills?.map((p) =>
-                    p.kind === 'award' ? (
-                      <>
-                        <br />
-                        <a class="pill-award tp" href={p.href} target="_blank" rel="noopener noreferrer">
-                          {p.label}
-                          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9" /></svg>
-                          <span class="sr-only"> (opens in a new tab)</span>
-                        </a>
-                      </>
+        companies.map(({ id }, n) => (
+          <input type="checkbox" id={`jr-${n}`} class="jr-in" data-group={`co-${id}`} tabindex="-1" aria-hidden="true" />
+        ))
+      }
+      <div class="jr-list">
+        {
+          companies.map(({ id, data: co }, n) => {
+            const span = tenureSpan(co.roles);
+            const logo = co.logo ? img(co.logo) : null;
+            const box = `jr-${n}`;
+            const rolesId = `jr-roles-${id}`;
+            // Every visible toggle: a label for the hidden checkbox, exposed as a button.
+            const tog = { for: box, role: 'button', 'aria-expanded': 'false', 'aria-controls': rolesId };
+            return (
+              <div class:list={['jr-g rise-b', `jr-g${n}`, n > 0 && 'rv-own']} id={`co-${id}`}>
+                <div class="jr-gl">
+                  <label for={box} class="jr-hx jr-lg" aria-hidden="true">
+                    {logo ? (
+                      <span class:list={['logo', `logo-${id}`]}>
+                        <Image src={logo.src} alt="" width={54} height={54} densities={[1, 2]} />
+                      </span>
                     ) : (
-                      <div class:list={['pill-tag', p.kind === 'acquired' && 'pill-acq']}>{p.label}</div>
-                    ),
-                  )}
+                      <span class="logo logo-initials">{co.initials}</span>
+                    )}
+                  </label>
+                  <h3 class="jr-cn">
+                    {/* A click target only: the pill below is this company's keyboard stop. */}
+                    <label for={box} class="jr-hx">{co.name}</label>
+                  </h3>
                   <div
-                    class="co-meta"
+                    class="jr-ct"
                     data-dur-start={span.end ? undefined : span.start}
                     data-dur-prefix={span.end ? undefined : FT}
                   >
                     {FT + duration(span.start, span.end)}
                   </div>
-                </div>
-              </div>
-              <div class="co-roles">
-                {co.roles.map((r) => (
-                  <div class="role" id={`r-${r.id}`}>
-                    <h4 class="role-t">{r.title}</h4>
-                    <div
-                      class="role-m role-dur"
-                      data-dur-start={r.end ? undefined : r.start}
-                      data-dur-prefix={r.end ? undefined : FT}
-                    >
-                      {FT + duration(r.start, r.end)}
-                    </div>
-                    <div class="role-m">{dateRange(r.start, r.end)}</div>
-                    {r.location && (
-                      <div class="role-loc">{r.workplace ? `${r.location} · ${r.workplace}` : r.location}</div>
-                    )}
-                    <details id={`rd-${r.id}`}>
-                      <summary class="aboutrole">
-                        <span class="ab-c">Key impact +</span>
-                        <span class="ab-o">Hide key impact −</span>
-                      </summary>
-                      <div class="role-body">
-                        <p>
-                          {r.lead && (
-                            <>
-                              <strong>{r.lead}</strong>{' '}
-                            </>
+                  <label class="jr-hx jr-btn" tabindex="0" {...tog}>
+                    <span class="jr-k1">Expand all roles +</span>
+                    <span class="jr-k2">Hide roles −</span>
+                    <span class="sr-only"> at {co.name}</span>
+                  </label>
+                  {co.pills?.length ? (
+                    <div class="jr-hp">
+                      <div>
+                        <div class="jr-pills">
+                          {co.pills.map((p) =>
+                            p.kind === 'award' ? (
+                              <a class="pill-award tp" href={p.href} target="_blank" rel="noopener noreferrer">
+                                {p.label}
+                                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9" /></svg>
+                                <span class="sr-only"> (opens in a new tab)</span>
+                              </a>
+                            ) : (
+                              <span class="jr-pill jr-pa">{p.label}</span>
+                            ),
                           )}
-                          {r.summary}
-                        </p>
-                        {r.bullets && (
-                          <ul>
-                            {r.bullets.map((b) => (
-                              <li>{b}</li>
-                            ))}
-                          </ul>
-                        )}
-                        {r.skills && (
-                          <div class="skills">
-                            <span class="skills-h">Skills</span>
-                            <div class="skills-l">
-                              {r.skills.map((s) => (
-                                <span>{s}</span>
-                              ))}
+                        </div>
+                      </div>
+                    </div>
+                  ) : null}
+                </div>
+                <div class="jr-rr" id={rolesId}>
+                  {co.roles.map((r) => {
+                    const current = r.end === null;
+                    return (
+                      <div class:list={['jr-rb', current && 'pr']} id={`r-${r.id}`}>
+                        <h4 class="jr-rn">
+                          <label class="jr-hx" tabindex="0" {...tog}>{r.title}</label>
+                        </h4>
+                        <div class="jr-mt">
+                          <div>
+                            <div
+                              class="jr-ml"
+                              data-dur-start={current ? r.start : undefined}
+                              data-dur-prefix={current ? FT : undefined}
+                            >
+                              {FT + duration(r.start, r.end)}
+                            </div>
+                            <div class="jr-ml">{dateRange(r.start, r.end)}</div>
+                            {r.location && <div class="jr-ml">{place(r)}</div>}
+                          </div>
+                        </div>
+                        <div class="jr-pl">
+                          <div>
+                            <div class="jr-pills">
+                              {current && <span class="jr-pill jr-pa">Most recent</span>}
+                              <span class:list={['jr-pill', current && 'jr-pa']}>{dateRange(r.start, r.end)}</span>
+                              <span class="jr-pill">Full-time</span>
+                              {r.location && <span class="jr-pill">{place(r, true)}</span>}
                             </div>
                           </div>
-                        )}
+                        </div>
+                        <div class="jr-bd">
+                          <div>
+                            <div class="jr-bi">
+                              <div>
+                                <h5 class="jr-h">Role Overview</h5>
+                                <p class="jr-ov">{[r.lead, r.summary].filter(Boolean).join(' ')}</p>
+                              </div>
+                              {r.bullets && (
+                                <div>
+                                  <h5 class="jr-h">Key accomplishments</h5>
+                                  <ul class="jr-ul">
+                                    {r.bullets.map((b) => (
+                                      <li>{b}</li>
+                                    ))}
+                                  </ul>
+                                </div>
+                              )}
+                              {r.skills && (
+                                <div>
+                                  <h5 class="jr-h">Skills</h5>
+                                  <div class="jr-pills">
+                                    {r.skills.map((s) => (
+                                      <span class="jr-pill">{s}</span>
+                                    ))}
+                                  </div>
+                                </div>
+                              )}
+                            </div>
+                          </div>
+                        </div>
                       </div>
-                    </details>
-                  </div>
-                ))}
+                    );
+                  })}
+                </div>
               </div>
-            </div>
-          );
-        })
-      }
+            );
+          })
+        }
+      </div>
     </div>
   </div>
 </section>

@@ -3,7 +3,7 @@
 # Every role is full-time. Inside an expanded role: summary paragraph (with optional bold lead), bullets, skills.
 #
 # Pills: kind is one of
-#   neutral  - grey pill (e.g. "An LSEG Business", "Company shut down")
+#   neutral  - status pill (e.g. "Company shut down")
 #   acquired - grey-blue pill
 #   award    - amber link pill; needs `href` (opens in a new tab)
 
@@ -81,14 +81,6 @@
       kind: award
       href: https://time.com/collections/best-inventions-2024/7094804/inductev-wireless-charging-network/
   roles:
-    - id: ind1
-      title: Strategic Advisor
-      start: 2019-01
-      end: 2020-06
-      location: United States
-      summary: Served as a strategic sounding board to the CEO of an emerging-growth company on business direction, market shifts, and EV sector policy.
-      skills: [Business Strategy, Go-to-Market Strategy, Strategic Planning, Executive Reporting]
-
     - id: ind2
       title: Senior Manager, Strategy and Operations
       start: 2017-11
@@ -107,8 +99,6 @@
 - id: ftse-russell
   name: FTSE Russell
   logo: logo-ftse-russell.png
-  pills:
-    - { label: An LSEG Business, kind: neutral }
   roles:
     - id: ftse
       title: Associate, Index Strategy & Development

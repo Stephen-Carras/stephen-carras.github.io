@@ -36,9 +36,9 @@ Skip link ("Skip to content") first, then the nav, then `<main id="main">`.
 2. Hero (centered, `id="top"`): round headshot, name, headline "Turning ideas into execution.", three-sentence sub-line ("Data-driven leader with a strategic vision." / "Two startups." / "Bridging hardware, AI, security and business." Each sentence is `display:inline-block` so a phrase never splits), one button: "Contact me" (opens the popup). There is no resume download anywhere. Then "Seattle, WA · Penn State MBA & M.S. in Cybersecurity", the wide Seattle skyline image (4:1, not cropped), and "Experience across Boeing · T-Mobile · FTSE Russell · InductEV · Constellation Energy".
 3. Results (gray, `id="results"`): "Results that moved the business." Four tiles in a 2x2 grid: $13.4M (new revenue potential unlocked in 8 months by a 5-person strategy team, Startup · Series C), $3.46M (future-proofed the network for higher production rates, Boeing), 37 days (facility WiFi upgrade delivered without impacting production-rate targets, Boeing), 150K (unassigned assets traced; unknown-owner backlog cut 30%, T-Mobile). Each tile has its own view timeline (`--tile`) and is assembled by the time its top reaches the 2/3 line (see MOTION.md).
 4. About (white, `id="about"`): bold lead paragraph, then all body paragraphs shown in full (no Read more / Show less toggle; removed at Stephen's request 2026-11-22). All paragraph gaps equal (26px). The text ends with "I'd love to connect." Then Expertise & Tools (gray, `id="focus"`): 12 highlighted chips (mostly AI tools plus three leadership skills: Claude & Claude Code, Cursor, OpenAI Codex, AI Agents & MCP Multi-Agent Workflows, Anthropic & OpenAI APIs, ChatGPT, Gemini, Perplexity, Microsoft 365 Copilot, Cross-Functional & People Leadership, Executive & Board Communication, Organizational Change Management), "Show all 52 +" (count computed from the data) shows every item in two labelled blocks: Skills (AI & Transformation, Leadership, Business Strategy & Operations) then Tools (AI Tools, Data & Analytics, Platforms & Infrastructure).
-5. Experience (white, `id="experience"`): per company a sticky left column (logo, name, pills, header line) and a right column of roles. Each role is collapsed behind "About this role +" (native `<details>`). See "Role and company format".
+5. Experience (white, `id="experience"`): an intro line, then per company a two-column group (left: logo, name, tenure, an "Expand all roles +" / "Hide roles −" pill, status pills shown when open; right: role cards). Each company is a CSS-first accordion (one hidden checkbox per company, `jr-0`..); opening it morphs every role card in place (meta lines collapse; pills, Role Overview, Key accomplishments and Skills grow in, staggered). Several companies can be open at once. See "Role and company format" and `src/scripts/experience.ts`.
 6. Education (gray, `id="education"`): Penn State, sticky left column like Experience; four degrees (MBA 3.93 GPA, M.S. Cybersecurity Analytics and Operations 3.97 cumulative GPA summa cum laude, and two bachelor's degrees with **no GPA shown**); MBA (19) and M.S. (10) coursework collapsed.
-7. How I work (white, `id="how"`): lead sentence plus six items in a 3-column grid: Hands-off, with a clear rhythm / Hands-on when it counts / Start with the data / Keep the long view / Learn the whole business / Simplify until it's obvious (built an internal tool with Amazon Kiro that lets division executives at a Fortune 500 company track manufacturing milestones in real time; no outcome metric yet).
+7. How I work (white, `id="how"`): lead sentence plus six numbered rows (01 to 06, large numbers, text and number swapping sides each row): Hands-off, with a clear rhythm / Hands-on when it counts / Start with the data / Keep the long view / Learn the whole business / Simplify until it's obvious (built an internal tool with Amazon Kiro that lets division executives at a Fortune 500 company track manufacturing milestones in real time; no outcome metric yet).
 8. Recommendations (gray, `id="recommendations"`): "What people say." Four horizontal scroll-snap cards, newest first: Collin Long (Aug 28, 2025), Kevin Murphy (Dec 9, 2023), Allen Khaligh, Kelsey Heick. Quotes clamp with Read more / Show less. Quote typos ("inisitatives", "pursing", "recommend course of action") are the writers' own words and stay verbatim. A "Swipe or scroll to read more" hint with a nudging arrow sits above the track with round previous/next buttons. The carousel loops (see Behaviors). Cards and the previous/next buttons are white (`--card`) on the gray band.
 9. Beyond work (white, `id="beyond"`), in this order: intro line, the **photo gallery with "A little about me"**, Trips & places carousel (Toronto, Seoul, Florence, Rome, Jeju Island; loops), Hobbies & interests, Favorite books, Music, then "Ask me about" and "Now" cards.
 10. Contact (gray, `id="contact"`): "Let's talk.", buttons Email me and LinkedIn (no resume button), rows for Open to, Reply time, Where (grouped by state).
@@ -46,14 +46,13 @@ Skip link ("Skip to content") first, then the nav, then `<main id="main">`.
 
 ## Role and company format (decided, keep uniform)
 Every role shows three lines under its title:
-1. `Full-time · {duration}` (all roles are full-time, including InductEV Strategic Advisor)
+1. `Full-time · {duration}` (all roles are full-time)
 2. `{Mon YYYY} – {Mon YYYY | Present}`
 3. `{City, State, Country} · {On-site | Hybrid | Remote}` (a role may have only a country, or no location line)
-Every company header (left column) shows `Full-time · {total tenure}`, computed from the earliest start to the latest end (or today). Pills under the company name:
+Every company header (left column) shows `Full-time · {total tenure}`, computed from the earliest start to the latest end (or today). Status pills (shown when the company is open):
 - InductEV: grey-blue "Company acquired", then an amber link pill "TIME Best Inventions 2024 ↗" to https://time.com/collections/best-inventions-2024/7094804/inductev-wireless-charging-network/ (opens in a new tab, screen-reader text says so).
-- FTSE Russell: grey pill "An LSEG Business".
-- Atlantian Labs (formerly shown as "Stealth Startup"): grey pill "Company shut down", and an "AL" initials tile in place of a logo.
-Inside an expanded role, in this order: a short paragraph, then plain bullets, then a quiet skills line. The bullets for Boeing (3 roles), T-Mobile, InductEV Senior Manager, FTSE Russell and Atlantian Labs are Stephen's resume bullets word for word. Roles not on the resume (InductEV Strategic Advisor, Constellation Energy, the two early Momentum Dynamics roles) keep their existing text.
+- Atlantian Labs (formerly shown as "Stealth Startup"): pill "Company shut down", and an "AL" initials tile in place of a logo.
+Inside an expanded role, in this order: pills ("Most recent" on the current role, dates, Full-time, short location), Role Overview paragraph, Key accomplishments bullets, Skills pills. No per-role toggles. The bullets for Boeing (3 roles), T-Mobile, InductEV Senior Manager, FTSE Russell and Atlantian Labs are Stephen's resume bullets word for word. Roles not on the resume (Constellation Energy, the two early Momentum Dynamics roles) keep their existing text.
 
 ## Search (built, must be ported)
 A full-screen search overlay opened by the nav button, ⌘/Ctrl+K, or `/`. Esc closes. Behavior:
@@ -131,14 +130,12 @@ GitHub Pages cannot set custom response headers (HSTS preload, `frame-ancestors`
 - Undergraduate GPAs (3.8 and 3.4) removed. Graduate GPAs stay.
 - Boeing Lead role stays "Auburn, Washington · On-site" on the site, even though his resume says Seattle, Hybrid (he will update the resume).
 - Boeing bullet says VP briefings "reach Boeing's CIO, CEO, and Board" (his resume wording); the About paragraph says he briefs "VPs and Directors" monthly. Both stay.
-- InductEV Strategic Advisor stays as a separate full-time role even though its dates overlap Senior Manager (Jan 2019 to Jun 2020).
 - T-Mobile title is "Engineer, Cybersecurity | Strategy & Transformation Lead".
 - InductEV Senior Manager: reports to the CEO, location Renton, Washington · Remote, paragraph says "formerly Momentum Dynamics".
 - The "Apple simplicity" fun fact was tried and removed; it does not belong anywhere right now.
 
 ## Decisions made with Stephen (2026-11-25)
 - Placement rule: Claude Code and Amazon Kiro are named only in Experience, "How I work" and Expertise & Tools. Personal hobbies (AI podcasts, biographies, trips, GitHub profile, Muse, Netflix) appear only in Beyond work. About names neither.
-- InductEV Strategic Advisor and Senior Manager dates were re-checked and are correct; the overlap is real.
 - Core competencies: Microsoft 365, Visio and Smartsheet removed (28 total). Salesforce stays. (Superseded 2026-11-25, see below.)
 - Section renamed "Expertise & Tools" (anchor stays `#focus`) and split into Skills and Tools blocks, 52 items. Microsoft 365, Visio and Smartsheet are back in (Platforms & Infrastructure). In search, Skills-block items are kind "Skill" and Tools-block items are kind "Tool".
 
@@ -147,6 +144,10 @@ GitHub Pages cannot set custom response headers (HSTS preload, `frame-ancestors`
 - Page title "Stephen Carras | AI, Strategy & Operations"; `og:title` and `twitter:title` equal it. Meta description (147 characters): "Stephen Carras works across AI, strategy, operations, engineering and security, and builds AI workflows used by teams and executives. Seattle area." One-sentence summary (JSON-LD `description`, `og:description`, `twitter:description`): the same sentence ending "Based in the Seattle area."
 - Use the approved strings exactly; no present-tense ownership claims ("I lead", "I own", "I run") unless Stephen approves them.
 - Left unchanged in #53, pending Stephen's wording: the Contact intro (still names Chief of Staff), the How I work lead ("data-driven"), the last About paragraph ("turning ideas into execution"), the OG image alt text (matches the text in `og-image.png`), and the JSON-LD `jobTitle` ("Strategy & Operations Leader").
+
+## Decisions made with Stephen (2026-11-28)
+- Experience rebuilt as a company accordion from the Claude Design mock (Main.dc.html in the published design). InductEV shows one role: the Strategic Advisor role is removed. FTSE Russell has no Key accomplishments and no "An LSEG Business" pill. No per-role "Key impact +" buttons, no duplicate tenure pill, no role-count pills.
+- How I work uses numbered rows (01 to 06) instead of the 3-column grid. Copy unchanged.
 
 ## Open items
 - Domain name and whether the repo is public or private (not decided).

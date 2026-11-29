@@ -3,6 +3,7 @@
 // and aria-activedescendant points at the highlighted option.
 import { scrollItemIntoTrack } from './carousel';
 import { openContact } from './contact';
+import { openCompanyFor } from './experience';
 import { setRec } from './folds';
 import { $$, scrollBehavior, trapFocus } from './util';
 
@@ -181,10 +182,19 @@ export function initSearch() {
     }
     const el = e.i ? document.getElementById(e.i) : null;
     if (!el) return;
-    requestAnimationFrame(() => {
+    // A company or role in a closed Experience group: open it. Its cards grow for
+    // about 0.55s, so head for the company first and land on the role once they settle.
+    const opened = openCompanyFor(el);
+    const go = () => {
       el.scrollIntoView({ behavior: smooth, block: 'start' });
       if (/^(r|cw)-/.test(el.id)) flash(el);
-    });
+    };
+    if (opened && el.id.startsWith('r-') && smooth === 'smooth') {
+      el.closest('.jr-g')?.scrollIntoView({ behavior: smooth, block: 'start' });
+      window.setTimeout(go, 600);
+    } else {
+      requestAnimationFrame(go);
+    }
   }
 
   function flash(el: HTMLElement) {
