@@ -3,7 +3,8 @@
 // grid: the company (logo, name, tenure, "Expand all roles +" pill, status pills) on the
 // left, its roles on the right. Closed, a role shows its title and meta lines (duration,
 // dates, location). Open, every role card of that company morphs in place: the meta lines
-// collapse, and the pills, overview, key accomplishments and skills grow in, staggered.
+// collapse, and the pills, key accomplishments, overview (sentence, then its bullets) and
+// skills grow in, staggered.
 //
 // State is CSS-first: one hidden checkbox per company (input.jr-in, ids jr-0..jr-N) sits
 // before .jr-list, and sections.css styles "#jr-N:checked ~ .jr-list .jr-gN". The logo,
@@ -50,6 +51,9 @@ function shortPlace(location: string): string {
   const m = location.match(/^(.+), (.+), United States$/);
   return m && STATES[m[2]] ? `${m[1]}, ${STATES[m[2]]}` : location;
 }
+// "**$3.5M**" in roles.yaml marks a metric shown semi-bold. The odd segments get
+// <strong> in the template; everything stays escaped text (no set:html).
+const segments = (t: string) => t.split('**').map((text, i) => ({ text, strong: i % 2 === 1 }));
 const place = (r: { location?: string; workplace?: string }, short = false) =>
   r.location ? [short ? shortPlace(r.location) : r.location, r.workplace].filter(Boolean).join(' · ') : '';
 import SectionBackground from './SectionBackground.astro';
@@ -159,22 +163,29 @@ import SectionBackground from './SectionBackground.astro';
                         <div class="jr-bd">
                           <div>
                             <div class="jr-bi">
-                              <div>
-                                <h5 class="jr-h">Role Overview</h5>
-                                <p class="jr-ov">{[r.lead, r.summary].filter(Boolean).join(' ')}</p>
-                              </div>
                               {r.bullets && (
                                 <div>
                                   <h5 class="jr-h">Key accomplishments</h5>
-                                  <ul class="jr-ul">
+                                  <ul class="jr-ul jr-acc">
                                     {r.bullets.map((b) => (
-                                      <li>{b}</li>
+                                      <li>{segments(b).map((p) => (p.strong ? <strong>{p.text}</strong> : p.text))}</li>
                                     ))}
                                   </ul>
                                 </div>
                               )}
+                              <div>
+                                <h5 class="jr-h">Role Overview</h5>
+                                <p class="jr-ov">{[r.lead, r.summary].filter(Boolean).join(' ')}</p>
+                                {r.overviewBullets && (
+                                  <ul class="jr-ul jr-ovl">
+                                    {r.overviewBullets.map((b) => (
+                                      <li>{b}</li>
+                                    ))}
+                                  </ul>
+                                )}
+                              </div>
                               {r.skills && (
-                                <div>
+                                <div class="jr-skb">
                                   <h5 class="jr-h">Skills</h5>
                                   <div class="jr-pills">
                                     {r.skills.map((s) => (

@@ -1221,7 +1221,7 @@ details:not([open]) > summary.aboutrole .ab-o {
   color: var(--t3);
 }
 .jr-ov {
-  margin: 0 0 10px;
+  margin: 0 0 12px;
   font-size: 15px;
   line-height: 1.55;
   color: var(--m);
@@ -1249,8 +1249,25 @@ details:not([open]) > summary.aboutrole .ab-o {
   border-radius: 50%;
   background: var(--accent);
 }
+/* Key accomplishments: 16px in the primary text colour, metrics semi-bold. Overview
+   bullets: 15px, muted, a little tighter. Both use the accent dot above. */
+.jr-acc li {
+  font-size: 16px;
+  color: var(--t0);
+}
+.jr-acc strong {
+  font-weight: 600;
+  color: var(--t0);
+}
+.jr-ovl li {
+  margin-bottom: 8px;
+  color: var(--m);
+}
 .jr-bi > div + div {
   margin-top: 22px;
+}
+.jr-bi > .jr-skb {
+  margin-top: 12px;
 }
 .jr-bi > div + div .jr-h {
   margin-top: 0;
