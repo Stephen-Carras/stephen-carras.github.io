@@ -670,9 +670,11 @@ details:not([open]) > summary.aboutrole .ab-o {
   .wave .bbody {
     padding-bottom: 112px;
   }
-  #about .bbody > .about,
-  #how .bbody > .how-grid {
+  #about .bbody > .about {
     margin-top: 56px;
+  }
+  #how .bbody > .hw-l {
+    margin-top: 72px;
   }
   .wave h2,
   .wave h3,
@@ -1550,18 +1552,30 @@ html:not(.js) .rec-more {
   letter-spacing: -0.02em;
   color: var(--t0);
 }
-.how-grid {
+/* Numbered rows 01 to 06, text and number swapping sides on every other row (.hw-e),
+   one column under 720px with the number on top. The numbers use the section's text
+   colour: white on the dark wave, near-black on the light one. */
+.hw-l {
+  margin: 72px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.hw-r {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 56px 48px;
-  margin-top: 72px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 56px;
+  padding: 56px 0;
+  border-top: 1px solid var(--hair);
 }
-.how-item {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
+.hw-r:first-child {
+  border-top: 0;
+  padding-top: 0;
 }
-.how-item h3 {
+.hw-t {
+  max-width: 480px;
+}
+.hw-t h3 {
   margin: 0;
   font-size: 22px;
   line-height: 1.2;
@@ -1569,11 +1583,66 @@ html:not(.js) .rec-more {
   letter-spacing: -0.015em;
   color: var(--t0);
 }
-.how-item p {
+.hw-t h3::after {
+  content: '';
+  display: block;
+  width: 44px;
+  height: 2px;
+  margin: 12px 0 18px;
+  background: var(--t0);
+}
+.hw-t p {
   margin: 0;
   font-size: 17px;
   line-height: 1.6;
   color: var(--t3);
+}
+.hw-n {
+  justify-self: end;
+  font-size: clamp(120px, 18vw, 230px);
+  line-height: 0.8;
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  color: var(--t0);
+  user-select: none;
+}
+.hw-e .hw-t {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: end;
+  text-align: right;
+}
+.hw-e .hw-t h3::after {
+  margin-left: auto;
+}
+.hw-e .hw-n {
+  grid-column: 1;
+  grid-row: 1;
+  justify-self: start;
+}
+@media (max-width: 720px) {
+  .hw-r {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    padding: 40px 0;
+  }
+  .hw-n,
+  .hw-e .hw-n {
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: start;
+    font-size: 104px;
+  }
+  .hw-t,
+  .hw-e .hw-t {
+    grid-column: 1;
+    grid-row: 2;
+    justify-self: start;
+    text-align: left;
+  }
+  .hw-e .hw-t h3::after {
+    margin-left: 0;
+  }
 }
 
 /* ---- Beyond work -------------------------------------------------------- */

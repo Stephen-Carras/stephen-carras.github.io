@@ -10,8 +10,8 @@
 // is off there too, so everything is already visible).
 //
 // Elements marked .rv-own fade on their own view() timelines, not the section's:
-// Beyond work's .bbody (entry 0% to 45%) and every Experience company after the first
-// (entry 0px to 260px). Each gets its own "lat" once its fade has ended and loses it
+// Beyond work's .bbody (entry 0% to 45%), and every Experience company and How I work
+// row after the first (entry 0px to 260px). Each gets its own "lat" once its fade has ended and loses it
 // with the section's, once the whole section is below the screen.
 
 const IDS = ['about', 'focus', 'experience', 'education', 'how', 'recommendations', 'beyond', 'contact'];
@@ -19,6 +19,7 @@ const SELF = '.rv-own';
 // Where each .rv-own fade ends, as px above the bottom of the screen (motion.css).
 const ownEnd: Record<string, (h: number, vh: number) => number> = {
   experience: () => 260, // animation-range: entry 0px entry 260px
+  how: () => 260,
 };
 const OWN_END = (h: number, vh: number) => 0.45 * Math.min(h, vh); // entry 0% entry 45%
 

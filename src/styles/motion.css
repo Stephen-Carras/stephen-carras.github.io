@@ -704,8 +704,8 @@
        reaches the screen top (cover 100svh), and the title sits a quarter screen down.
        On --sec the title fades in from cover 88svh to 100svh, How I work's lead from
        90 to 102svh, and the content right beneath from 92 to 104svh: About's
-       paragraphs, How I work's six items, Experience's intro and first company. Every
-       later company (.rv-own) fades on its own view() timeline as it enters (entry 0px to
+       paragraphs, Experience's intro and first company, How I work's first row. Every
+       later company and row (.rv-own) fades on its own view() timeline as it enters (entry 0px to
        260px), latched per element. Opacity only, nothing slides up. --rise-end 120 is
        the latch threshold. Anchor links land with the title just under the nav, past
        the end of every fade. */
@@ -725,7 +725,8 @@
     .wave .bstage p.rise-a {
       animation-range: cover 90svh cover 102svh;
     }
-    #experience .jr-g.rv-own {
+    #experience .jr-g.rv-own,
+    #how .hw-r.rv-own {
       animation-timeline: view();
       animation-range: entry 0px entry 260px;
     }
@@ -1060,7 +1061,7 @@
   .trip,
   .gal-slide,
   .res-tile,
-  .how-item,
+  .hw-r,
   .jr-rb,
   .card,
   .degree {
