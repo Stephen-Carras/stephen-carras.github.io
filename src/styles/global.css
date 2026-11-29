@@ -55,6 +55,10 @@
   --ease: cubic-bezier(0.22, 0.7, 0.2, 1);
   --nav-h: 48px;
   --maxw: 1080px;
+  /* Swell pattern line strength (About, Experience, How I work). Light is a touch
+     higher than dark so the waves read equally in both (perceived lightness
+     difference about 5 in each). */
+  --swell-a: 0.067;
 }
 
 :root[data-theme='dark'] {
@@ -64,6 +68,7 @@
   --card: #1d1d1f;
   --cardw: #1d1d1f;
   --hair: #3a3a3c;
+  --swell-a: 0.06;
   --hair2: #2a2a2d;
   --t0: #f5f5f7;
   --t1: #f5f5f7;
@@ -106,6 +111,7 @@
     --card: #1d1d1f;
     --cardw: #1d1d1f;
     --hair: #3a3a3c;
+    --swell-a: 0.06;
     --hair2: #2a2a2d;
     --t0: #f5f5f7;
     --t1: #f5f5f7;
@@ -454,6 +460,9 @@ summary {
   height: 100%;
   color: var(--t0);
   pointer-events: none;
+}
+.sbg-swell path {
+  stroke-opacity: var(--swell-a);
 }
 @media print {
   .sbg {

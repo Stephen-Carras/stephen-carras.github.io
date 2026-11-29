@@ -3,7 +3,9 @@
 // <label for> it. This adds:
 // - Clicks: a label click would focus the hidden checkbox and the browser would scroll
 //   to it, so the click is cancelled and the checkbox flipped here. The meta lines
-//   (duration, dates, location) toggle too.
+//   (duration, dates, location) toggle too, and a closed role row opens its company
+//   from anywhere inside it (an open card only closes from its title, the logo, the
+//   name or the pill).
 // - Closing keeps the closed group's top where it was while the cards shrink (a rAF
 //   loop for about 800ms, never above the 96px under the sticky nav). Opening never
 //   scrolls.
@@ -89,11 +91,25 @@ export function initExperience() {
     const t = e.target as Element;
     if (t.closest('a')) return; // the TIME link
     const hit = t.closest('label.jr-hx') ?? t.closest('.jr-mt');
-    if (!hit) return;
-    const box = boxFor(hit);
-    if (!box) return;
+    if (hit) {
+      const box = boxFor(hit);
+      if (!box) return;
+      e.preventDefault();
+      setOpen(box, !box.checked);
+      return;
+    }
+    // A closed role row opens its company from anywhere inside it (blank space, gaps).
+    // Pointer convenience only: the title stays the keyboard control. An open card never
+    // closes this way, so its text can be selected and its links used.
+    const row = t.closest('.jr-rb');
+    if (!row) return;
+    const control = t.closest('a, button, input, select, textarea, summary, [tabindex]');
+    if (control && row.contains(control)) return; // its own controls keep their clicks
+    const box = boxFor(row);
+    if (!box || box.checked) return;
+    if (!(window.getSelection()?.isCollapsed ?? true)) return; // finishing a text selection
     e.preventDefault();
-    setOpen(box, !box.checked);
+    setOpen(box, true);
   });
 
   jr.addEventListener('keydown', (e) => {
