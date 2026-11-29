@@ -19,9 +19,11 @@ interface Props {
 }
 const { contact, linkedin, email } = Astro.props;
 const r = contact.rows;
+import SectionBackground from './SectionBackground.astro';
 ---
 
-<section id="contact" class="sec alt">
+<section id="contact" class="sec alt has-sbg">
+  <SectionBackground variant="trajectory" />
   <div class="wrap">
     <h2 class="h2-xl rise-a">{contact.heading}</h2>
     <p class="contact-intro rise-b">{contact.intro}</p>
