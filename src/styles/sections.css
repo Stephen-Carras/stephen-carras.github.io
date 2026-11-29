@@ -690,6 +690,24 @@ details:not([open]) > summary.aboutrole .ab-o {
   }
 }
 
+/* About, Experience and How I work: no wave photo. The pinned ::before photo layer is
+   not generated (content: none, so the image is never fetched) and the text shadow
+   that helped text read on the photo is off. The sections keep their wave colour
+   tokens (base colour, text, hairlines) and get a faint pattern instead
+   (components/SectionBackground.astro). The photos behind Results and Beyond work
+   stay. */
+#about::before,
+#experience::before,
+#how::before {
+  display: none;
+  content: none;
+}
+#about,
+#experience,
+#how {
+  --wvts: none;
+}
+
 /* ---- About -------------------------------------------------------------- */
 .about {
   max-width: 780px;
