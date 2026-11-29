@@ -7,7 +7,7 @@
 
 - id: network
   value: $3.46M
-  label: Future-proofed the network for higher production rates
+  label: Network modernization in progress to handle future rate increases
   source: Boeing
 
 - id: wifi
