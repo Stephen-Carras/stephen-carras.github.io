@@ -90,10 +90,10 @@
         - Partnered with infrastructure, network, and application teams to align security requirements across both companies.
         - Documented findings, tracked remediation progress, and reported status to leadership.
       bullets:
-        - Consolidated overlapping vendor contracts and standardized reporting across business units, generating **$3.5M** in recurring annual savings with AI-assisted processes.
         - Traced owners for **45K of 150K** unassigned assets in ServiceNow, cutting the unknown-owner backlog by **30%** and putting **39K** of them back under active patching and decommissioning.
         - Designed investment frameworks and portfolio dashboards that sped executive decisions on capital allocation and organizational design by **20%**.
         - Built the analysis behind **$4M** in enterprise deployment decisions, informing T-Mobile’s competitive positioning.
+        - Presented at cybersecurity Lunch & Learns on topics from nation-state threats to MFA/2FA technologies, drawing up to **1,300** live participants, the largest group on record.
       skills: [Cybersecurity Engineering, Engineering, Cross-functional Team Leadership, Strategic Planning, Dashboards, Tableau, Generative AI]
 
 - id: inductev

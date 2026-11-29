@@ -51,7 +51,7 @@ function shortPlace(location: string): string {
   const m = location.match(/^(.+), (.+), United States$/);
   return m && STATES[m[2]] ? `${m[1]}, ${STATES[m[2]]}` : location;
 }
-// "**$3.5M**" in roles.yaml marks a metric shown semi-bold. The odd segments get
+// "**$4M**" in roles.yaml marks a metric shown semi-bold. The odd segments get
 // <strong> in the template; everything stays escaped text (no set:html).
 const segments = (t: string) => t.split('**').map((text, i) => ({ text, strong: i % 2 === 1 }));
 const place = (r: { location?: string; workplace?: string }, short = false) =>
