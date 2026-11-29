@@ -10,11 +10,12 @@
 // and the wave sections' own colour tokens with no per-theme overrides. Opacities are
 // 3.5% to 10%: keep them that low. About, Experience and How I work all use swell
 // (one id per section); its line strength comes from --swell-a (global.css), 6% in
-// dark and 6.7% in light so the two read the same.
+// dark and 6.7% in light so the two read the same. What people say and Let's talk
+// both use voice (one id per section).
 //
 // Each <pattern> id is prefixed with the variant (or the `id` prop), so several
 // patterns can live on one page without clashing.
-export type Variant = 'swell' | 'blueprint' | 'network' | 'voice' | 'trajectory';
+export type Variant = 'swell' | 'blueprint' | 'network' | 'voice';
 interface Props {
   variant: Variant;
   /** Pattern id prefix; defaults to sbg-{variant}. Must be unique on the page. */
@@ -50,13 +51,6 @@ const uid = id ?? `sbg-${variant}`;
     variant === 'voice' && (
       <Fragment>
         <defs><pattern id={`${uid}`} width="480" height="240" patternUnits="userSpaceOnUse"><path d="M5 114.0V126.0M15 94.6V145.4M25 85.0V155.0M35 76.8V163.2M45 75.8V164.2M55 87.3V152.7M65 94.9V145.1M75 111.9V128.1M85 98.4V141.6M95 94.0V146.0M105 97.3V142.7M115 99.2V140.8M125 110.7V129.3M135 107.4V132.6M145 110.2V129.8M155 104.3V135.7M165 93.7V146.3M175 90.7V149.3M185 81.9V158.1M195 88.4V151.6M205 96.1V143.9M215 108.2V131.8M225 96.5V143.5M235 81.4V158.6M245 81.6V158.4M255 80.4V159.6M265 90.2V149.8M275 102.1V137.9M285 107.6V132.4M295 108.5V131.5M305 103.2V136.8M315 110.5V129.5M325 104.7V135.3M335 100.4V139.6M345 106.3V133.7M355 107.1V132.9M365 100.2V139.8M375 85.8V154.2M385 78.5V161.5M395 79.5V160.5M405 82.6V157.4M415 100.2V139.8M425 106.8V133.2M435 95.7V144.3M445 87.9V152.1M455 85.0V155.0M465 94.8V145.2M475 97.4V142.6" stroke="currentColor" fill="none" stroke-opacity=".06" stroke-width="2" stroke-linecap="round" /></pattern></defs><rect width="100%" height="100%" fill={`url(#${uid})`} />
-      </Fragment>
-    )
-  }
-  {
-    variant === 'trajectory' && (
-      <Fragment>
-        <defs><pattern id={`${uid}`} width="600" height="320" patternUnits="userSpaceOnUse"><path d="M0 70 Q300 -50 600 70" stroke="currentColor" fill="none" stroke-opacity="0.07" stroke-width="1" stroke-dasharray="2 7" stroke-linecap="round" /><circle cx="0" cy="70" r="2.5" fill="currentColor" fill-opacity="0.1" /><path d="M0 130 Q300 230 600 130" stroke="currentColor" fill="none" stroke-opacity="0.06" stroke-width="1" stroke-dasharray="2 7" stroke-linecap="round" /><circle cx="0" cy="130" r="2.5" fill="currentColor" fill-opacity="0.09" /><path d="M0 190 Q300 110 600 190" stroke="currentColor" fill="none" stroke-opacity="0.05" stroke-width="1" stroke-dasharray="2 7" stroke-linecap="round" /><circle cx="0" cy="190" r="2.5" fill="currentColor" fill-opacity="0.08" /><path d="M0 250 Q300 390 600 250" stroke="currentColor" fill="none" stroke-opacity="0.045" stroke-width="1" stroke-dasharray="2 7" stroke-linecap="round" /><circle cx="0" cy="250" r="2.5" fill="currentColor" fill-opacity="0.075" /></pattern></defs><rect width="100%" height="100%" fill={`url(#${uid})`} />
       </Fragment>
     )
   }
