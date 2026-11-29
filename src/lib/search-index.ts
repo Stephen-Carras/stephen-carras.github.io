@@ -70,7 +70,7 @@ export async function buildSearchIndex(): Promise<SearchEntry[]> {
     for (const r of co.roles) {
       out.push({
         k: 'Role', t: r.title, s: co.name, i: `r-${r.id}`,
-        extra: [r.lead, r.summary, ...(r.bullets ?? [])].filter(Boolean).join(' '),
+        extra: [r.lead, r.summary, ...(r.overviewBullets ?? []), ...(r.bullets ?? [])].filter(Boolean).join(' ').replaceAll('**', ''),
       });
       for (const sk of r.skills ?? []) {
         const e = skills.get(sk) ?? { companies: [], role: r.id };
