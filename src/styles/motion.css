@@ -171,8 +171,7 @@
       background-color 0.45s,
       box-shadow 0.45s;
   }
-  .jr-rb::after,
-  .jr-rb::before {
+  .jr-rb::after {
     transition: opacity 0.3s;
   }
   .jr-mt,
