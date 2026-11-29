@@ -378,12 +378,6 @@ details:not([open]) > summary.aboutrole .ab-o {
   color: var(--t0);
   overflow-wrap: break-word;
 }
-/* Thinner bar cursor after the statement (decorative; blinks in motion.css). */
-.hstmt .cur-bar {
-  width: 0.06em;
-  height: 0.8em;
-  margin-left: 0.1em;
-}
 .hsub {
   max-width: 640px;
   margin: 20px auto 0;
