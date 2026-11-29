@@ -13,9 +13,11 @@ interface Props {
   };
 }
 const { about } = Astro.props;
+import SectionBackground from './SectionBackground.astro';
 ---
 
-<section id="about" class="sec wave">
+<section id="about" class="sec wave has-sbg">
+  <SectionBackground variant="swell" />
   <div class="wrap bstage">
     <h2 class="h2 rise-a">{about.heading}<span class="cur" aria-hidden="true">_</span></h2>
   </div>

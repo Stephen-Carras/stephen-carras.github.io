@@ -9,9 +9,11 @@ const h = (await getEntry('howIWork', 'main'))!.data;
 // row on the section timeline; every later row (.rv-own) fades on its own view()
 // timeline as it enters. The bar cursor after the title is decorative (aria-hidden).
 const num = (n: number) => String(n + 1).padStart(2, '0');
+import SectionBackground from './SectionBackground.astro';
 ---
 
-<section id="how" class="sec wave">
+<section id="how" class="sec wave has-sbg">
+  <SectionBackground variant="signal" />
   <div class="wrap bstage">
     <h2 class="h2 rise-a">{h.heading}<span class="cur cur-bar" aria-hidden="true"></span></h2>
     <p class="lead-p rise-a">{h.lead}</p>

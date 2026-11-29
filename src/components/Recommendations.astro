@@ -12,9 +12,11 @@ interface Props {
   hint: string;
 }
 const recs = await inFileOrder('recommendations');
+import SectionBackground from './SectionBackground.astro';
 ---
 
-<section id="recommendations" class="sec alt">
+<section id="recommendations" class="sec alt has-sbg">
+  <SectionBackground variant="voice" />
   <div class="wrap">
     <h2 class="h2 rise-a"><span class="cmt" aria-hidden="true">&gt;</span>{Astro.props.heading}</h2>
     <div class="rise-b">

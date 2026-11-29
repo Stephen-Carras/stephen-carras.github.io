@@ -9,9 +9,11 @@ interface Props {
   heading: string;
 }
 const schools = await inFileOrder('education');
+import SectionBackground from './SectionBackground.astro';
 ---
 
-<section id="education" class="sec alt">
+<section id="education" class="sec alt has-sbg">
+  <SectionBackground variant="blueprint" />
   <div class="wrap">
     <h2 class="h2 rise-a"><span class="cmt" aria-hidden="true">#</span>{Astro.props.heading}</h2>
     <div class="rows">
