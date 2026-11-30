@@ -637,9 +637,12 @@
     }
     section#focus,
     section#contact {
-      padding-top: var(--band) !important;
       padding-bottom: var(--runway) !important;
       scroll-margin-top: calc(var(--nav-h) + 24px - var(--band));
+    }
+    /* Contact's top padding is set once, in sections.css. */
+    section#focus {
+      padding-top: var(--band) !important;
     }
     section#about,
     section#focus,
@@ -653,8 +656,6 @@
     section#contact {
       box-sizing: border-box;
       min-height: 100svh;
-      /* "Let's talk." sits 192px higher than the shared band, never closer than 24px. */
-      padding-top: max(24px, calc(var(--band) - 192px)) !important;
     }
     /* --rise-end is the "fully in" point in svh. The range below reads it, and so does
        scripts/section-latch.ts (its latch threshold), so the two can't drift apart. */
