@@ -6,6 +6,7 @@
 //
 // The "fully in" point is each section's --rise-end (svh), the same custom property
 // the CSS animation-range reads. Section top at (100 - end) svh = cover end svh.
+// Expertise & Tools sets --rise-end-len instead (a length, read in px).
 // Off under reduced motion and without scroll-driven animations (the CSS entrance
 // is off there too, so everything is already visible).
 //
@@ -38,10 +39,16 @@ export function initSectionLatch() {
   probe.setAttribute('aria-hidden', 'true');
   document.body.appendChild(probe);
   let svh = 0; // px for 100svh
-  let ends: number[] = [];
+  let ends: number[] = []; // px above the bottom of the screen (cover end)
   const measure = () => {
     svh = probe.offsetHeight || window.innerHeight;
-    ends = sections.map((s) => parseFloat(getComputedStyle(s).getPropertyValue('--rise-end')) || 107);
+    ends = sections.map((s) => {
+      const cs = getComputedStyle(s);
+      // Expertise & Tools: a registered length (px), mixing svh and px (motion.css).
+      const len = parseFloat(cs.getPropertyValue('--rise-end-len'));
+      if (len > 0) return len;
+      return ((parseFloat(cs.getPropertyValue('--rise-end')) || 107) * svh) / 100;
+    });
   };
 
   const update = () => {
@@ -49,7 +56,7 @@ export function initSectionLatch() {
     sections.forEach((s, n) => {
       const top = s.getBoundingClientRect().top;
       if (!s.classList.contains('lat')) {
-        if (top <= ((100 - ends[n]!) * svh) / 100) s.classList.add('lat');
+        if (top <= svh - ends[n]!) s.classList.add('lat');
       } else if (top >= svh) {
         s.classList.remove('lat');
       }
