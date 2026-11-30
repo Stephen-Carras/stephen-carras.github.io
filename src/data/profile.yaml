@@ -18,6 +18,7 @@ stephen:
     - { label: Experience, href: "#experience" }
     - { label: Education, href: "#education" }
     - { label: Recommendations, href: "#recommendations" }
+    - { label: Beyond work, href: "#beyond" }
     - { label: Contact, href: "#contact" }
 
   # Section headings and small labels that don't belong to another data file.

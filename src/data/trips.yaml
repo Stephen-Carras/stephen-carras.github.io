@@ -1,4 +1,4 @@
-# Trips & places carousel, in display order. Photos live in source-images/;
+# Trips & Places panels, in display order. Photos live in source-images/;
 # alt text comes from source-images/image-manifest.json.
 
 - { id: toronto, place: Toronto, country: Canada, photo: trip-toronto.jpg }

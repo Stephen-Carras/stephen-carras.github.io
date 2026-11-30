@@ -199,16 +199,13 @@ const gallery = defineCollection({
   schema: z.object({
     portrait: image,
     heading: text,
-    text,
-    caption: text,
-    photos: z.array(image).min(2),
+    paragraphs: z.array(text).min(1),
+    photographyHeading: text,
+    photos: z.array(z.object({ file: image, caption: text })).min(2),
   }),
 });
 
 const labelled = <T extends z.ZodType>(item: T) => z.object({ heading: text, items: z.array(item).min(1) });
-// A card list with a "Full list" pop-up: the card shows featured items, the pop-up all.
-const fullList = <T extends z.ZodType>(item: T) =>
-  labelled(item).extend({ fullListLabel: text, dialogTitle: text, dialogSubtitle: text });
 
 const beyond = defineCollection({
   loader: file('src/data/beyond.yaml'),
@@ -216,11 +213,25 @@ const beyond = defineCollection({
     heading: text,
     intro: text,
     tripsHeading: text,
-    hobbies: labelled(text),
-    books: fullList(z.object({ title: text, author: text, url: z.url().optional(), featured: z.boolean().default(false) })),
-    music: fullList(z.object({ name: text, url: z.url().optional(), featured: z.boolean().default(false) })).extend({
-      playlist: z.url().optional(),
-    }),
+    hobbies: z
+      .object({
+        heading: text,
+        featured: z.array(text).min(1),
+        showAllLabel: text,
+        showFewerLabel: text,
+        groups: z
+          .array(
+            z.object({
+              name: text,
+              kind: z.enum(['Podcast', 'Interest', 'Book', 'Music']),
+              items: z.array(z.object({ name: text, by: text.optional() })).min(1),
+            }),
+          )
+          .min(1),
+      })
+      .refine((h) => h.featured.every((f) => h.groups.some((g) => g.items.some((i) => i.name === f))), {
+        message: 'Every featured hobby must match an item in a group',
+      }),
     askMeAbout: labelled(text),
     now: labelled(z.object({ label: text, text })),
   }),
