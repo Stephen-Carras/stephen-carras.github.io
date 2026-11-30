@@ -631,13 +631,6 @@ details:not([open]) > summary.aboutrole .ab-o {
     background: var(--wvov);
     filter: var(--wvfl);
   }
-  /* The photo layer is added by scripts/section-photos.ts when the section is about
-     two screens away, so it doesn't slow down the hero on first load. */
-  .wave.photo-on::before {
-    background:
-      var(--wvov),
-      var(--wvimg) 50% 50% / cover no-repeat;
-  }
   .wave .bstage {
     display: block;
     padding-top: 25vh;
