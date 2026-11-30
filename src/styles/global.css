@@ -28,9 +28,8 @@
   --awfg: #9a4a00;
 
   /* Wave sections (About, Experience, How I work; sections.css .wave) and What
-     people say cards. The url() tokens are only used once a wave section is near
-     (.photo-on), so each theme loads only its own image. */
-  --wvimg: url('../../source-images/wave-light-background.jpg');
+     people say cards. The sections have no wave photo (sections.css), so there is
+     no image token. */
   --wvov: linear-gradient(180deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0) 45%, rgba(255, 255, 255, 0.12));
   --wvfl: none;
   --wvbg: #f5f5f7;
@@ -81,7 +80,6 @@
   --navkh: #ffffff;
   --awbg: rgba(255, 159, 10, 0.16);
   --awfg: #ffb340;
-  --wvimg: url('../../source-images/wave-dark-background.jpg');
   --wvov: linear-gradient(180deg, rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.38) 50%, rgba(0, 0, 0, 0.55));
   --wvfl: brightness(1) contrast(1.05);
   --wvbg: #050607;
@@ -124,8 +122,7 @@
     --navkh: #ffffff;
     --awbg: rgba(255, 159, 10, 0.16);
     --awfg: #ffb340;
-    --wvimg: url('../../source-images/wave-dark-background.jpg');
-    --wvov: linear-gradient(180deg, rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.38) 50%, rgba(0, 0, 0, 0.55));
+      --wvov: linear-gradient(180deg, rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.38) 50%, rgba(0, 0, 0, 0.55));
     --wvfl: brightness(1) contrast(1.05);
     --wvbg: #050607;
     --wvt0: #ffffff;
