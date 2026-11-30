@@ -21,6 +21,11 @@
       workplace: On-site
       lead: "Subsidiary Strategy & Risk Lead:"
       summary: Created as the prior role’s scope expanded; serve as the primary point of contact for technology strategy and governance across Boeing Commercial Airplanes’ subsidiaries, reporting status directly to the VP-level business partner and organizational directors.
+      overviewBullets:
+        - Maintain a risk register for subsidiaries and track remediation to closure.
+        - Run recurring governance reviews with subsidiary IT and security leaders.
+        - Act as the link between subsidiary leadership and Boeing enterprise security, resolving conflicts between the two.
+        - Produce monthly VP-level executive dashboards and status updates showing posture, progress, and open risks.
       bullets:
         - Coordinate with the CISO of Spirit AeroSystems and other security managers and teams to successfully merge Spirit with Boeing.
         - Own milestone alignment for a multi-year transformation roadmap, keeping enterprise technology and governance deliverables on schedule.
