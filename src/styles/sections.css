@@ -2070,9 +2070,11 @@ html:not(.js) .rec-more {
 }
 
 /* ---- Contact ------------------------------------------------------------ */
-/* Top padding 192px less than other sections, with a 24px minimum: max(24px, 96px - 192px). */
+/* The one rule for Contact's top padding: "Let's talk." sits about 38% of the screen
+   height below the section's top edge, never closer than 24px. (motion.css sets the
+   bottom padding and minimum height, not the top.) */
 section#contact {
-  padding-top: 24px;
+  padding-top: max(24px, 36svh);
 }
 .h2-xl {
   margin: 0;
