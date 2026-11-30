@@ -1,6 +1,6 @@
 // Builds the site search index at build time from the content files.
 // Kinds and ranking follow CLAUDE.md "Search". Entries with the same title are merged
-// into one row with combined kinds (e.g. "Music · Now"), so there are no duplicates.
+// into one row with combined kinds (e.g. "Skill · Tool"), so there are no duplicates.
 import { getCollection, getEntry } from 'astro:content';
 import { inFileOrder } from './order';
 
@@ -8,13 +8,13 @@ import { inFileOrder } from './order';
 export const KIND_ORDER = [
   'Company', 'Role', 'Skill', 'Tool', 'Education', 'Coursework', 'Result',
   'Recommendation', 'About', 'How I work', 'Place', 'Interest', 'Book', 'Music', 'Podcast',
-  'Ask me about', 'Now', 'Recognition', 'Contact', 'Jump to',
+  'Recognition', 'Contact', 'Jump to',
 ] as const;
 type Kind = (typeof KIND_ORDER)[number];
 
 /** One row in the index, kept short because it ships inside the page. */
 export interface SearchEntry {
-  k: string; // kind(s), "Music · Now"
+  k: string; // kind(s), "Skill · Tool"
   t: string; // title
   s: string; // subtitle
   h: string; // haystack: normalized (lowercase, accents stripped) searchable text
@@ -127,8 +127,6 @@ export async function buildSearchIndex(): Promise<SearchEntry[]> {
       out.push({ k: g.kind, t: it.name, s, i: 'hobbies', o: 'hob-all' });
     }
   }
-  for (const a of beyond.askMeAbout.items) out.push({ k: 'Ask me about', t: a, s: '', i: 'beyond' });
-  for (const n of beyond.now.items) out.push({ k: 'Now', t: n.text, s: n.label, i: 'beyond' });
 
   for (const { id, data: r } of recs) {
     out.push({ k: 'Recommendation', t: r.name, s: r.title, i: `rec-${id}`, a: 'rec', rc: id, extra: `${r.quote} ${r.relation}` });

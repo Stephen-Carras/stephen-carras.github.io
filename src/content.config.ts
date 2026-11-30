@@ -205,7 +205,6 @@ const gallery = defineCollection({
   }),
 });
 
-const labelled = <T extends z.ZodType>(item: T) => z.object({ heading: text, items: z.array(item).min(1) });
 
 const beyond = defineCollection({
   loader: file('src/data/beyond.yaml'),
@@ -232,8 +231,6 @@ const beyond = defineCollection({
       .refine((h) => h.featured.every((f) => h.groups.some((g) => g.items.some((i) => i.name === f))), {
         message: 'Every featured hobby must match an item in a group',
       }),
-    askMeAbout: labelled(text),
-    now: labelled(z.object({ label: text, text })),
   }),
 });
 

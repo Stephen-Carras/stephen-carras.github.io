@@ -2,8 +2,8 @@
 // Beyond work, top to bottom: "A little about me" (portrait beside four paragraphs),
 // Hobbies & Interests (featured pills, shuffled on load, and a "Show all" breakdown
 // that morphs like Expertise & Tools: scripts/comp-morph.ts), Trips & Places
-// (expanding photo panels, CSS only), Photography (a staggered grid), then the
-// "Ask me about" and "Now" cards.
+// (expanding photo panels, CSS only) and Photography (a staggered grid), where the
+// section ends.
 // Two blocks over one pinned photo (sections.css, motion.css): .bstage > .bpin holds
 // the title and intro (pinned on large screens), .bbody everything else. Everything in
 // .bbody marked .rv-own fades on its own view() timeline and is latched one by one
@@ -103,26 +103,6 @@ const hobTotal = hob.groups.reduce((n, grp) => n + grp.items.length, 0);
             );
           })
         }
-      </div>
-    </div>
-
-    <div class="bw-grid">
-      <div class="card rise-b rv-own">
-        <h3 class="h3">{b.askMeAbout.heading}</h3>
-        <ul class="ask">{b.askMeAbout.items.map((t) => <li>{t}</li>)}</ul>
-      </div>
-      <div class="card rise-b rv-own">
-        <h3 class="h3"><span class="bdot" aria-hidden="true"></span>{b.now.heading}</h3>
-        <div class="now">
-          {
-            b.now.items.map((n) => (
-              <div class="now-r">
-                <span class="now-l">{n.label}</span>
-                <span class="now-t">{n.text}</span>
-              </div>
-            ))
-          }
-        </div>
       </div>
     </div>
   </div>
