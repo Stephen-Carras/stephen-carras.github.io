@@ -1,15 +1,20 @@
-# Photo gallery ("A little about me"), in display order. Stephen edits `text`.
-# Alt text for each photo comes from source-images/image-manifest.json.
+# Beyond work: "A little about me" (portrait and paragraphs; Stephen edits them) and the
+# Photography grid, in display order. Alt text for each photo comes from
+# source-images/image-manifest.json; `caption` is the short line shown on the tile.
 
 main:
   portrait: mark.jpg
   heading: A little about me
-  text: "I was born in Seattle and have always called it home, though during my summers my mom took me to visit family and historical sites in New England, and the entire family went on road trips across the American West sometimes. The Pacific Northwest is still my favorite place to photograph: water, mountains, and good light. Away from the keyboard you'll find me traveling, reading, gaming, or planning the next trip. Below are some of my shots, places I've been, and the hobbies, music, and books I love."
-  caption: Swipe through
+  paragraphs:
+    - "I was born in the Seattle area and have called it home for most of my life. As a kid I took summer trips to New England with my mom to visit family and see historical sites. I was always drawn to history, and seeing it first-hand changed how I understand the country. Being neurodivergent and an INTJ, my brain is hyper-wired for pattern recognition and understanding data. Looking back, this allowed me not only to understand how actions in history compounded into future results, but it also gave me an application for the complexities of decision-making, especially in situations where there is no truly clear pathway forward. I always think back to Little Round Top at the Battle of Gettysburg. We hear about it in history class as an anecdote to the larger battle, but standing there on that small hill surrounded by Pennsylvania fields, you begin to appreciate how Colonel Chamberlain, the commander of the 20th Maine, was able not only to save the Union Army by holding out but also to shape American and world history. If he and his men had been dislodged by the Confederates, the Union would certainly have lost the battle and likely the war. That ability to understand situations in their totality is a skill I bring not only to my personal life but also to my work."
+    - "One of my other favorite things as a kid was taking family road trips across the American West. I have driven across the country several times. One of the things I love most about being on the road is the various perspectives I get from the people in the towns and cities I stop in along the way. When you fly across a continent, it's a very impersonal interaction with a country. When you stop for gas or food, you naturally strike up conversations with people, learn about the places you're driving through, and can experience detours that sometimes allow you to view truly stunning landscapes. Even with all that travel, the Pacific Northwest is still my favorite place to live. I love photographing the water, the mountains, and a good sunset. One of the reasons I love photography is that it forces you to slow down and truly appreciate the world in front of you. I'm obsessive about design, layouts, color, and composition (it's the reason I custom-made this entire website). A good photograph combines these and leaves the viewer feeling like they experienced a piece of a unique moment that passed."
+    - "Away from the keyboard you'll find me traveling, reading, listening to podcasts, gaming, or planning the next trip. I'm happiest around animals, especially rescues. I grew up with four dogs, and throughout my life I've continued to have rescues, especially older rescues who need a loving home. My parents volunteer with animal organizations, and that has had a large impact on me throughout my life. When I'm traveling or on the road going into the office, I'm usually listening to EDM or a podcast about founders, business, or current technology."
+    - "What drives me is helping others grow, staying deeply curious about the world, and continually learning and applying what I know, all in service of a mission that matters."
+  photographyHeading: Photography
   photos:
-    - gallery-1-driftwood.jpg
-    - gallery-2-seattle-skyline.jpg
-    - gallery-3-silhouettes.jpg
-    - gallery-4-olympics.jpg
-    - gallery-5-hilltop-rainier.jpg
-    - gallery-6-rainier.jpg
+    - { file: gallery-1-driftwood.jpg, caption: "Driftwood stump, sunset surf" }
+    - { file: gallery-2-seattle-skyline.jpg, caption: "Seattle skyline, golden hour" }
+    - { file: gallery-3-silhouettes.jpg, caption: "Beach silhouettes at sunset" }
+    - { file: gallery-4-olympics.jpg, caption: "Snow-capped range over the water" }
+    - { file: gallery-5-hilltop-rainier.jpg, caption: "Mount Rainier from a hilltop" }
+    - { file: gallery-6-rainier.jpg, caption: "Rainier through the evergreens" }

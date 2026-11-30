@@ -4,9 +4,8 @@
 import { duration } from '../lib/dates';
 import { initSectionPhotos } from './section-photos';
 import { initCarousels } from './carousel';
-import { initCompMorph } from './comp-morph';
+import { initPillMorphs } from './comp-morph';
 import { initContact } from './contact';
-import { initDialogs } from './dialogs';
 import { initExperience } from './experience';
 import { initFolds } from './folds';
 import { initSearch } from './search';
@@ -85,10 +84,9 @@ if (!isApple) document.querySelectorAll('[data-kbd]').forEach((k) => (k.textCont
 initCarousels();
 initFolds();
 initContact();
-initDialogs();
 initExperience();
 initSearch();
-initCompMorph();
+initPillMorphs();
 initSectionLatch();
 initSectionPhotos();
 

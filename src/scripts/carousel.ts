@@ -1,4 +1,4 @@
-// Looping carousels (Recommendations, Trips & places, photo gallery).
+// Looping carousel (Recommendations).
 // Items are rendered once in the HTML. Here we add a clone set before and after
 // (aria-hidden, links and buttons tabindex="-1", ids removed), start on the middle
 // set, and once scrolling settles (~140ms) jump by exactly one set width with

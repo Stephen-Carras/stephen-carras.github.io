@@ -1,38 +1,60 @@
-# Beyond work (everything except the gallery and trips, which have their own files).
+# Beyond work (everything except "A little about me", the photos and trips, which have their own files).
 
 main:
   heading: Beyond work
   intro: "The person behind the resume: where I've been, what I do with my time, and what I'd love to talk about over coffee."
-  tripsHeading: Trips & places
+  tripsHeading: Trips & Places
+  # Hobbies & Interests: `featured` pills (shuffled on each page load) and, under
+  # "Show all", every item in labelled rows. Each featured pill must match an item by
+  # name (for a book, its title). The count in the label is computed from the groups.
+  # `kind` is the search-index kind for the row's items.
   hobbies:
-    heading: Hobbies & interests
-    items: [Traveling, Road Trips, Designing Houses, History, Making Podcasts with AI, Finance & Investing, Building My GitHub Profile, Planning Trips with Muse, Reading Biographies, Watching Netflix]
-  # Books and artists: add `url` to make a row a link (opens in a new tab).
-  # `featured: true` items show on the card; every item shows in the full-list pop-up.
-  # The "Full ... list" button appears only once at least one item is not featured.
-  books:
-    heading: Favorite books
-    fullListLabel: Full reading list
-    dialogTitle: Reading list
-    dialogSubtitle: Tap a title to open it.
-    items:
-      - { title: Titan, author: Ron Chernow, featured: true }
-      - { title: Elon Musk, author: Walter Isaacson, featured: true }
-      - { title: Talk Like TED, author: Carmine Gallo, featured: true }
-      - { title: The Everything Store, author: Brad Stone, featured: true }
-  music:
-    heading: Music
-    fullListLabel: Full music list
-    dialogTitle: Music
-    dialogSubtitle: Tap an artist to open it in Spotify.
-    # Add a public Spotify/Apple Music playlist URL here when available (link only, no embed).
-    items:
-      - { name: ILLENIUM, featured: true }
-      - { name: BLACKPINK, featured: true }
-      - { name: BAND-MAID, featured: true }
-      - { name: Brantley Gilbert, featured: true }
-      - { name: Marshmello, featured: true }
-      - { name: Skillet, featured: true }
+    heading: Hobbies & Interests
+    featured: [David Senra, Founders, Wall Street Breakfast, Traveling, Road Trips, Titan, Talk Like TED, ILLENIUM, BLACKPINK, //Opcode]
+    showAllLabel: "Show all {n} +"
+    showFewerLabel: Show fewer −
+    groups:
+      - name: Podcasts
+        kind: Podcast
+        items:
+          - { name: David Senra }
+          - { name: Founders }
+          - { name: TBPN }
+          - { name: Big Deal }
+          - { name: "WSJ What's News" }
+          - { name: The Shawn Ryan Show }
+          - { name: Moonshots with Peter Diamandis }
+          - { name: The Diary Of A CEO }
+          - { name: The Joe Rogan Experience }
+          - { name: The Watch Floor with Sarah Adams }
+          - { name: Bloomberg News Now }
+          - { name: Wall Street Breakfast }
+      - name: Hobbies & Interests
+        kind: Interest
+        items:
+          - { name: Traveling }
+          - { name: Road Trips }
+          - { name: Designing Houses }
+          - { name: History }
+          - { name: Making Podcasts with AI }
+          - { name: Finance & Investing }
+      - name: Books
+        kind: Book
+        items:
+          - { name: Titan, by: Ron Chernow }
+          - { name: Elon Musk, by: Walter Isaacson }
+          - { name: Talk Like TED, by: Carmine Gallo }
+          - { name: The Everything Store, by: Brad Stone }
+      - name: Music
+        kind: Music
+        items:
+          - { name: ILLENIUM }
+          - { name: BLACKPINK }
+          - { name: BAND-MAID }
+          - { name: Brantley Gilbert }
+          - { name: Marshmello }
+          - { name: Skillet }
+          - { name: //Opcode }
   askMeAbout:
     heading: Ask me about
     items:
