@@ -141,7 +141,7 @@ export async function buildSearchIndex(): Promise<SearchEntry[]> {
   out.push({
     k: 'Contact',
     t: c.openTo.label,
-    s: openTo.map((g) => g.label).join(' · '),
+    s: cfg.contact.sub ?? openTo.map((g) => g.label).join(' · '),
     i: 'contact',
     extra: `${openTo.map((g) => g.description).join(' ')} ${where} ${c.where.also} ${cfg.contact.keywords}`,
   });
