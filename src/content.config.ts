@@ -271,7 +271,8 @@ const search = defineCollection({
       school: z.object({ sub: text, keywords: text }),
       degrees: z.record(z.string(), z.object({ sub: text, coursework: text.optional() })),
     }),
-    contact: z.object({ keywords: text }),
+    // sub: the Contact "Open to" row's subtitle in search (default: the group labels).
+    contact: z.object({ keywords: text, sub: text.optional() }),
   }),
 });
 
