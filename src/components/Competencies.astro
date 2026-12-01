@@ -1,13 +1,12 @@
 ---
-// Expertise & Tools (id "focus"): highlighted chips; "Show all N +" (native <details>)
+// Expertise & Tools (id "focus"): highlighted chips; "Show all +" (native <details>)
 // replaces them with every item, in labelled blocks (Skills, Tools) of group rows.
-// N is computed from the data. Entrance (motion.css): the heading, the chip row and the
+// Entrance (motion.css): the heading, the chip row and the
 // Show all wrapper fade up together on the section's --sec timeline. Show all / Show
 // fewer: scripts/comp-morph.ts glides the featured chips to and from their twins.
 import { getEntry } from 'astro:content';
 
 const c = (await getEntry('competencies', 'core'))!.data;
-const total = c.blocks.reduce((n, b) => n + b.groups.reduce((m, g) => m + g.items.length, 0), 0);
 // Running row index across blocks, so the open stagger flows through all rows (d0, d1, ...).
 let row = 0;
 const blocks = c.blocks.map((b) => ({ ...b, groups: b.groups.map((g) => ({ ...g, d: row++ })) }));
@@ -25,7 +24,7 @@ import SectionBackground from './SectionBackground.astro';
       <div class="comp-more rise-b">
         <details id="comp-all">
           <summary class="aboutrole">
-            <span class="ab-c">{c.showAllLabel.replace('{n}', String(total))}</span>
+            <span class="ab-c">{c.showAllLabel}</span>
             <span class="ab-o">{c.showFewerLabel}</span>
           </summary>
           <div class="comp-groups">

@@ -86,6 +86,5 @@ core:
             - GitHub
             - n8n
             - Power Automate
-  # "{n}" is replaced with the computed total.
-  showAllLabel: "Show all {n} +"
+  showAllLabel: Show all +
   showFewerLabel: Show fewer −
