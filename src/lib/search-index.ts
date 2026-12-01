@@ -108,7 +108,7 @@ export async function buildSearchIndex(): Promise<SearchEntry[]> {
     for (const d of school.degrees) {
       out.push({
         k: 'Education', t: d.title, s: cfg.education.degrees[d.id]?.sub ?? d.detail ?? '', i: 'education',
-        extra: [d.detail, d.note].filter(Boolean).join(' '),
+        extra: [d.detail, d.note, ...(d.courseworkGroups?.map((g) => g.name) ?? [])].filter(Boolean).join(' '),
       });
     }
   }
