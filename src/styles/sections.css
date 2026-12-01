@@ -986,7 +986,7 @@ details:not([open]) > summary.aboutrole .ab-o {
   flex-wrap: wrap;
   gap: 8px;
 }
-/* Grouped coursework (MBA): labelled rows like Expertise & Tools' "Show all", the
+/* Grouped coursework (MBA, Master's): labelled rows like Expertise & Tools' "Show all", the
    label on the left (wraps above the pills when narrow), a hairline above the second
    row, and one class per line. */
 .cw-rows {
