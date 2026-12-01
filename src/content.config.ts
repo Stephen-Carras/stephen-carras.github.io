@@ -99,7 +99,7 @@ const competencies = defineCollection({
           }),
         )
         .min(1),
-      showAllLabel: text.includes('{n}'),
+      showAllLabel: text,
       showFewerLabel: text,
     })
     .refine(
@@ -109,7 +109,7 @@ const competencies = defineCollection({
     .refine((c) => {
       const all = c.blocks.flatMap((b) => b.groups.flatMap((g) => g.items));
       return new Set(all).size === all.length;
-    }, 'No item may appear in more than one group (the "Show all" count depends on it)'),
+    }, 'No item may appear in more than one group'),
 });
 
 const role = z.object({

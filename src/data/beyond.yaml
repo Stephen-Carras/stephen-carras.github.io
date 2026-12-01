@@ -6,12 +6,12 @@ main:
   tripsHeading: Trips & Places
   # Hobbies & Interests: `featured` pills (shuffled on each page load) and, under
   # "Show all", every item in labelled rows. Each featured pill must match an item by
-  # name (for a book, its title). The count in the label is computed from the groups.
+  # name (for a book, its title).
   # `kind` is the search-index kind for the row's items.
   hobbies:
     heading: Hobbies & Interests
     featured: [David Senra, Founders, Wall Street Breakfast, Traveling, Road Trips, Titan, Talk Like TED, ILLENIUM, BLACKPINK, //Opcode]
-    showAllLabel: "Show all {n} +"
+    showAllLabel: Show all +
     showFewerLabel: Show fewer −
     groups:
       - name: Podcasts

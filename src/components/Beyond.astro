@@ -18,7 +18,6 @@ const g = (await getEntry('gallery', 'main'))!.data;
 const trips = await inFileOrder('trips');
 const portrait = img(g.portrait);
 const hob = b.hobbies;
-const hobTotal = hob.groups.reduce((n, grp) => n + grp.items.length, 0);
 ---
 
 <section id="beyond" class="sec beyond">
@@ -45,7 +44,7 @@ const hobTotal = hob.groups.reduce((n, grp) => n + grp.items.length, 0);
       <div class="hob-more rise-b rv-own">
         <details id="hob-all">
           <summary class="aboutrole">
-            <span class="ab-c">{hob.showAllLabel.replace('{n}', String(hobTotal))}</span>
+            <span class="ab-c">{hob.showAllLabel}</span>
             <span class="ab-o">{hob.showFewerLabel}</span>
           </summary>
           <div class="hob-groups">
