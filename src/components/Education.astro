@@ -40,11 +40,31 @@ import SectionBackground from './SectionBackground.astro';
                           <span class="ab-c">Coursework ({d.coursework.length}) +</span>
                           <span class="ab-o">Hide coursework −</span>
                         </summary>
-                        <div class="cw">
-                          {d.coursework.map((c, k) => (
-                            <span class={`k${k}`}>{c}</span>
-                          ))}
-                        </div>
+                        {d.courseworkGroups ? (
+                          // Labelled rows like Expertise & Tools' "Show all"; one class per
+                          // line. The stagger index (k) runs on across the rows.
+                          <div class="cw-rows">
+                            {d.courseworkGroups.map((g, n) => {
+                              const k0 = d.courseworkGroups!.slice(0, n).reduce((t, x) => t + x.items.length, 0);
+                              return (
+                                <div class="cw-row">
+                                  <div class="cw-name">{g.name}</div>
+                                  <div class="cw cw-col">
+                                    {g.items.map((c, k) => (
+                                      <span class={`k${k0 + k}`}>{c}</span>
+                                    ))}
+                                  </div>
+                                </div>
+                              );
+                            })}
+                          </div>
+                        ) : (
+                          <div class="cw">
+                            {d.coursework.map((c, k) => (
+                              <span class={`k${k}`}>{c}</span>
+                            ))}
+                          </div>
+                        )}
                       </details>
                     )}
                   </div>

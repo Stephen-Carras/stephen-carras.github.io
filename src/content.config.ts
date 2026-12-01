@@ -156,13 +156,23 @@ const education = defineCollection({
     school: text,
     logo: image,
     degrees: z.array(
-      z.object({
-        id: text,
-        title: text,
-        detail: text.optional(),
-        note: text.optional(),
-        coursework: z.array(text).optional(),
-      }),
+      z
+        .object({
+          id: text,
+          title: text,
+          detail: text.optional(),
+          note: text.optional(),
+          // Either one flat list, or labelled groups (MBA: Core / Concentration
+          // Classes). Groups are flattened into `coursework` below, so the toggle
+          // count and the search index read one list either way.
+          coursework: z.array(text).optional(),
+          courseworkGroups: z.array(z.object({ name: text, items: z.array(text).min(1) })).min(1).optional(),
+        })
+        .refine((d) => !(d.coursework && d.courseworkGroups), 'Use coursework or courseworkGroups, not both')
+        .transform((d) => ({ ...d, coursework: d.coursework ?? d.courseworkGroups?.flatMap((g) => g.items) }))
+        // The pills' stagger classes run k0..k18 (motion.css), and no class may repeat.
+        .refine((d) => (d.coursework?.length ?? 0) <= 19, 'At most 19 coursework items (stagger classes k0..k18)')
+        .refine((d) => new Set(d.coursework).size === (d.coursework?.length ?? 0), 'A coursework item is listed twice'),
     ),
   }),
 });

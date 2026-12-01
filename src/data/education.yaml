@@ -8,26 +8,31 @@
       title: Master of Business Administration (MBA)
       detail: Double Concentrations in Engineering Leadership and Innovation Management and Management Consulting
       note: 3.93 GPA
-      coursework:
-        - Team Performance
-        - Financial Accounting
-        - Leadership Communications and Change Management
-        - Data Analysis for Decision Making
-        - Marketing in a Global Environment
-        - Financial Management
-        - Managing and Leading People in Organizations
-        - Economics for Business Strategy
-        - Managing Supply Chains in Global Markets
-        - Ethical and Responsible Business Leadership
-        - Global Strategic Management
-        - Corporate Innovation and Entrepreneurship
-        - Managing in the Digital Economy
-        - Project Management for Professionals
-        - Engineering Across Cultures and Nations
-        - Engineering Product Innovation
-        - Business Transformation Consulting
-        - Management Consulting Methods and Practices
-        - Strategy Implementation and Organizational Change
+      # Shown as two labelled rows (no counts); the toggle counts all of them (19).
+      courseworkGroups:
+        - name: Core Classes
+          items:
+            - Team Performance
+            - Financial Accounting
+            - Financial Management
+            - Leadership Communications and Change Management
+            - Data Analysis for Decision Making
+            - Marketing in a Global Environment
+            - Managing and Leading People in Organizations
+            - Economics for Business Strategy
+            - Managing Supply Chains in Global Markets
+            - Ethical and Responsible Business Leadership
+            - Global Strategic Management
+            - Corporate Innovation and Entrepreneurship
+            - Managing in the Digital Economy
+        - name: Concentration Classes
+          items:
+            - Engineering Product Innovation
+            - Engineering Across Cultures and Nations
+            - Project Management for Professionals
+            - Strategy Implementation and Organizational Change
+            - Management Consulting Methods and Practices
+            - Business Transformation Consulting
 
     - id: ms
       title: Master's Degree, Cybersecurity Analytics and Operations
