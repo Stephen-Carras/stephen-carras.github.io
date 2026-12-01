@@ -37,17 +37,20 @@
     - id: ms
       title: Master's Degree, Cybersecurity Analytics and Operations
       detail: Summa Cum Laude · 3.97 Cumulative GPA
-      coursework:
-        - Network Management and Security
-        - Foundations of Information Security and Assurance
-        - Web Security and Privacy
-        - Enterprise Architecture Foundations 1
-        - Architecting Enterprise Security and Risk Analysis
-        - Cybersecurity Analytics
-        - Crisis, Disaster, and Risk Management
-        - Topics in Visual Analytics for Security
-        - Intelligent Agents and Distributed Decision Making
-        - Foundations of Software Security
+      # One labelled row (no count); the toggle counts all of them (10).
+      courseworkGroups:
+        - name: Core Classes
+          items:
+            - Network Management and Security
+            - Foundations of Information Security and Assurance
+            - Web Security and Privacy
+            - Enterprise Architecture Foundations 1
+            - Architecting Enterprise Security and Risk Analysis
+            - Cybersecurity Analytics
+            - Crisis, Disaster, and Risk Management
+            - Topics in Visual Analytics for Security
+            - Intelligent Agents and Distributed Decision Making
+            - Foundations of Software Security
 
     - id: bs-sra
       title: Bachelor's Degree, Security and Risk Analysis – Information and Cyber Security
