@@ -15,6 +15,15 @@
 .k7 { --k: 7; } .k8 { --k: 8; } .k9 { --k: 9; } .k10 { --k: 10; } .k11 { --k: 11; } .k12 { --k: 12; }
 .k13 { --k: 13; } .k14 { --k: 14; } .k15 { --k: 15; } .k16 { --k: 16; } .k17 { --k: 17; } .k18 { --k: 18; }
 
+/* Registered so getComputedStyle returns it in px (scripts/section-latch.ts). A section
+   that sets it latches when its top is this far above the bottom of the screen,
+   in place of --rise-end. Only Expertise & Tools sets it. */
+@property --rise-end-len {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+
 /* ---- Scroll progress bar (2px accent line under the nav) -------------------------- */
 .prog {
   position: absolute;
@@ -683,16 +692,34 @@
     #recommendations .rise-b {
       animation-range: cover 85svh cover calc(var(--rise-end) * 1svh);
     }
-    /* Expertise & Tools: same start, half the length, so it is fully in twice as fast. */
+    /* Expertise & Tools: the title and everything under it (the featured pills are
+       inside .hl.rise-b) start fading in when the title's top edge is
+       --focus-reveal-y below the screen top, and are fully in --focus-reveal-len of
+       scrolling later. Still on --sec: the title sits --focus-title-y (the top
+       padding) below the section top, so with the section top at (100svh - X) the
+       title is at --focus-reveal-y when X = 100svh - reveal-y + title-y. Change the
+       trigger here only (33svh would be the top third of the screen).
+       --rise-end-len hands the same end to scripts/section-latch.ts (a registered
+       length, so the script reads it in px). */
     section#focus {
-      --rise-end: 99.5;
+      --focus-reveal-y: 67svh;
+      --focus-reveal-len: 7.5svh;
+      --focus-title-y: calc(var(--band) - 96px);
+      --focus-reveal-start: calc(100svh - var(--focus-reveal-y) + var(--focus-title-y));
+      --focus-reveal-end: calc(var(--focus-reveal-start) + var(--focus-reveal-len));
+      --rise-end-len: var(--focus-reveal-end);
+    }
+    #focus .rise-a,
+    #focus .rise-b,
+    #focus .rise-c {
+      animation-range: cover var(--focus-reveal-start) cover var(--focus-reveal-end);
     }
     /* Expertise & Tools spacing: the title sits 96px higher than the band would put it,
        and with "Show all" open the bottom padding matches the top (without :has() it
        keeps the 12svh runway). Anchor links land with the title 60px from the top
-       (just under the nav), fully faded in on screens 800px tall or more. */
+       (just under the nav), past the end of the fade. */
     section#focus {
-      padding-top: calc(var(--band) - 96px) !important;
+      padding-top: var(--focus-title-y) !important;
       scroll-margin-top: calc(var(--nav-h) + 12px - (var(--band) - 96px));
     }
     section#focus:has(#comp-all[open]) {
