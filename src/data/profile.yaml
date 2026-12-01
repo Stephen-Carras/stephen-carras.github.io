@@ -71,9 +71,9 @@ stephen:
         label: Open to
         groups:
           - label: Startups and growth companies
-            description: AI Operations, AI Strategy, AI Engineering, Software Development, and AI Security Engineering roles. Looking to work hands-on across engineering, data, security, and automation.
+            description: AI Operations, AI Strategy, AI Engineering, Software Development, AI Security Engineering, and Threat Intelligence roles. Looking to work hands-on across engineering, data, security, and automation.
           - label: Big Tech
-            description: AI Engineering and AI Security Engineering roles.
+            description: AI Engineering, AI Security Engineering, and Threat Intelligence roles.
       replyTime:
         label: Reply time
         value: Usually within 1–2 business days
