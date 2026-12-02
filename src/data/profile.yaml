@@ -31,14 +31,14 @@ stephen:
 
   hero:
     headline: [From whiteboard, to shipped]
-    sub: Strategy, operations, and rapid AI prototyping—turning business goals into builds that launch.
+    sub: Security, AI, and strategy. Turning business goals into secure builds that launch.
     button: Contact me
     location: Seattle, WA
     educationLink: Penn State MBA & M.S. in Cybersecurity
     background: hero-space.jpg
     headshot: headshot.jpg
     statement:
-      main: Business, tech, and security used to be separate jobs. AI is merging them. I already operate across them.
+      main: Tech, security, and business used to be separate jobs. AI is merging them. I already operate across them.
       # The smaller text under the statement: one line each, lead word in bold.
       support:
         - { lead: Technical, rest: enough to build it. }
