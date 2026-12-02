@@ -39,7 +39,11 @@ stephen:
     headshot: headshot.jpg
     statement:
       main: Business, tech, and security used to be separate jobs. AI is merging them. I already operate across them.
-      support: Technical enough to build it. Security-minded enough to trust it. Business-minded enough to know why it matters.
+      # The smaller text under the statement: one line each, lead word in bold.
+      support:
+        - { lead: Technical, rest: enough to build it. }
+        - { lead: Security-minded, rest: enough to trust it. }
+        - { lead: Business-minded, rest: enough to know why it matters. }
     experienceLead: Experience across
     experienceList: [2x Startups, Boeing, T-Mobile, FTSE Russell, InductEV, Constellation Energy]
 
