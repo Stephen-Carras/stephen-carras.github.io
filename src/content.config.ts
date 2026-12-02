@@ -31,7 +31,7 @@ const profile = defineCollection({
       educationLink: text,
       background: image,
       headshot: image,
-      statement: z.object({ main: text, support: text }),
+      statement: z.object({ main: text, support: z.array(z.object({ lead: text, rest: text })).min(1) }),
       experienceLead: text,
       experienceList: z.array(text),
     }),

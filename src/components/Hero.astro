@@ -21,7 +21,7 @@ interface Props {
     educationLink: string;
     background: string;
     headshot: string;
-    statement: { main: string; support: string };
+    statement: { main: string; support: { lead: string; rest: string }[] };
     experienceLead: string;
     experienceList: string[];
   };
@@ -115,7 +115,7 @@ const bg = img(hero.background);
       <div class="hblank" aria-hidden="true"></div>
       <div class="hafter">
         <p class="hstmt">{hero.statement.main}</p>
-        <p class="hsub">{hero.statement.support}</p>
+        <p class="hsub">{hero.statement.support.map((l) => <span class="hsub-l"><b class="hsub-b">{l.lead}</b> {l.rest}</span>)}</p>
       </div>
     </div>
   </div>

@@ -387,6 +387,15 @@ details:not([open]) > summary.aboutrole .ab-o {
   letter-spacing: -0.01em;
   color: var(--t2);
 }
+/* One sentence per line, lead word bold in the primary text color. */
+.hsub-l {
+  display: block;
+  text-wrap: balance;
+}
+.hsub-b {
+  font-weight: 600;
+  color: var(--t0);
+}
 /* Phones: a smaller portrait, still above the name (the intro in motion.css grows it
    to 2x at the start and brings it up into this place). */
 @media (max-width: 640px) {
