@@ -17,6 +17,7 @@ function pruneUnusedAssets() {
     hooks: {
       'astro:build:done': ({ dir, logger }) => {
         const root = fileURLToPath(dir);
+        /** @param {string} d @returns {string[]} */
         const walk = (d) =>
           fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => {
             const p = path.join(d, e.name);

@@ -1,7 +1,7 @@
 // Builds the site search index at build time from the content files.
 // Kinds and ranking follow CLAUDE.md "Search". Entries with the same title are merged
 // into one row with combined kinds (e.g. "Skill · Tool"), so there are no duplicates.
-import { getCollection, getEntry } from 'astro:content';
+import { getEntry } from 'astro:content';
 import { inFileOrder } from './order';
 
 /** Kind priority used to break score ties (first = highest). */
