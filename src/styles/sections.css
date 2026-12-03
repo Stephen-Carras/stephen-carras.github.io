@@ -1949,33 +1949,38 @@ html:not(.js) .rec-more {
   }
 }
 
-/* Trips & Places: five photo panels in one row. Toronto starts wide; hovering or
-   focusing another panel grows it and the rest shrink. Phones: 150px rows, no grow. */
+/* Trips & Places: every panel in one row (.tstrip).
+   761px and up: an accordion. One panel is wide and its neighbors get progressively
+   thinner; Toronto starts wide, hovering or focusing a panel makes it the wide one.
+   Only the wide panel shows its caption (the aria-label names every panel). The gaps
+   are transparent side borders, so the pointer never drops out between panels.
+   760px and below: a swipeable row of 240px panels, captions always visible. */
 .tp {
   margin-top: 72px;
 }
 .tstrip {
   display: flex;
-  gap: 12px;
+  gap: 0;
   height: 380px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
 }
 .tv {
   position: relative;
-  flex: 1 1 0;
+  flex: 0 0 240px;
   min-width: 0;
   margin: 0;
+  scroll-snap-align: start;
   border-radius: 12px;
   overflow: hidden;
   background: var(--bga);
   border: 1px solid var(--hair);
-  transition: flex-grow 0.55s var(--ease);
-}
-.tstrip:not(:hover):not(:focus-within) .tv:first-child {
-  flex-grow: 3;
-}
-.tv:hover,
-.tv:focus-within {
-  flex-grow: 4;
+  transition: flex-grow 0.55s cubic-bezier(0.22, 0.7, 0.2, 1);
+  background-clip: padding-box;
+  border-left: 3px solid transparent;
+  border-right: 3px solid transparent;
 }
 .tv:focus-visible {
   outline-offset: 3px;
@@ -2019,32 +2024,85 @@ html:not(.js) .rec-more {
   font-size: 14px;
   opacity: 0.85;
 }
+@media (min-width: 761px) {
+  .tstrip {
+    overflow: visible;
+    margin: 0 -3px;
+  }
+  .tv {
+    flex: 0.5 1 0;
+  }
+  .tv figcaption {
+    opacity: 0;
+    transition: opacity 0.35s;
+  }
+  .tv:is(:hover, :focus-within) figcaption,
+  .tstrip:not(:hover):not(:focus-within) .tv:first-child figcaption {
+    opacity: 1;
+  }
+  .tstrip:not(:hover):not(:focus-within) .tv:nth-child(1) {
+    flex-grow: 6;
+  }
+  .tstrip:not(:hover):not(:focus-within) .tv:nth-child(2) {
+    flex-grow: 2.4;
+  }
+  .tstrip:not(:hover):not(:focus-within) .tv:nth-child(3) {
+    flex-grow: 1.4;
+  }
+  .tstrip:not(:hover):not(:focus-within) .tv:nth-child(4) {
+    flex-grow: 0.9;
+  }
+  .tv:is(:hover, :focus-within) {
+    flex-grow: 6;
+  }
+  .tv:is(:hover, :focus-within) + .tv {
+    flex-grow: 2.4;
+  }
+  .tv:is(:hover, :focus-within) + .tv + .tv {
+    flex-grow: 1.4;
+  }
+  .tv:is(:hover, :focus-within) + .tv + .tv + .tv {
+    flex-grow: 0.9;
+  }
+}
+/* Previous siblings of the active panel. In their own block so a browser without
+   :has() drops only these rules. The @supports wrapper also stops the CSS minifier from
+   merging this block into the one above. */
+@supports selector(:has(+ *)) {
+  @media (min-width: 761px) {
+    .tv:has(+ .tv:is(:hover, :focus-within)) {
+      flex-grow: 2.4;
+    }
+    .tv:has(+ .tv + .tv:is(:hover, :focus-within)) {
+      flex-grow: 1.4;
+    }
+    .tv:has(+ .tv + .tv + .tv:is(:hover, :focus-within)) {
+      flex-grow: 0.9;
+    }
+  }
+}
 @media (max-width: 760px) {
   .tstrip {
-    flex-direction: column;
-    height: auto;
+    height: 300px;
   }
   .tv,
-  .tstrip:not(:hover):not(:focus-within) .tv:first-child,
+  .tv:first-child,
   .tv:hover,
   .tv:focus-within {
-    flex: none;
-    height: 150px;
-  }
-  .tv img {
-    left: 0;
-    width: 100%;
-    transform: none;
+    flex: 0 0 240px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .tv {
+  .tv,
+  .tv figcaption {
     transition: none;
   }
 }
 
-/* Photography: a 12-column grid, two rows of staggered widths (5/4/3, then 3/4/5).
-   Phones: two columns, the first photo full width. */
+/* Photography.
+   761px and up: an accordion like Trips & Places (the first photo starts wide; only
+   the wide photo shows its caption; transparent side borders make the gaps).
+   760px and below: two columns, the first photo full width. */
 .ph {
   margin-top: 72px;
   min-width: 0;
@@ -2062,6 +2120,10 @@ html:not(.js) .rec-more {
   overflow: hidden;
   background: var(--bga);
   border: 1px solid var(--hair);
+}
+.pg:focus-visible {
+  outline-offset: 3px;
+  border-radius: 12px;
 }
 .pg:nth-child(1),
 .pg:nth-child(6) {
@@ -2099,6 +2161,83 @@ html:not(.js) .rec-more {
     transform: scale(1.05);
   }
 }
+@media (min-width: 761px) {
+  .pgrid {
+    display: flex;
+    gap: 0;
+    margin: 0 -4px;
+  }
+  .pg {
+    flex: 0.5 1 0;
+    min-width: 0;
+    transition: flex-grow 0.55s cubic-bezier(0.22, 0.7, 0.2, 1);
+    background-clip: padding-box;
+    border-left: 4px solid transparent;
+    border-right: 4px solid transparent;
+  }
+  .pg img {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: max(100%, 480px);
+    max-width: none;
+    transform: translateX(-50%);
+  }
+  .pg figcaption {
+    opacity: 0;
+    transition: opacity 0.35s;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .pg:is(:hover, :focus-within) figcaption,
+  .pgrid:not(:hover):not(:focus-within) .pg:first-child figcaption {
+    opacity: 1;
+  }
+  .pgrid:not(:hover):not(:focus-within) .pg:nth-child(1) {
+    flex-grow: 6;
+  }
+  .pgrid:not(:hover):not(:focus-within) .pg:nth-child(2) {
+    flex-grow: 2.4;
+  }
+  .pgrid:not(:hover):not(:focus-within) .pg:nth-child(3) {
+    flex-grow: 1.4;
+  }
+  .pgrid:not(:hover):not(:focus-within) .pg:nth-child(4) {
+    flex-grow: 0.9;
+  }
+  .pg:is(:hover, :focus-within) {
+    flex-grow: 6;
+  }
+  .pg:is(:hover, :focus-within) + .pg {
+    flex-grow: 2.4;
+  }
+  .pg:is(:hover, :focus-within) + .pg + .pg {
+    flex-grow: 1.4;
+  }
+  .pg:is(:hover, :focus-within) + .pg + .pg + .pg {
+    flex-grow: 0.9;
+  }
+}
+@media (min-width: 761px) and (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .pg:hover img {
+    transform: translateX(-50%) scale(1.05);
+  }
+}
+/* Previous siblings of the active photo, in their own block (see Trips & Places). */
+@supports selector(:has(+ *)) {
+  @media (min-width: 761px) {
+    .pg:has(+ .pg:is(:hover, :focus-within)) {
+      flex-grow: 2.4;
+    }
+    .pg:has(+ .pg + .pg:is(:hover, :focus-within)) {
+      flex-grow: 1.4;
+    }
+    .pg:has(+ .pg + .pg + .pg:is(:hover, :focus-within)) {
+      flex-grow: 0.9;
+    }
+  }
+}
 @media (max-width: 760px) {
   .pgrid {
     grid-template-columns: repeat(2, 1fr);
@@ -2110,6 +2249,12 @@ html:not(.js) .rec-more {
   }
   .pg:nth-child(1) {
     grid-column: span 2;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pg,
+  .pg figcaption {
+    transition: none;
   }
 }
 

@@ -123,6 +123,36 @@
     "alt": "Lighthouse and a statue on the volcanic rock coast of Jeju Island"
   },
   {
+    "file": "source-images/trip-vancouver.jpg",
+    "used_in": "Trips & places 6 (Vancouver, Canada)",
+    "alt": "Science World's geodesic dome on False Creek in Vancouver, with dragon boats at the docks"
+  },
+  {
+    "file": "source-images/trip-boston.jpg",
+    "used_in": "Trips & places 7 (Boston, Massachusetts)",
+    "alt": "Faneuil Hall and Quincy Market in Boston at dusk, with the Custom House Tower behind"
+  },
+  {
+    "file": "source-images/trip-nyc.jpg",
+    "used_in": "Trips & places 8 (New York City, New York)",
+    "alt": "The Statue of Liberty in front of the Manhattan skyline and the Empire State Building"
+  },
+  {
+    "file": "source-images/trip-los-angeles.jpg",
+    "used_in": "Trips & places 9 (Los Angeles, California)",
+    "alt": "Downtown Los Angeles skyline at sunset with palm trees and snowy mountains behind"
+  },
+  {
+    "file": "source-images/trip-baltimore.jpg",
+    "used_in": "Trips & places 10 (Baltimore, Maryland)",
+    "alt": "Baltimore's Inner Harbor and downtown skyline at dusk under a pink sky"
+  },
+  {
+    "file": "source-images/trip-washington-dc.jpg",
+    "used_in": "Trips & places 11 (Washington, DC)",
+    "alt": "The White House and the Washington Monument at sunset, with the Capitol in the distance"
+  },
+  {
     "file": "source-images/gallery-1-driftwood.jpg",
     "artifact_blob_id": "8cf8ab14a04bc2dc6289050bef87f7a4",
     "used_in": "Photo gallery 1 (480x360)",
