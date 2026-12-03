@@ -56,6 +56,7 @@ npm run preview    # serve the production build locally
 - HTTPS only, TLS 1.2 minimum, HSTS on the apex (no preload)
 - DNSSEC, plus SPF, DMARC (`p=reject`) and a null MX so nobody can send email as the domain
 - Edge and DNS settings live in Cloudflare, not in this repo; they are documented in [docs/cloudflare-edge.md](docs/cloudflare-edge.md)
+- Dated verification log, with commands to re-check each control: [docs/verification.md](docs/verification.md)
 
 To report a vulnerability, see [SECURITY.md](SECURITY.md). Please use GitHub private vulnerability reporting rather than a public issue.
 
