@@ -14,7 +14,7 @@ interface Props {
 }
 
 const {
-  title = 'Stephen Carras | AI, Strategy & Operations',
+  title = 'Stephen Carras | Security, AI, and Strategy',
   description = 'Stephen Carras works across AI, strategy, operations, engineering and security, and builds AI workflows used by teams and executives. Seattle area.',
   minimal = false,
   bodyClass,
@@ -24,7 +24,7 @@ if (!Astro.site) throw new Error('Set `site` in astro.config.mjs (used for canon
 const home = new URL('/', Astro.site).href;
 const ogImage = new URL('/og-image.png', Astro.site).href;
 // Share-preview URL, versioned so social apps refetch the new image. JSON-LD keeps the plain URL.
-const ogImageShare = new URL('/og-image.png?v=2', Astro.site).href;
+const ogImageShare = new URL('/og-image.png?v=3', Astro.site).href;
 
 const csp =
   "default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'";
@@ -82,7 +82,7 @@ const jsonLd = JSON.stringify({
           <meta property="og:image" content={ogImageShare} />
           <meta property="og:image:width" content="1200" />
           <meta property="og:image:height" content="630" />
-          <meta property="og:image:alt" content="Dark background with flowing wave lines." />
+          <meta property="og:image:alt" content="Stephen Carras, illustrated portrait, with the line From whiteboard to shipped, on a dark wave background." />
           <meta name="twitter:card" content="summary_large_image" />
           <meta name="twitter:title" content={title} />
           <meta name="twitter:description" content={summary} />

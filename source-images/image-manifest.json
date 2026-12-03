@@ -160,12 +160,17 @@
   },
   {
     "file": "source-images/Waves.png",
-    "used_in": "Source of site-assets/og-image.png (scaled and center-cropped to 1200x630). Not used on the page.",
+    "used_in": "Source of the earlier (v2) share image. Not used on the page or in the current share image.",
     "alt": "Dark background with flowing wave lines."
   },
   {
     "file": "source-images/Seattle Skyline.avif",
     "used_in": "Original photo (2940x1960 AVIF), kept as a source; appears to be the original of results-seattle-skyline.jpg. Not used on the page.",
     "alt": ""
+  },
+  {
+    "file": "source-images/card for text link.png",
+    "used_in": "Source of site-assets/og-image.png, public/og-image.png and docs/design-ref/og-image.png (share image v3, metadata stripped). Not used on the page.",
+    "alt": "Stephen Carras, illustrated portrait, with the line From whiteboard to shipped, on a dark wave background."
   }
 ]
