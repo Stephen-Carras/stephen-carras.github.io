@@ -3,6 +3,7 @@
 // after the HTML is parsed, so the DOM is ready here.
 import { duration } from '../lib/dates';
 import { initSectionPhotos } from './section-photos';
+import { initAccordions } from './accordion';
 import { initCarousels } from './carousel';
 import { initPillMorphs } from './comp-morph';
 import { initContact } from './contact';
@@ -82,6 +83,7 @@ if (!isApple) document.querySelectorAll('[data-kbd]').forEach((k) => (k.textCont
    recommendation toggles also need to cover.
    ------------------------------------------------------------------------ */
 initCarousels();
+initAccordions();
 initFolds();
 initContact();
 initExperience();

@@ -1951,9 +1951,11 @@ html:not(.js) .rec-more {
 
 /* Trips & Places: every panel in one row (.tstrip).
    761px and up: an accordion. One panel is wide and its neighbors get progressively
-   thinner; Toronto starts wide, hovering or focusing a panel makes it the wide one.
-   Only the wide panel shows its caption (the aria-label names every panel). The gaps
-   are transparent side borders, so the pointer never drops out between panels.
+   thinner; Toronto starts wide, pointing at or focusing a panel makes it the wide one.
+   scripts/accordion.ts sets .on on the active panel and .act on the row (plain :hover
+   would chase along the row as the panels resize under a resting cursor). Only the
+   wide panel shows its caption (the aria-label names every panel). The gaps are
+   transparent side borders, so the pointer never drops out between panels.
    760px and below: a swipeable row of 240px panels, captions always visible. */
 .tp {
   margin-top: 72px;
@@ -2036,32 +2038,32 @@ html:not(.js) .rec-more {
     opacity: 0;
     transition: opacity 0.35s;
   }
-  .tv:is(:hover, :focus-within) figcaption,
-  .tstrip:not(:hover):not(:focus-within) .tv:first-child figcaption {
+  .tv.on figcaption,
+  .tstrip:not(.act) .tv:first-child figcaption {
     opacity: 1;
   }
-  .tstrip:not(:hover):not(:focus-within) .tv:nth-child(1) {
+  .tstrip:not(.act) .tv:nth-child(1) {
     flex-grow: 6;
   }
-  .tstrip:not(:hover):not(:focus-within) .tv:nth-child(2) {
+  .tstrip:not(.act) .tv:nth-child(2) {
     flex-grow: 2.4;
   }
-  .tstrip:not(:hover):not(:focus-within) .tv:nth-child(3) {
+  .tstrip:not(.act) .tv:nth-child(3) {
     flex-grow: 1.4;
   }
-  .tstrip:not(:hover):not(:focus-within) .tv:nth-child(4) {
+  .tstrip:not(.act) .tv:nth-child(4) {
     flex-grow: 0.9;
   }
-  .tv:is(:hover, :focus-within) {
+  .tv.on {
     flex-grow: 6;
   }
-  .tv:is(:hover, :focus-within) + .tv {
+  .tv.on + .tv {
     flex-grow: 2.4;
   }
-  .tv:is(:hover, :focus-within) + .tv + .tv {
+  .tv.on + .tv + .tv {
     flex-grow: 1.4;
   }
-  .tv:is(:hover, :focus-within) + .tv + .tv + .tv {
+  .tv.on + .tv + .tv + .tv {
     flex-grow: 0.9;
   }
 }
@@ -2070,13 +2072,13 @@ html:not(.js) .rec-more {
    merging this block into the one above. */
 @supports selector(:has(+ *)) {
   @media (min-width: 761px) {
-    .tv:has(+ .tv:is(:hover, :focus-within)) {
+    .tv:has(+ .tv.on) {
       flex-grow: 2.4;
     }
-    .tv:has(+ .tv + .tv:is(:hover, :focus-within)) {
+    .tv:has(+ .tv + .tv.on) {
       flex-grow: 1.4;
     }
-    .tv:has(+ .tv + .tv + .tv:is(:hover, :focus-within)) {
+    .tv:has(+ .tv + .tv + .tv.on) {
       flex-grow: 0.9;
     }
   }
@@ -2156,7 +2158,7 @@ html:not(.js) .rec-more {
   font-weight: 500;
   letter-spacing: -0.01em;
 }
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+@media (max-width: 760px) and (hover: hover) and (prefers-reduced-motion: no-preference) {
   .pg:hover img {
     transform: scale(1.05);
   }
@@ -2190,50 +2192,51 @@ html:not(.js) .rec-more {
     overflow: hidden;
     text-overflow: ellipsis;
   }
-  .pg:is(:hover, :focus-within) figcaption,
-  .pgrid:not(:hover):not(:focus-within) .pg:first-child figcaption {
+  .pg.on figcaption,
+  .pgrid:not(.act) .pg:first-child figcaption {
     opacity: 1;
   }
-  .pgrid:not(:hover):not(:focus-within) .pg:nth-child(1) {
+  .pgrid:not(.act) .pg:nth-child(1) {
     flex-grow: 6;
   }
-  .pgrid:not(:hover):not(:focus-within) .pg:nth-child(2) {
+  .pgrid:not(.act) .pg:nth-child(2) {
     flex-grow: 2.4;
   }
-  .pgrid:not(:hover):not(:focus-within) .pg:nth-child(3) {
+  .pgrid:not(.act) .pg:nth-child(3) {
     flex-grow: 1.4;
   }
-  .pgrid:not(:hover):not(:focus-within) .pg:nth-child(4) {
+  .pgrid:not(.act) .pg:nth-child(4) {
     flex-grow: 0.9;
   }
-  .pg:is(:hover, :focus-within) {
+  .pg.on {
     flex-grow: 6;
   }
-  .pg:is(:hover, :focus-within) + .pg {
+  .pg.on + .pg {
     flex-grow: 2.4;
   }
-  .pg:is(:hover, :focus-within) + .pg + .pg {
+  .pg.on + .pg + .pg {
     flex-grow: 1.4;
   }
-  .pg:is(:hover, :focus-within) + .pg + .pg + .pg {
+  .pg.on + .pg + .pg + .pg {
     flex-grow: 0.9;
   }
 }
+/* The slight zoom follows the active (wide) photo, not the raw :hover (see accordion.ts). */
 @media (min-width: 761px) and (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .pg:hover img {
+  .pg.on img {
     transform: translateX(-50%) scale(1.05);
   }
 }
 /* Previous siblings of the active photo, in their own block (see Trips & Places). */
 @supports selector(:has(+ *)) {
   @media (min-width: 761px) {
-    .pg:has(+ .pg:is(:hover, :focus-within)) {
+    .pg:has(+ .pg.on) {
       flex-grow: 2.4;
     }
-    .pg:has(+ .pg + .pg:is(:hover, :focus-within)) {
+    .pg:has(+ .pg + .pg.on) {
       flex-grow: 1.4;
     }
-    .pg:has(+ .pg + .pg + .pg:is(:hover, :focus-within)) {
+    .pg:has(+ .pg + .pg + .pg.on) {
       flex-grow: 0.9;
     }
   }
