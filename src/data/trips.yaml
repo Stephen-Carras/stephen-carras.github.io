@@ -6,3 +6,9 @@
 - { id: florence, place: Florence, country: Italy, photo: trip-florence.jpg }
 - { id: rome, place: Rome, country: Italy, photo: trip-rome.jpg }
 - { id: jeju, place: Jeju Island, country: South Korea, photo: trip-jeju.jpg }
+- { id: vancouver, place: Vancouver, country: Canada, photo: trip-vancouver.jpg }
+- { id: boston, place: Boston, country: Massachusetts, photo: trip-boston.jpg }
+- { id: nyc, place: New York City, country: New York, photo: trip-nyc.jpg }
+- { id: los-angeles, place: Los Angeles, country: California, photo: trip-los-angeles.jpg }
+- { id: baltimore, place: Baltimore, country: Maryland, photo: trip-baltimore.jpg }
+- { id: washington-dc, place: Washington, country: DC, photo: trip-washington-dc.jpg }

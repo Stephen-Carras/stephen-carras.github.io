@@ -2,8 +2,10 @@
 // Beyond work, top to bottom: "A little about me" (portrait beside four paragraphs),
 // Hobbies & Interests (featured pills, shuffled on load, and a "Show all" breakdown
 // that morphs like Expertise & Tools: scripts/comp-morph.ts), Trips & Places
-// (expanding photo panels, CSS only) and Photography (a staggered grid), where the
-// section ends.
+// (one row of photo panels: an accordion at 761px and up, a swipeable row below) and
+// Photography (an accordion at 761px and up, a 2-column grid below), where the section
+// ends. Both accordions: sections.css, with the active panel picked by
+// scripts/accordion.ts.
 // Two blocks over one pinned photo (sections.css, motion.css): .bstage > .bpin holds
 // the title and intro (pinned on large screens), .bbody everything else. Everything in
 // .bbody marked .rv-own fades on its own view() timeline and is latched one by one
@@ -76,7 +78,7 @@ const hob = b.hobbies;
             const p = img(t.photo);
             return (
               <figure class="tv" tabindex="0" aria-label={`${t.place}, ${t.country}`}>
-                <Image src={p.src} alt={p.alt} widths={[400, 720, 1080]} sizes="(max-width: 760px) 100vw, 560px" loading="lazy" />
+                <Image src={p.src} alt={p.alt} widths={[400, 720, 1080]} sizes="560px" loading="lazy" />
                 <figcaption>
                   <span class="tc">{t.place}</span>
                   <span class="tn">{t.country}</span>
@@ -95,8 +97,8 @@ const hob = b.hobbies;
           g.photos.map(({ file, caption }) => {
             const p = img(file);
             return (
-              <figure class="pg">
-                <Image src={p.src} alt={p.alt} widths={[480, 720, 1024]} sizes="(max-width: 760px) 100vw, 460px" loading="lazy" />
+              <figure class="pg" tabindex="0">
+                <Image src={p.src} alt={p.alt} widths={[480, 720, 1024]} sizes="(max-width: 760px) 100vw, 560px" loading="lazy" />
                 <figcaption>{caption}</figcaption>
               </figure>
             );
