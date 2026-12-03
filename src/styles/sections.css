@@ -1088,7 +1088,13 @@ details:not([open]) > summary.aboutrole .ab-o {
 .jr-hx {
   cursor: pointer;
 }
-.jr-hx:focus-visible {
+/* The focusable part is the inner .jr-tg (role="button"); the ring goes on its label so
+   the pill keeps its pill-shaped ring. */
+.jr-tg:focus-visible {
+  outline: none;
+}
+.jr-hx:focus-visible,
+.jr-hx:has(> .jr-tg:focus-visible) {
   outline: 2px solid var(--ring);
   outline-offset: 4px;
   border-radius: 6px;
@@ -1137,7 +1143,8 @@ details:not([open]) > summary.aboutrole .ab-o {
   background: color-mix(in srgb, var(--accent) 12%, transparent);
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 38%, transparent);
 }
-.jr-btn.jr-hx:focus-visible {
+.jr-btn.jr-hx:focus-visible,
+.jr-btn.jr-hx:has(> .jr-tg:focus-visible) {
   border-radius: 999px;
 }
 .jr-k2 {

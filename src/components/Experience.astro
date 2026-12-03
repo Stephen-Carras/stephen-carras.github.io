@@ -79,8 +79,9 @@ import SectionBackground from './SectionBackground.astro';
             const logo = co.logo ? img(co.logo) : null;
             const box = `jr-${n}`;
             const rolesId = `jr-roles-${id}`;
-            // Every visible toggle: a label for the hidden checkbox, exposed as a button.
-            const tog = { for: box, role: 'button' as const, 'aria-expanded': 'false' as const, 'aria-controls': rolesId };
+            // Every visible toggle: a label for the hidden checkbox (so it works with no
+            // script) holding a span exposed as the button (ARIA allows no role on <label>).
+            const tog = { class: 'jr-tg', role: 'button' as const, tabindex: '0', 'aria-expanded': 'false' as const, 'aria-controls': rolesId };
             return (
               <div class:list={['jr-g rise-b', `jr-g${n}`, n > 0 && 'rv-own']} id={`co-${id}`}>
                 <div class="jr-gl">
@@ -104,10 +105,12 @@ import SectionBackground from './SectionBackground.astro';
                   >
                     {FT + duration(span.start, span.end)}
                   </div>
-                  <label class="jr-hx jr-btn" tabindex="0" {...tog}>
-                    <span class="jr-k1">{co.roles.length === 1 ? 'Expand role +' : 'Expand all roles +'}</span>
-                    <span class="jr-k2">{co.roles.length === 1 ? 'Hide role −' : 'Hide roles −'}</span>
-                    <span class="sr-only"> at {co.name}</span>
+                  <label for={box} class="jr-hx jr-btn">
+                    <span {...tog}>
+                      <span class="jr-k1">{co.roles.length === 1 ? 'Expand role +' : 'Expand all roles +'}</span>
+                      <span class="jr-k2">{co.roles.length === 1 ? 'Hide role −' : 'Hide roles −'}</span>
+                      <span class="sr-only"> at {co.name}</span>
+                    </span>
                   </label>
                   {co.pills?.length ? (
                     <div class="jr-hp">
@@ -135,7 +138,7 @@ import SectionBackground from './SectionBackground.astro';
                     return (
                       <div class:list={['jr-rb', current && 'pr']} id={`r-${r.id}`}>
                         <h4 class="jr-rn">
-                          <label class="jr-hx" tabindex="0" {...tog}>{r.title}</label>
+                          <label for={box} class="jr-hx"><span {...tog}>{r.title}</span></label>
                         </h4>
                         <div class="jr-mt">
                           <div>
