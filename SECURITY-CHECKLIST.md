@@ -3,6 +3,9 @@
 Tracks the "Security requirements (non-negotiable)" in CLAUDE.md. **[x]** = done (in the repo,
 or in GitHub or Cloudflare settings). **[ ]** = still to do. Tick them off as they're done.
 
+Dated evidence log (how each control was verified, and how to re-check it):
+[docs/verification.md](docs/verification.md).
+
 ## Repo and account
 
 - [x] **1. Passkey/2FA on the GitHub account; recovery codes stored offline.**
