@@ -136,7 +136,7 @@ GitHub Pages cannot set response headers, so Cloudflare sets them (Transform Rul
 - Undergraduate GPAs (3.8 and 3.4) removed. Graduate GPAs stay.
 - Boeing Lead role stays "Auburn, Washington · On-site" on the site, even though his resume says Seattle, Hybrid (he will update the resume).
 - Boeing bullet says VP briefings "reach Boeing's CIO, CEO, and Board" (his resume wording); the About paragraph says he briefs "VPs and Directors" monthly. Both stay.
-- T-Mobile title is "Engineer, Cybersecurity | Strategy & Transformation Lead".
+- T-Mobile title is "Security Engineer".
 - InductEV Senior Manager: reports to the CEO, location Renton, Washington · Remote, paragraph says "formerly Momentum Dynamics".
 - The "Apple simplicity" fun fact was tried and removed; it does not belong anywhere right now.
 
