@@ -19,6 +19,7 @@ Requires Node 22 or newer (see `.nvmrc` and `engines` in `package.json`).
 ```bash
 npm ci
 npm run dev        # local dev server
+npm run check      # type check (astro check)
 npm run build      # static build into dist/
 npm run check:dist # verify the built site (CSP, metadata, images, security.txt)
 npm run preview    # serve the production build locally
@@ -39,6 +40,7 @@ npm run preview    # serve the production build locally
 | `scripts/check-dist.mjs` | Post-build checks that fail CI on problems |
 | `CLAUDE.md`, `MOTION.md` | Build spec and motion spec |
 | `SECURITY-CHECKLIST.md` | Repo and account hardening tracker |
+| `docs/cloudflare-edge.md` | Cloudflare edge and DNS settings (configured in Cloudflare, not here) |
 
 ## Security
 
@@ -50,6 +52,10 @@ npm run preview    # serve the production build locally
 - `npm audit` gate (high severity) on every build
 - Unreferenced original images are pruned from the build, and `check:dist` verifies image metadata (EXIF/GPS) is gone
 - `security.txt` is generated at build time; the monthly rebuild keeps its expiry fresh
+- Cloudflare in front of GitHub Pages sets security response headers at the edge (`frame-ancestors 'none'` CSP, `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`, `Cross-Origin-Opener-Policy`); the page CSP also stays in the HTML as defense in depth
+- HTTPS only, TLS 1.2 minimum, HSTS on the apex (no preload)
+- DNSSEC, plus SPF, DMARC (`p=reject`) and a null MX so nobody can send email as the domain
+- Edge and DNS settings live in Cloudflare, not in this repo; they are documented in [docs/cloudflare-edge.md](docs/cloudflare-edge.md)
 
 To report a vulnerability, see [SECURITY.md](SECURITY.md). Please use GitHub private vulnerability reporting rather than a public issue.
 
@@ -57,6 +63,10 @@ To report a vulnerability, see [SECURITY.md](SECURITY.md). Please use GitHub pri
 
 `.github/workflows/deploy.yml` builds and checks every pull request. A push to `main`, a manual run, or the monthly scheduled run builds, checks, and deploys to GitHub Pages.
 
+## AI assistance
+
+Built with AI assistance (Claude Code). I review and own every change.
+
 ## Copyright
 
-Site content, writing, and photos are mine. All rights reserved unless a license file says otherwise.
+The source code is under the [MIT License](LICENSE). The site content (text in `src/data`, and all images in `source-images`, `public` and `site-assets`) is copyright Stephen Carras, all rights reserved.

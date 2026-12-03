@@ -19,7 +19,7 @@ import SectionBackground from './SectionBackground.astro';
     <h2 class="h2 rise-a"><span class="cmt" aria-hidden="true">//</span>{c.heading}</h2>
     <div class="comp">
       <div class="hl rise-b">
-        {c.highlighted.map((name, n) => <span class="comp-chip">{name}</span>)}
+        {c.highlighted.map((name) => <span class="comp-chip">{name}</span>)}
       </div>
       <div class="comp-more rise-b">
         <details id="comp-all">

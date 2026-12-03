@@ -80,7 +80,7 @@ import SectionBackground from './SectionBackground.astro';
             const box = `jr-${n}`;
             const rolesId = `jr-roles-${id}`;
             // Every visible toggle: a label for the hidden checkbox, exposed as a button.
-            const tog = { for: box, role: 'button', 'aria-expanded': 'false', 'aria-controls': rolesId };
+            const tog = { for: box, role: 'button' as const, 'aria-expanded': 'false' as const, 'aria-controls': rolesId };
             return (
               <div class:list={['jr-g rise-b', `jr-g${n}`, n > 0 && 'rv-own']} id={`co-${id}`}>
                 <div class="jr-gl">
