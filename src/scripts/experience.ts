@@ -9,7 +9,8 @@
 // - Closing keeps the closed group's top where it was while the cards shrink (a rAF
 //   loop for about 800ms, never above the 96px under the sticky nav). Opening never
 //   scrolls.
-// - Keyboard: the pill and the role titles are the Tab stops (role="button"). Enter or
+// - Keyboard: the pill and the role titles are the Tab stops: a span.jr-tg
+//   (role="button") inside each label, since ARIA allows no role on <label>. Enter or
 //   Space toggles, Escape closes. The checkboxes are out of the Tab order.
 // - aria-expanded on every toggle, kept in step with its checkbox.
 // - #co-... and #r-... (links, the browser's own hash jump, search) open that company.
@@ -120,7 +121,7 @@ export function initExperience() {
 
   jr.addEventListener('keydown', (e) => {
     const t = e.target as Element;
-    const isToggle = t.matches('label.jr-hx[role="button"]');
+    const isToggle = t.matches('.jr-tg[role="button"]');
     if (!isToggle && !t.matches('input.jr-in')) return;
     const box = isToggle ? boxFor(t) : (t as HTMLInputElement);
     if (!box) return;

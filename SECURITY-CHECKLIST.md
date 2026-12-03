@@ -78,7 +78,12 @@ or in GitHub or Cloudflare settings). **[ ]** = still to do. Tick them off as th
       and desktop; the 404 page scores 100/100/100 and SEO 63 only because it is
       deliberately `noindex`. axe-core 4.14: no violations in light and dark, at 1440px
       and 390px, with everything expanded, and with search and the contact popup open.
-  - [ ] Re-run Lighthouse against the live URL after the first deploy.
+  - [x] Re-run Lighthouse against the live URL after the first deploy (2026-12-02,
+        Lighthouse 13.7.0, https://stephencarras.com). Home page 100/100/100/100 on mobile
+        and desktop; `/404.html` 100/100/100 and SEO 66 (deliberately `noindex`). The new
+        Agentic Browsing category flagged `role="button"` on the Experience toggle labels
+        (ARIA allows no role on `<label>`); the role moved to a span inside each label,
+        and a local build then scored 100 there.
 
 Also checked by `check:dist`: images carry no EXIF/GPS/XMP, no unreferenced originals in
 `dist/_astro`, no plain-text email address, no `YOUR-DOMAIN` placeholder, a valid search
