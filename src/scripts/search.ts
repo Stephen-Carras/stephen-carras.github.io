@@ -23,20 +23,25 @@ interface Entry {
 
 const MAX_RESULTS = 8;
 const FLASH_MS = 2000;
+/** Added to the token score of a title that equals the whole query: larger than any
+    token score, so an exact match always ranks first. */
+const EXACT_BONUS = 1000;
 
 const norm = (x: string) =>
   x.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/\s+/g, ' ').trim();
 
-/** Every token must appear in the haystack. Titles that start with a token score
-    highest, then word starts, then anywhere in the title, then haystack-only.
-    Ties go to the kind priority, then index order. */
+/** Every token must appear in the haystack. A title equal to the whole query ranks
+    first. Otherwise titles that start with a token score highest, then word starts,
+    then anywhere in the title, then haystack-only. Ties go to the kind priority,
+    then index order. */
 export function search(index: Entry[], query: string): Entry[] {
-  const toks = norm(query).split(' ').filter(Boolean);
+  const q = norm(query);
+  const toks = q.split(' ').filter(Boolean);
   if (!toks.length) return index.filter((e) => e.q);
   const scored: { e: Entry; sc: number }[] = [];
   index.forEach((e, n) => {
     const title = norm(e.t);
-    let sc = 0;
+    let sc = title === q ? EXACT_BONUS : 0;
     for (const t of toks) {
       if (!e.h.includes(t)) return;
       if (title.startsWith(t)) sc += 8;
