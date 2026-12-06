@@ -34,7 +34,7 @@ const h = profile.headings;
     <HowIWork />
     <Recommendations heading={h.recommendations} hint={h.recommendationsHint} />
     <Beyond />
-    <Contact contact={profile.contact} linkedin={profile.linkedin.url} email={profile.email} />
+    <Contact contact={profile.contact} linkedin={profile.linkedin.url} github={profile.github.url} email={profile.email} />
   </main>
   <footer class="foot">
     <div>
@@ -51,6 +51,6 @@ const h = profile.headings;
       }
     </div>
   </footer>
-  <ContactDialog popup={profile.contactPopup} linkedin={profile.linkedin} />
+  <ContactDialog popup={profile.contactPopup} linkedin={profile.linkedin} github={profile.github} />
   <Search />
 </Base>

@@ -243,8 +243,11 @@ if (home) {
     const ids = new Set(all.filter((t) => t.attrs.has('id')).map((t) => t.attrs.get('id')));
     const titles = new Set();
     for (const e of idx) {
-      if (titles.has(e.t)) fail(home, `search: duplicate title "${e.t}"`);
-      titles.add(e.t);
+      // A link-out row (LinkedIn, GitHub) may share its title with one ordinary row.
+      const key = e.a === 'link' ? `${e.t}\u0000link` : e.t;
+      if (titles.has(key)) fail(home, `search: duplicate title "${e.t}"`);
+      titles.add(key);
+      if (e.a === 'link' && !/^https:\/\//.test(e.u ?? '')) fail(home, `search: link row "${e.t}" has no https URL`);
       for (const k of ['t', 's', 'h']) {
         if (/\{|\}|undefined|\[object/.test(e[k] ?? '')) fail(home, `search: placeholder in ${k} of "${e.t}"`);
       }

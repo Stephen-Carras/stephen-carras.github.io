@@ -8,6 +8,7 @@ interface Props {
     intro: string;
     emailButton: string;
     linkedinButton: string;
+    githubButton: string;
     rows: {
       openTo: { label: string; groups: { label: string; description: string }[] };
       replyTime: { label: string; value: string };
@@ -15,11 +16,13 @@ interface Props {
     };
   };
   linkedin: string;
+  github: string;
   email: { user: string; domain: string; subject: string };
 }
-const { contact, linkedin, email } = Astro.props;
+const { contact, linkedin, github, email } = Astro.props;
 const r = contact.rows;
 import SectionBackground from './SectionBackground.astro';
+import GitHubMark from './GitHubMark.astro';
 ---
 
 <section id="contact" class="sec alt has-sbg">
@@ -33,6 +36,10 @@ import SectionBackground from './SectionBackground.astro';
       </a>
       <a class="btl" href={linkedin} target="_blank" rel="noopener noreferrer">
         {contact.linkedinButton} &nbsp;›<span class="sr-only"> (opens in a new tab)</span>
+      </a>
+      <a class="btl" href={github} target="_blank" rel="noopener noreferrer">
+        <GitHubMark size={18} class="btl-ico" />
+        {contact.githubButton} &nbsp;›<span class="sr-only"> (opens in a new tab)</span>
       </a>
     </div>
     <div class="facts">

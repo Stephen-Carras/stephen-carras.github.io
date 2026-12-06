@@ -15,7 +15,7 @@ interface Entry {
   r: number;
   i?: string;
   o?: string;
-  a?: 'contact' | 'linkedin' | 'rec';
+  a?: 'contact' | 'link' | 'rec';
   u?: string;
   rc?: string;
   q?: 1;
@@ -165,7 +165,7 @@ export function initSearch() {
       openContact(document.querySelector<HTMLElement>('[data-open-search]'));
       return;
     }
-    if (e.a === 'linkedin' && e.u) {
+    if (e.a === 'link' && e.u) {
       window.open(e.u, '_blank', 'noopener,noreferrer');
       return;
     }

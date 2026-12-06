@@ -14,7 +14,7 @@
   noResults: 'No matches for “{q}”. Try one of these:'
   suggestions: [Boeing, AI strategy, Tableau, Penn State, Startups, Leadership]
 
-  # Shown when the box is empty. target = a section id; action = contact | linkedin.
+  # Shown when the box is empty. target = a section id; action = contact | linkedin | github.
   jumpTo:
     - { title: Results, target: results }
     - { title: About, target: about }
@@ -26,6 +26,7 @@
     - { title: Contact, target: contact }
     - { title: Contact me, sub: Open the contact card, action: contact }
     - { title: LinkedIn, action: linkedin } # subtitle and URL come from profile.yaml
+    - { title: GitHub, action: github } # same; stays its own row next to the GitHub tool
 
   about: { title: About Stephen, sub: Career story }
 

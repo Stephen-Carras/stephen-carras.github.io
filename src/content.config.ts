@@ -14,6 +14,7 @@ const profile = defineCollection({
   schema: z.object({
     name: text,
     linkedin: z.object({ url: z.url(), label: text }),
+    github: z.object({ url: z.url(), label: text }),
     email: z.object({ user: text, domain: text, subject: text }),
     nav: z.array(z.object({ label: text, href: z.string().startsWith('#') })),
     headings: z.object({
@@ -45,6 +46,7 @@ const profile = defineCollection({
       heading: text,
       intro: text,
       linkedinLabel: text,
+      githubLabel: text,
       emailLabel: text,
       copyLabel: text,
       copiedLabel: text,
@@ -55,6 +57,7 @@ const profile = defineCollection({
       intro: text,
       emailButton: text,
       linkedinButton: text,
+      githubButton: text,
       rows: z.object({
         openTo: z.object({
           label: text,
@@ -261,7 +264,7 @@ const search = defineCollection({
           title: text,
           sub: text.optional(),
           target: text.optional(),
-          action: z.enum(['contact', 'linkedin']).optional(),
+          action: z.enum(['contact', 'linkedin', 'github']).optional(),
         })
         .refine((j) => !!j.target !== !!j.action, 'Give a jump either a target or an action'),
     ),

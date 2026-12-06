@@ -1,0 +1,15 @@
+---
+// The official GitHub mark: the Octicons `mark-github` icon (@primer/octicons, MIT),
+// inlined as SVG at build time. No script, no request. Decorative: the link text names it.
+// Its paths have no fill, so CSS (.octicon) paints them currentColor.
+import octicons from '@primer/octicons';
+
+interface Props {
+  size: number;
+  class: string;
+}
+const { size, class: cls } = Astro.props;
+const svg = octicons['mark-github']!.toSVG({ width: size, height: size, class: cls, 'aria-hidden': 'true' });
+---
+
+<Fragment set:html={svg} />

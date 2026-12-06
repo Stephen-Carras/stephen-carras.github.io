@@ -30,6 +30,14 @@
   font-weight: 500;
   color: var(--accent);
 }
+/* The Octicons GitHub mark (GitHubMark.astro): its paths take the text color. */
+.octicon {
+  fill: currentColor;
+}
+.btl-ico {
+  flex: none;
+  margin-right: 8px;
+}
 .rm {
   flex: none;
   align-self: flex-start;
@@ -2446,6 +2454,14 @@ html:has(dialog[open]) {
   font-size: 17px;
   font-weight: 500;
   letter-spacing: -0.01em;
+}
+/* GitHub row: the mark sits at the left, so the text takes the middle. */
+.row-ico {
+  flex: none;
+  margin-right: -4px;
+}
+.row-ico + .row-txt {
+  flex: 1;
 }
 .row-chev {
   flex: none;
