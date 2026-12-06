@@ -175,7 +175,7 @@ GitHub Pages cannot set response headers, so Cloudflare sets them (Transform Rul
 - T-Mobile role title is "Security Engineer" (PR #104; was "Engineer, Cybersecurity | Strategy & Transformation Lead"). Summary, bullets and skills unchanged; "Cybersecurity Engineering" stays as a skill.
 - Trips & Places gains six places after Jeju Island: Vancouver (Canada), Boston (Massachusetts), New York City (New York), Los Angeles (California), Baltimore (Maryland), Washington (DC), with photos and alt text in `image-manifest.json`. All 11 panels sit in one row: an accordion at 761px and up, a swipeable row at 760px and below. A small script (`accordion.ts`) picks the active panel so hovering never chases along the row. Photography becomes an accordion at 761px and up (first photo starts wide); the 2-column grid at 760px and below is unchanged.
 - The six trip photos are committed as Stephen provided them (960px wide, no EXIF, not re-encoded).
-- `design/Main.dc.html` was not hand-edited for #104 or #105. It still has the old T-Mobile title and the old Trips & Places and Photography layouts until it is re-synced from the Claude Design artifact; the site and this file are the reference for those parts.
+- `design/Main.dc.html` was not hand-edited for #104 or #105; it was re-synced from the Claude Design artifact on 2026-12-05 (see below).
 - Search has no alias support: "boston", "los angeles", "washington" and "new york" find their places; "nyc" finds nothing, "la" and "dc" match other entries first (substring matching). No aliases were added.
 
 ## Decisions made with Stephen (2026-12-02, repo hardening, PRs #98, #99 and #102)
@@ -189,6 +189,7 @@ GitHub Pages cannot set response headers, so Cloudflare sets them (Transform Rul
 
 ## Decisions made with Stephen (2026-12-05, Expertise & Tools)
 - Expertise & Tools gains two items (54 total): "Cloud Security" after "Cybersecurity" in Skills > AI & Transformation, and "AWS" before "Cloudflare" in Tools > Platforms & Infrastructure. Neither is highlighted. Search picks them up automatically (Cloud Security as kind Skill, AWS as kind Tool, both open the "Show all" panel).
+- `design/Main.dc.html` re-synced from the Claude Design artifact (`project/Main.dc.html`). Two leftovers were stripped so the repo file matches the site: the "Resume (PDF)" download button in Let's talk, and the unused Books and Music pop-up (markup, CSS and script state). The artifact itself was not changed. `image-manifest.json` gained the blob ids for the hero, Results and Beyond work backgrounds and the six new trips. The two wave background ids (`23769eaa…`, `bf3156d8…`) have no file in the repo (deleted in #76).
 
 ## Decisions made with Stephen (2026-11-28)
 - Experience rebuilt as a company accordion from the Claude Design mock (Main.dc.html in the published design). InductEV shows one role: the Strategic Advisor role is removed. FTSE Russell has no Key accomplishments and no "An LSEG Business" pill. No per-role "Key impact +" buttons, no duplicate tenure pill, no role-count pills.
@@ -202,7 +203,6 @@ GitHub Pages cannot set response headers, so Cloudflare sets them (Transform Rul
 - Optional: one-page printable resume view.
 - Spotify or Apple Music public playlist link (omitted for now).
 - Known small nits: FTSE Russell and Atlantian Labs each have a paragraph that nearly repeats their single bullet(s); the T-Mobile skills line is still security-heavy while the bullets are strategy-focused.
-- Re-sync `design/Main.dc.html` from the Claude Design artifact (T-Mobile title, Trips & Places, Photography).
 - Test on a real device: Recommendations loop, Trips & Places and Photography accordions on touch (tap to open at 761px and up), Email me fallback, system dark default.
 
 ## Definition of done
