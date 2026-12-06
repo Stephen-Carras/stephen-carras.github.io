@@ -354,9 +354,8 @@ footer a{display:inline-block;padding:12px 6px;margin:-12px -6px}
 .tv .tc{font-size:22px;font-weight:600;letter-spacing:-0.01em}
 .tv .tn{font-size:14px;opacity:.85}
 @media (max-width:760px){
-.pgrid{grid-template-columns:repeat(2,1fr)}
-.pg,.pg:nth-child(n){grid-column:span 1;height:200px}
-.pg:nth-child(1){grid-column:span 2}
+.pgrid{display:flex;gap:0;height:300px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scrollbar-width:thin}
+.pg,.pg:nth-child(n){grid-column:auto;flex:0 0 240px;min-width:0;height:auto;scroll-snap-align:start;background-clip:padding-box;border-left:3px solid transparent;border-right:3px solid transparent}
 .tstrip{height:300px}
 .tv,.tstrip:not(:hover):not(:focus-within) .tv:first-child,.tv:hover,.tv:focus-within{flex:0 0 240px}
 .tv img{width:100%;left:0;transform:none}
