@@ -22,17 +22,17 @@ core:
       groups:
         - name: AI & Transformation
           items:
+            - AI Engineering
+            - Cybersecurity
+            - Security Engineering
+            - Cloud Security
+            - Context Engineering
             - AI Strategy & Adoption
             - Digital Transformation
             - AI-Augmented Workflow Design
-            - Context Engineering
-            - AI Engineering
             - Rapid Prototyping
             - Technology Risk & Governance
             - AI Governance & Responsible AI
-            - Cybersecurity
-            - Cybersecurity Engineering
-            - Cloud Security
         - name: Leadership
           items:
             - Program & Portfolio Leadership
