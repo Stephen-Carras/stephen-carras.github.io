@@ -30,7 +30,7 @@ function pruneUnusedAssets() {
           .join('\n');
         const removed = all
           .filter((f) => f.includes(`${path.sep}_astro${path.sep}`))
-          .filter((f) => /\.(jpe?g|png|webp|avif|gif)$/i.test(f))
+          .filter((f) => /\.(jpe?g|png|webp|avif|gif|svg)$/i.test(f))
           .filter((f) => !refs.includes(path.basename(f)));
         removed.forEach((f) => fs.rmSync(f));
         if (removed.length) logger.info(`removed ${removed.length} unreferenced original image(s)`);

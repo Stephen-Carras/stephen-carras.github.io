@@ -905,6 +905,11 @@ details:not([open]) > summary.aboutrole .ab-o {
   width: 72%;
   height: 72%;
 }
+/* Atlantian Labs: an SVG badge that brings its own blue fill and 14px corners. */
+.logo-atlantian-labs {
+  border: none;
+  background: none;
+}
 .logo-initials {
   border: none;
   background: var(--cardw);
