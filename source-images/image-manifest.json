@@ -13,16 +13,19 @@
   },
   {
     "file": "source-images/hero-space.jpg",
+    "artifact_blob_id": "b72f5606d19773a244a96b2c382de527",
     "used_in": "Hero full-bleed background (16:9, 2688x1512, object-position 50% 62%)",
     "alt": "A lone figure stands on a mountain ridge beneath the Milky Way at night"
   },
   {
     "file": "source-images/results-seattle-skyline.jpg",
+    "artifact_blob_id": "a97784e85c9da99fa535180c67540820",
     "used_in": "Results section background (CSS, decorative, 2000x1333 from the 2940x1960 original, JPEG q78, background-position 50% 55%)",
     "alt": ""
   },
   {
     "file": "source-images/beyond-airplane-window.jpg",
+    "artifact_blob_id": "8c3ffefc675ecf12ca80e2f70a9eda6f",
     "used_in": "Beyond work section background (CSS, decorative, 2000x1125 from the 2560x1440 airplane-window-travel-picture.webp original, JPEG q80, background-position 50% 50%)",
     "alt": ""
   },
@@ -124,31 +127,37 @@
   },
   {
     "file": "source-images/trip-vancouver.jpg",
+    "artifact_blob_id": "f82f926838f761676059c4caf2407d7f",
     "used_in": "Trips & places 6 (Vancouver, Canada)",
     "alt": "Science World's geodesic dome on False Creek in Vancouver, with dragon boats at the docks"
   },
   {
     "file": "source-images/trip-boston.jpg",
+    "artifact_blob_id": "dec248e76767bae7818c2a08a5bae0bd",
     "used_in": "Trips & places 7 (Boston, Massachusetts)",
     "alt": "Faneuil Hall and Quincy Market in Boston at dusk, with the Custom House Tower behind"
   },
   {
     "file": "source-images/trip-nyc.jpg",
+    "artifact_blob_id": "348a52b82b2b44a170169ec4000a74cb",
     "used_in": "Trips & places 8 (New York City, New York)",
     "alt": "The Statue of Liberty in front of the Manhattan skyline and the Empire State Building"
   },
   {
     "file": "source-images/trip-los-angeles.jpg",
+    "artifact_blob_id": "2d5bdf17fe036e13b11c1ed1ba0f77f7",
     "used_in": "Trips & places 9 (Los Angeles, California)",
     "alt": "Downtown Los Angeles skyline at sunset with palm trees and snowy mountains behind"
   },
   {
     "file": "source-images/trip-baltimore.jpg",
+    "artifact_blob_id": "0aa53f83249ec9d76ba27ddeb075a525",
     "used_in": "Trips & places 10 (Baltimore, Maryland)",
     "alt": "Baltimore's Inner Harbor and downtown skyline at dusk under a pink sky"
   },
   {
     "file": "source-images/trip-washington-dc.jpg",
+    "artifact_blob_id": "694e9283abde79e9f6e462733258d019",
     "used_in": "Trips & places 11 (Washington, DC)",
     "alt": "The White House and the Washington Monument at sunset, with the Capitol in the distance"
   },
