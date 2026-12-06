@@ -204,7 +204,7 @@ GitHub Pages cannot set response headers, so Cloudflare sets them (Transform Rul
 - Optional: a force-directed "through-line" career graph (proposal only: about 25 to 30 nodes, five capability hubs, companies on a time axis, list fallback on phones, no CDN). Stephen has not decided whether to build it or whether the panel should be dark.
 - Optional: one-page printable resume view.
 - Spotify or Apple Music public playlist link (omitted for now).
-- Known small nits: FTSE Russell and Atlantian Labs each have a paragraph that nearly repeats their single bullet(s); the T-Mobile skills line is still security-heavy while the bullets are strategy-focused.
+- Known small nits: FTSE Russell and Atlantian Labs each have a paragraph that nearly repeats their single bullet(s).
 - Test on a real device: Recommendations loop, Trips & Places and Photography accordions on touch (tap to open at 761px and up), Email me fallback, system dark default.
 
 ## Definition of done
