@@ -2104,7 +2104,7 @@ html:not(.js) .rec-more {
 /* Photography.
    761px and up: an accordion like Trips & Places (the first photo starts wide; only
    the wide photo shows its caption; transparent side borders make the gaps).
-   760px and below: two columns, the first photo full width. */
+   760px and below: a swipeable row of 240px photos like Trips & Places. */
 .ph {
   margin-top: 72px;
   min-width: 0;
@@ -2241,17 +2241,28 @@ html:not(.js) .rec-more {
     }
   }
 }
+/* 760px and below: a swipeable row like Trips & Places (240px tiles in a 300px row,
+   3px transparent side borders as the gaps, captions always visible). */
 @media (max-width: 760px) {
   .pgrid {
-    grid-template-columns: repeat(2, 1fr);
+    display: flex;
+    gap: 0;
+    height: 300px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    scrollbar-width: thin;
   }
   .pg,
   .pg:nth-child(n) {
-    grid-column: span 1;
-    height: 200px;
-  }
-  .pg:nth-child(1) {
-    grid-column: span 2;
+    grid-column: auto;
+    flex: 0 0 240px;
+    min-width: 0;
+    height: auto;
+    scroll-snap-align: start;
+    background-clip: padding-box;
+    border-left: 3px solid transparent;
+    border-right: 3px solid transparent;
   }
 }
 @media (prefers-reduced-motion: reduce) {
