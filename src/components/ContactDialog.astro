@@ -1,21 +1,24 @@
 ---
 // "Contact me" popup. A native modal <dialog>: the browser traps focus, makes the page
 // behind it inert, closes on Escape and exposes it as a modal dialog. The script adds
-// backdrop click, scroll lock and focus return. Order: LinkedIn, email + Copy, reply time.
+// backdrop click, scroll lock and focus return. Order: LinkedIn, GitHub, email + Copy, reply time.
 // The email address is filled in at runtime; it never appears in the HTML.
 interface Props {
   popup: {
     heading: string;
     intro: string;
     linkedinLabel: string;
+    githubLabel: string;
     emailLabel: string;
     copyLabel: string;
     copiedLabel: string;
     replyNote: string;
   };
   linkedin: { url: string; label: string };
+  github: { url: string; label: string };
 }
-const { popup, linkedin } = Astro.props;
+const { popup, linkedin, github } = Astro.props;
+import GitHubMark from './GitHubMark.astro';
 ---
 
 <dialog id="cmod" class="cmod" aria-labelledby="cmod-h">
@@ -30,6 +33,15 @@ const { popup, linkedin } = Astro.props;
         <span class="row-txt">
           <span class="row-l">{popup.linkedinLabel}</span>
           <span class="row-v">{linkedin.label}</span>
+        </span>
+        <span class="row-chev" aria-hidden="true">›</span>
+        <span class="sr-only"> (opens in a new tab)</span>
+      </a>
+      <a class="row" href={github.url} target="_blank" rel="noopener noreferrer">
+        <GitHubMark size={20} class="row-ico" />
+        <span class="row-txt">
+          <span class="row-l">{popup.githubLabel}</span>
+          <span class="row-v">{github.label}</span>
         </span>
         <span class="row-chev" aria-hidden="true">›</span>
         <span class="sr-only"> (opens in a new tab)</span>

@@ -21,8 +21,8 @@ export interface SearchEntry {
   r: number; // kind rank, lower is better (for merged rows, the best of its kinds)
   i?: string; // element id to scroll to
   o?: string; // element id to open first (<details>); Experience companies open by themselves
-  a?: 'contact' | 'linkedin' | 'rec'; // special action
-  u?: string; // URL for linkedin
+  a?: 'contact' | 'link' | 'rec'; // special action
+  u?: string; // URL to open in a new tab for 'link' (LinkedIn, GitHub)
   rc?: string; // recommendation id for 'rec'
   q?: 1; // quick jump, shown when the box is empty
 }
@@ -52,8 +52,9 @@ export async function buildSearchIndex(): Promise<SearchEntry[]> {
 
   // Quick jumps
   for (const j of cfg.jumpTo) {
-    if (j.action === 'linkedin') {
-      out.push({ k: 'Jump to', t: j.title, s: j.sub ?? profile.linkedin.label, a: 'linkedin', u: profile.linkedin.url, q: 1 });
+    if (j.action === 'linkedin' || j.action === 'github') {
+      const p = profile[j.action];
+      out.push({ k: 'Jump to', t: j.title, s: j.sub ?? p.label, a: 'link', u: p.url, q: 1 });
     } else {
       out.push({ k: 'Jump to', t: j.title, s: j.sub ?? '', i: j.target, a: j.action, q: 1 });
     }
@@ -149,16 +150,19 @@ export async function buildSearchIndex(): Promise<SearchEntry[]> {
   return merge(out);
 }
 
-/** Merge rows that share a title, then compute haystacks and validate them.
+/** Merge rows that share a title, then compute haystacks and validate them. A link-out
+    row (LinkedIn, GitHub) stays its own row: "GitHub" the profile link and "GitHub" the
+    tool do different things.
     (scripts/check-dist.mjs checks that every target id exists in the built page.) */
 function merge(drafts: Draft[]): SearchEntry[] {
   const byTitle = new Map<string, { e: SearchEntry; kinds: Kind[]; subs: string[]; hay: string[] }>();
   for (const d of drafts) {
     const { extra, k, ...rest } = d;
     const hay = [d.t, d.s, extra ?? ''].join(' ');
-    const cur = byTitle.get(d.t);
+    const key = d.a === 'link' ? `${d.t}\u0000link` : d.t;
+    const cur = byTitle.get(key);
     if (!cur) {
-      byTitle.set(d.t, { e: { ...rest, k, h: '', r: 0 }, kinds: [k], subs: d.s ? [d.s] : [], hay: [hay] });
+      byTitle.set(key, { e: { ...rest, k, h: '', r: 0 }, kinds: [k], subs: d.s ? [d.s] : [], hay: [hay] });
       continue;
     }
     if (!cur.kinds.includes(k)) cur.kinds.push(k);

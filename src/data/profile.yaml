@@ -6,6 +6,9 @@ stephen:
   linkedin:
     url: https://www.linkedin.com/in/stephencarras
     label: linkedin.com/in/stephencarras
+  github:
+    url: https://github.com/Stephen-Carras
+    label: github.com/Stephen-Carras
   # The address is never written out in the HTML; the script joins these at runtime.
   email:
     user: stephen.g.carras
@@ -60,6 +63,7 @@ stephen:
     heading: Let's connect.
     intro: The fastest way to reach me is LinkedIn.
     linkedinLabel: LinkedIn
+    githubLabel: GitHub
     emailLabel: Email
     copyLabel: Copy
     copiedLabel: Copied ✓
@@ -70,6 +74,7 @@ stephen:
     intro: "I'm open to conversations about AI and Security Engineering roles and Engineering Leadership roles, ideally leading a small team at a fast-moving company of up to about 5,000 people, or at Big Tech. Based in Seattle, open to relocating, remote and hybrid."
     emailButton: Email me
     linkedinButton: LinkedIn
+    githubButton: GitHub
     rows:
       openTo:
         label: Open to
