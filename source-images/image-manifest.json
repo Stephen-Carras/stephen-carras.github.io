@@ -66,6 +66,11 @@
     "alt": "Momentum Dynamics logo"
   },
   {
+    "file": "source-images/atlantian-labs-logo.svg",
+    "used_in": "Experience company header for Atlantian Labs (54px badge). Original merged \"AL\" monogram in white on the accent blue, drawn as SVG, not a photo.",
+    "alt": "Atlantian Labs logo"
+  },
+  {
     "file": "source-images/logo-penn-state.png",
     "artifact_blob_id": "26f76a5439374dd97dbde9b48ee251e2",
     "used_in": "Education: Penn State (72% inside tile)",

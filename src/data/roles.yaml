@@ -161,7 +161,7 @@
 
 - id: atlantian-labs
   name: Atlantian Labs
-  initials: AL
+  logo: atlantian-labs-logo.svg
   pills:
     - { label: Bootstrapped, kind: neutral }
     - { label: Company shut down, kind: neutral }

@@ -5,7 +5,7 @@ import { manifestEntries } from './image-files';
 
 // Every source image is imported here; originals that no page uses are removed from
 // dist/ by the prune-unused-assets hook in astro.config.mjs.
-const modules = import.meta.glob<{ default: ImageMetadata }>('/source-images/*.{jpg,jpeg,png}', {
+const modules = import.meta.glob<{ default: ImageMetadata }>('/source-images/*.{jpg,jpeg,png,svg}', {
   eager: true,
 });
 

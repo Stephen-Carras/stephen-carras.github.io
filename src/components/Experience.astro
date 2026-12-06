@@ -88,7 +88,8 @@ import SectionBackground from './SectionBackground.astro';
                   <label for={box} class="jr-hx jr-lg" aria-hidden="true">
                     {logo ? (
                       <span class:list={['logo', `logo-${id}`]}>
-                        <Image src={logo.src} alt="" width={54} height={54} densities={[1, 2]} />
+                        {/* A vector logo needs no 1x/2x copies. */}
+                        <Image src={logo.src} alt="" width={54} height={54} densities={logo.src.format === 'svg' ? undefined : [1, 2]} />
                       </span>
                     ) : (
                       <span class="logo logo-initials">{co.initials}</span>
