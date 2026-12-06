@@ -1,21 +1,21 @@
 # Results tiles (2x2 grid), in display order.
 
-- id: revenue
-  value: $13.4M
-  label: New revenue potential unlocked in 8 months by a 5-person strategy team
-  source: Startup · Series C
+- id: patch-compliance
+  value: 84%
+  label: Vulnerability and patch compliance, up from 32%, through a recurring report built and maintained for leadership
+  source: T-Mobile | Security Engineer
 
-- id: network
-  value: $3.46M
-  label: Network modernization in progress to handle future rate increases
-  source: Boeing
+- id: dfars-programs
+  value: "59"
+  label: Programs brought into DFARS, CMMC, and NIST SP 800-171 compliance, protecting contract eligibility and closing critical audit gaps up to 3 months ahead of schedule
+  source: Boeing | Senior TPM, Cybersecurity
 
-- id: wifi
-  value: 37 days
-  label: Facility WiFi upgrade delivered without impacting production-rate targets
-  source: Boeing
+- id: lunch-and-learns
+  value: "1,300"
+  label: Peak live participants at cybersecurity Lunch & Learns, from nation-state threats to MFA/2FA technologies, the largest group on record
+  source: T-Mobile | Security Engineer
 
 - id: assets
   value: "45,000"
   label: Unassigned assets traced to owners with automated tools; unknown-owner backlog cut 30%
-  source: T-Mobile
+  source: T-Mobile | Security Engineer
