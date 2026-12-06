@@ -100,9 +100,9 @@
         - Built the analysis behind **$4M** in enterprise deployment decisions, informing T-Mobile’s competitive positioning.
         - Presented at cybersecurity Lunch & Learns on topics from nation-state threats to MFA/2FA technologies, drawing up to **1,300** live participants, the largest group on record.
         - Prioritized the backlog by exploitability and asset criticality (for example CVSS plus known-exploited status) so system owners fixed the highest-risk items first.
-        - Built or maintained a recurring vulnerability and patch-compliance report for leadership, with compliance rising from **32%** to **84%**.
-        - Created **15** security briefings or guides that were reused by the security organization.
-        - Reviewed access or privileged accounts on **13** systems and data lakes and removed or flagged **over 4,000** that were unneeded.
+        - Built and maintained a recurring vulnerability and patch-compliance report for leadership, with compliance rising from **32%** to **84%**.
+        - Created **15** security briefings and guides that were reused by the security organization.
+        - Reviewed access and privileged accounts on **13** systems and data lakes and flagged and removed **over 4,000** that were unneeded.
       skills: [Security Engineering, Engineering, Cross-functional Team Leadership, Strategic Planning, Dashboards, Tableau, Generative AI]
 
 - id: inductev
