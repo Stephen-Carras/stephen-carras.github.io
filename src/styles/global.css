@@ -52,6 +52,8 @@
   --font: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Helvetica Neue', Inter,
     'Segoe UI', Arial, sans-serif;
   --ease: cubic-bezier(0.22, 0.7, 0.2, 1);
+  /* Anchor offsets only (motion.css): the nav takes no space, its pill spans 8 to 52px
+     from the top. Never subtract this from a section or hero height. */
   --nav-h: 48px;
   --maxw: 1080px;
   /* Swell pattern line strength (About, Experience, How I work). Light is a touch
@@ -282,32 +284,45 @@ summary {
 }
 
 /* ==========================================================================
-   Nav (sticky, translucent, 48px)
+   Nav (a floating translucent pill)
+   The <nav> is sticky but 0px tall, so it takes no space and the hero starts at the
+   very top of the page. Only the pill paints and takes clicks. Offset the pill with
+   top, never margin-top: a margin would collapse through the 0-height nav and push
+   the page down.
    ========================================================================== */
 .nav {
   position: sticky;
   top: 0;
   z-index: 50;
-  height: var(--nav-h);
-  background: var(--nav);
-  -webkit-backdrop-filter: saturate(180%) blur(20px);
-  backdrop-filter: saturate(180%) blur(20px);
-  border-bottom: 1px solid var(--hair2);
+  height: 0;
+  pointer-events: none;
 }
-.nav-in {
-  max-width: 1144px;
-  height: 100%;
+.nav-pill {
+  position: relative;
+  top: 8px;
+  box-sizing: border-box;
+  width: fit-content;
+  max-width: calc(100% - 20px);
+  height: 44px;
   margin: 0 auto;
-  padding: 0 32px;
+  padding: 0 8px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 24px;
+  gap: 20px;
+  border: 1px solid var(--hair2);
+  border-radius: 999px;
+  background: var(--nav);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.06);
+  pointer-events: auto;
 }
 .nav-home {
   display: inline-flex;
   align-items: center;
   gap: 10px;
+  padding-right: 6px;
   font-size: 15px;
   font-weight: 600;
   letter-spacing: -0.01em;
@@ -325,34 +340,41 @@ summary {
 .nav-right {
   display: flex;
   align-items: center;
-  gap: 28px;
+  gap: 10px;
 }
 .navl {
   display: flex;
   align-items: center;
-  gap: 26px;
+  gap: 2px;
   font-size: 13px;
 }
 .navk {
+  padding: 7px 12px;
+  border-radius: 999px;
   color: var(--navk);
   white-space: nowrap;
   transition: color 0.2s ease, opacity 0.2s ease;
 }
-/* Seven links: tighter spacing until there is room (links hide below 861px). */
-@media (min-width: 861px) and (max-width: 1100px) {
-  .nav-right {
-    gap: 16px;
-  }
-  .navl {
-    gap: 14px;
-  }
-}
-@media (min-width: 861px) and (max-width: 940px) {
-  .navl {
-    gap: 11px;
+/* The full pill is about 991px wide. Tighter steps keep all seven links inside it on
+   narrower windows (links hide below 861px): first no shortcut hint, then also an
+   icon-only Search button (below) and less padding. */
+@media (min-width: 861px) and (max-width: 1040px) {
+  .navk {
+    padding: 7px 10px;
   }
   .nav-kbd {
     display: none;
+  }
+}
+@media (min-width: 861px) and (max-width: 980px) {
+  .nav-pill {
+    gap: 10px;
+  }
+  .navl {
+    gap: 0;
+  }
+  .navk {
+    padding: 7px 6px;
   }
 }
 .nav-search {
@@ -377,9 +399,9 @@ summary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 44px;
-  margin: 0 -10px 0 0;
+  width: 36px;
+  height: 36px;
+  margin: 0;
   padding: 0;
   border: none;
   border-radius: 50%;
@@ -411,10 +433,11 @@ summary {
 
 @media (hover: hover) {
   .navk:hover {
+    background: var(--hair2);
     color: var(--navkh);
   }
   .theme-toggle:hover {
-    background: var(--cardw);
+    background: var(--hair2);
     color: var(--t0);
   }
   .nav-search:hover {
@@ -435,9 +458,10 @@ summary {
     justify-content: center;
   }
 }
-/* On narrow screens the word "Search" is hidden visually but kept for screen
-   readers, so the button's name stays "Search this site" (WCAG 2.5.3). */
-@media (max-width: 520px) {
+/* On narrow screens, and where the seven links need the room, the word "Search" is
+   hidden visually but kept for screen readers, so the button's name stays "Search
+   this site" (WCAG 2.5.3). */
+@media (max-width: 520px), (min-width: 861px) and (max-width: 980px) {
   .nav-search-t {
     position: absolute;
     width: 1px;
