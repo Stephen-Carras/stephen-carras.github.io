@@ -24,13 +24,14 @@
   initial-value: 0px;
 }
 
-/* ---- Scroll progress bar (2px accent line under the nav) -------------------------- */
+/* ---- Scroll progress bar (2px accent line along the bottom of the nav pill) ------- */
 .prog {
   position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -1px;
+  left: 22px;
+  right: 22px;
+  bottom: 0;
   height: 2px;
+  border-radius: 2px;
   background: var(--accent);
   transform-origin: 0 50%;
   transform: scaleX(0);
@@ -317,8 +318,9 @@
 
 /* ---- Space hero scroll (Hero.astro, layout in sections.css) -------------------------
    Screen only, so print keeps the static layout. The hero becomes a 395vh run with a
-   sticky stage under the nav. Intro (cover 100 to 162vh): it opens on the page
-   background with a 2x portrait and "stephen-carras_" centred; both travel up into
+   sticky full-screen stage (the nav pill floats over it). Intro (cover 100 to 162vh):
+   it opens on the page background with a 2x portrait and "stephen-carras_" centred;
+   both travel up into
    place while the name morphs into "Stephen Carras" (s/c to S/C, hyphen to a space,
    cursor out) and turns white as the photo and scrim fade in; then .hrest (headline,
    subline, button, location) fades in. After that, 75vh later than before: the copy
@@ -344,8 +346,8 @@
     }
     .hstage {
       position: sticky;
-      top: var(--nav-h);
-      height: calc(100vh - var(--nav-h));
+      top: 0;
+      height: 100vh;
       overflow: hidden;
     }
     .hbox {
@@ -516,7 +518,7 @@
        Desktop keeps the vh values above. */
     @media (max-width: 640px), (hover: none) and (pointer: coarse) {
       .hrun { height: 395svh; }
-      .hstage { height: calc(100svh - var(--nav-h)); }
+      .hstage { height: 100svh; }
       .himg { animation-range: cover 100svh cover 305svh; }
       .hcopy,
       .hloc { animation-range: cover 175svh cover 205svh; }
@@ -567,13 +569,22 @@
        timeline, cover 100svh is the section top at the screen top (photo fully in):
        the title fades in over the next 10svh, the tiles come together by +28svh,
        the numbers by +33svh. Smaller or shorter screens keep the per-tile reveals
-       and the normal layout (no pinning). */
-    @media (min-width: 900px) and (min-height: 820px) {
+       and the normal layout (no pinning). Anchor links land with the photo filling the
+       screen (no strip of the hero beside the nav pill), and here past the build, so
+       the title and numbers are showing. Pinned from 900px tall: on shorter screens the
+       centered title would sit under the nav pill. */
+    section#results {
+      scroll-margin-top: 0;
+    }
+    @media (min-width: 900px) and (min-height: 900px) {
       #results {
         min-height: calc(100svh + 45svh);
         justify-content: flex-start;
         padding-top: 0;
         padding-bottom: 0;
+      }
+      section#results {
+        scroll-margin-top: -34svh;
       }
       #results::before {
         position: sticky;
