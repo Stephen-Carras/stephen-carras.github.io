@@ -5,18 +5,20 @@
 core:
   heading: Expertise & Tools
   highlighted:
+    - Cybersecurity
+    - Security Engineering
+    - AI Engineering
+    - Cloud Security
+    - Rapid Prototyping
+    - MITRE ATT&CK
+    - Wireshark
+    - Splunk
+    - Burp Suite
     - Claude & Claude Code
-    - Cursor
-    - OpenAI Codex
-    - AI Agents & MCP Multi-Agent Workflows
-    - Anthropic & OpenAI APIs
-    - ChatGPT
-    - Gemini
-    - Perplexity
-    - Microsoft 365 Copilot
-    - Cross-Functional & People Leadership
-    - Executive & Board Communication
-    - Organizational Change Management
+    - Amazon Kiro
+    - GitHub
+    - Cloudflare
+    - AWS
   blocks:
     - name: Skills
       groups:
@@ -53,6 +55,16 @@ core:
             - Business Operations
     - name: Tools
       groups:
+        - name: Security
+          items:
+            - Wireshark
+            - Nmap
+            - Nessus
+            - Burp Suite
+            - Kali Linux
+            - Splunk
+            - MITRE ATT&CK
+            - Dependabot
         - name: AI Tools
           items:
             - Amazon Kiro
