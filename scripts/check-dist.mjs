@@ -270,6 +270,81 @@ if (home) {
   }
 }
 
+// --- Copy rules on every page: no em dashes; external links open safely in a new tab --
+for (const f of html) {
+  const s = fs.readFileSync(f, 'utf8');
+  if (s.includes('—') || /&mdash;|&#8212;|&#x2014;/i.test(s)) fail(f, 'em dash in the page (CLAUDE.md: none in site copy)');
+  for (const t of tags(s)) {
+    if (t.name !== 'a' || !/^https?:\/\//i.test(t.attrs.get('href') ?? '')) continue;
+    const rel = (t.attrs.get('rel') ?? '').split(/\s+/);
+    if (t.attrs.get('target') !== '_blank') fail(f, `external link without target=_blank: ${t.attrs.get('href')}`);
+    if (!rel.includes('noopener') || !rel.includes('noreferrer')) fail(f, `external link without rel="noopener noreferrer": ${t.attrs.get('href')}`);
+  }
+  // Every in-page link (#id) lands on an element on the same page.
+  const ids = new Set([...tags(s)].filter((t) => t.attrs.has('id')).map((t) => t.attrs.get('id')));
+  for (const t of tags(s)) {
+    const h = t.name === 'a' ? t.attrs.get('href') ?? '' : '';
+    if (h.startsWith('#') && h.length > 1 && !ids.has(decodeURIComponent(h.slice(1)))) fail(f, `link to missing ${h}`);
+  }
+}
+
+// --- Case studies: no highlighted placeholders, Compliance unpublished --------------
+{
+  const { caseStudyProblems, caseStudySelfTest } = await import('./case-study-guard.mjs');
+  try {
+    caseStudySelfTest();
+  } catch (e) {
+    console.error(`check-dist: ${e.message}`);
+    process.exit(1);
+  }
+  for (const p of caseStudyProblems(DIST)) problems.push(p);
+}
+
+// --- Home: the "Go deeper." scene, its #learn jump, and the sections removed in 2026-12 --
+if (home) {
+  const s = fs.readFileSync(home, 'utf8');
+  const all = [...tags(s)];
+  if (!all.some((t) => t.attrs.get('id') === 'learn')) fail(home, 'missing #learn anchor (Go deeper.)');
+  if (!all.some((t) => t.name === 'a' && t.attrs.get('class') === 'navk' && t.attrs.get('href') === '#learn')) {
+    fail(home, 'nav has no "Go deeper" link to #learn');
+  }
+  if (!all.some((t) => t.name === 'a' && t.attrs.get('href') === '/guide/')) fail(home, 'no link to the guide (/guide/)');
+  if (!all.some((t) => t.name === 'a' && t.attrs.get('href') === '/security/')) fail(home, 'no link to the Security page');
+  for (const gone of ["Things I've built recently", 'Independent Project', 'Secure AI Product Engineer']) {
+    if (s.includes(gone) || s.includes(gone.replaceAll("'", '&#39;'))) fail(home, `removed content is back: "${gone}"`);
+  }
+}
+
+// --- Guide: 65 numbered tips, #tip-1 to #tip-65 ------------------------------------
+{
+  const f = path.join(DIST, 'guide', 'index.html');
+  if (!fs.existsSync(f)) fail(f, 'missing /guide/');
+  else {
+    const s = fs.readFileSync(f, 'utf8');
+    const ids = [...tags(s)].filter((t) => t.name === 'article' && /^tip-\d+$/.test(t.attrs.get('id') ?? '')).map((t) => t.attrs.get('id'));
+    const want = Array.from({ length: 65 }, (_, i) => `tip-${i + 1}`);
+    if (ids.join() !== want.join()) fail(f, `tips should be #tip-1 to #tip-65 in order (found ${ids.length})`);
+    if (!s.includes('href="/#learn"')) fail(f, '"Back to site" must return to /#learn');
+  }
+  const sec = path.join(DIST, 'security', 'index.html');
+  if (!fs.existsSync(sec)) fail(sec, 'missing /security/');
+  else if (!fs.readFileSync(sec, 'utf8').includes('href="/#learn"')) fail(sec, '"Back to site" must return to /#learn');
+}
+
+// --- sitemap.xml: lists the public pages, each one built, nothing unpublished -------
+{
+  const f = path.join(DIST, 'sitemap.xml');
+  if (!fs.existsSync(f)) fail(f, 'missing /sitemap.xml');
+  else {
+    const locs = [...fs.readFileSync(f, 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]).pathname);
+    for (const p of ['/', '/guide/', '/security/']) if (!locs.includes(p)) fail(f, `sitemap is missing ${p}`);
+    for (const p of locs) {
+      if (!fs.existsSync(path.join(DIST, p, 'index.html'))) fail(f, `sitemap lists ${p}, which was not built`);
+      if (/compliance|case-studies|404/i.test(p)) fail(f, `sitemap lists an unpublished page: ${p}`);
+    }
+  }
+}
+
 // --- No plain-text email address anywhere in the output -----------------------------
 for (const f of [...html, ...js]) {
   if (/[a-z0-9._%+-]+@gmail\.com/i.test(fs.readFileSync(f, 'utf8'))) fail(f, 'plain-text email address');

@@ -15,9 +15,8 @@
 //
 // Durations are computed from start/end. Open-ended ones carry data-dur-* so the browser
 // recomputes them and they never go stale.
-// Wave section (sections.css .wave). Entrance (motion.css): the title, then the intro and
-// the first company on the section timeline; every later company (.rv-own) fades on its
-// own view() timeline as it enters.
+// Wave section (sections.css .wave). Entrance (motion.css): the title, the intro and every
+// company fade in together on the section timeline (one shared range).
 import { inFileOrder } from '../lib/order';
 import { Image } from 'astro:assets';
 import { img } from '../lib/images';
@@ -83,7 +82,7 @@ import SectionBackground from './SectionBackground.astro';
             // script) holding a span exposed as the button (ARIA allows no role on <label>).
             const tog = { class: 'jr-tg', role: 'button' as const, tabindex: '0', 'aria-expanded': 'false' as const, 'aria-controls': rolesId };
             return (
-              <div class:list={['jr-g rise-b', `jr-g${n}`, n > 0 && 'rv-own']} id={`co-${id}`}>
+              <div class:list={['jr-g rise-b', `jr-g${n}`]} id={`co-${id}`}>
                 <div class="jr-gl">
                   <label for={box} class="jr-hx jr-lg" aria-hidden="true">
                     {logo ? (

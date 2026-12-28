@@ -1,0 +1,77 @@
+---
+// /security/: "How this site is secured", from design/Security.dc.html. Wording is
+// the design's, verbatim. Linked from the home page footer.
+import SubPage from '../components/SubPage.astro';
+
+const intro =
+  'It is a static site: no server, no database, no accounts, and no forms that submit anywhere. That keeps the attack surface small, and this page is how I keep it small.';
+const risks = [
+  ['Script injection', "Strict content policy: only this site's own scripts and styles run. No inline scripts, styles, or event handlers."],
+  ['Clickjacking', "The edge blocks framing with frame-ancestors 'none' and X-Frame-Options: DENY."],
+  ['Poisoned dependency', 'Two runtime dependencies at exact versions, a committed lockfile, and install scripts turned off. Dependabot and a build-time audit watch for new problems.'],
+  ['Hijacked build or deploy', 'Actions pinned to exact commits, read-only tokens by default, short-lived deploy credentials, a protected main branch, and signed commits.'],
+  ['Tracking and data leaks', 'No third-party scripts, fonts, or embeds. Photos are stripped of location data, and my email address is not in the page text.'],
+  ['Email spoofing', 'The domain sends no mail, so SPF, DMARC, and a null MX record all say so.'],
+];
+const checks = [
+  ['Every build', 'A script checks the finished pages against the content policy and fails the build on a violation.'],
+  ['Every change', 'CodeQL scans the code and workflows before anything can merge.'],
+  ['Before launch', 'Lighthouse scored 100 in every category on the live site, and axe-core found no accessibility violations.'],
+];
+const REPO = 'https://github.com/Stephen-Carras/stephen-carras.github.io';
+const links = [
+  ['Report privately on GitHub ›', `${REPO}/security/advisories/new`],
+  ['security.txt ›', 'https://stephencarras.com/.well-known/security.txt'],
+  ['Read the full checklist ›', `${REPO}/blob/main/SECURITY-CHECKLIST.md`],
+];
+---
+
+<SubPage title="How this site is secured | Stephen Carras" description={intro} path="/security/">
+  <div class="sp-eyebrow">Security</div>
+  <h1 class="sp-h1">How this site is secured.</h1>
+  <p class="sp-lead">{intro}</p>
+
+  <h2 class="sp-h2">Risks and the controls against them</h2>
+  <div class="sp-rows">
+    {
+      risks.map(([risk, control]) => (
+        <div class="sp-row">
+          <div class="sp-risk">{risk}</div>
+          <div class="sp-ctl">{control}</div>
+        </div>
+      ))
+    }
+  </div>
+
+  <h2 class="sp-h2">How I verify it</h2>
+  <div class="sp-cards">
+    {
+      checks.map(([t, d]) => (
+        <div class="sp-card">
+          <div class="sp-card-t">{t}</div>
+          <div class="sp-card-d">{d}</div>
+        </div>
+      ))
+    }
+  </div>
+
+  <h2 class="sp-h2">Limits and what I would do next</h2>
+  <div class="sp-text">
+    <p>The security headers are set in Cloudflare, so they go away if the site ever leaves it and I would have to recreate them. The content policy inside each page cannot express framing rules, which is why the edge adds that one.</p>
+    <p>I left HSTS preload off on purpose. It is hard to undo and would commit every subdomain to HTTPS permanently.</p>
+    <p>Next, I would like to serve the full content policy as a response header instead of a page tag, so the edge enforces it everywhere.</p>
+  </div>
+
+  <h2 class="sp-h2 sp-h2-tight">Report an issue</h2>
+  <p class="sp-p">If you find something, please tell me privately first. I will reply within a few business days.</p>
+  <div class="sp-links">
+    {
+      links.map(([label, href]) => (
+        <a class="sp-link" href={href} target="_blank" rel="noopener noreferrer">
+          {label}
+          <span class="sr-only"> (opens in a new tab)</span>
+        </a>
+      ))
+    }
+  </div>
+</SubPage>

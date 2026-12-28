@@ -8,6 +8,9 @@
 // button, location) fades in. Everyone else sees the static layout: the photo hero
 // with the "Stephen Carras" label, then the statement band on the page background.
 // .ld (load entrance) sits on wrapper divs only, never on a scroll-animated element.
+// Last scene: the statement fades out and .hgo ("Go deeper." and two pills) fades in.
+// #learn (.lanchor) marks the scroll point where both pills are fully in. Without the
+// scroll choreography .hgo sits under the statement band and #learn just above it.
 import { Image, Picture } from 'astro:assets';
 import { img } from '../lib/images';
 
@@ -22,6 +25,10 @@ interface Props {
     background: string;
     headshot: string;
     statement: { main: string; support: { lead: string; rest: string }[] };
+    goDeeper: {
+      heading: string;
+      pills: { icon: 'terminal' | 'shield'; title: string; description: string; tag: string; href?: string }[];
+    };
     experienceLead: string;
     experienceList: string[];
   };
@@ -32,6 +39,7 @@ const { name, hero } = Astro.props;
 const nameWords = name.split(' ').map((w) => ({ lo: w[0]!.toLowerCase(), up: w[0]!.toUpperCase(), rest: w.slice(1) }));
 const headshot = img(hero.headshot);
 const bg = img(hero.background);
+const go = hero.goDeeper;
 ---
 
 <header id="top" class="hero">
@@ -117,6 +125,33 @@ const bg = img(hero.background);
         <p class="hstmt">{hero.statement.main}</p>
         <p class="hsub">{hero.statement.support.map((l) => <span class="hsub-l"><b class="hsub-b">{l.lead}</b> {l.rest}</span>)}</p>
       </div>
+      <section class="hgo" aria-labelledby="learn-h">
+        <h2 id="learn-h" class="hgo-h"><span class="cmt" aria-hidden="true">&rarr;</span>{go.heading}</h2>
+        <div class="lpills">
+          {
+            go.pills.map((p) => {
+              const inner = [
+                <span class="lpg">
+                  <span class="lpi" aria-hidden="true">
+                    {p.icon === 'terminal' ? (
+                      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3" /><polyline points="7.5,9.5 10.5,12.5 7.5,15.5" /><line x1="12.5" y1="16" x2="16.5" y2="16" /></svg>
+                    ) : (
+                      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5.5c0 4.4-3 7.9-7 9.5-4-1.6-7-5.1-7-9.5V6z" /><polyline points="8.8,12 11,14.2 15.4,9.8" /></svg>
+                    )}
+                  </span>
+                  <span class="lpc">
+                    <span class="lpt">{p.title}</span>
+                    <span class="lpd">{p.description}</span>
+                  </span>
+                </span>,
+                <span class:list={['lps', p.href && 'lpgo']}>{p.tag}</span>,
+              ];
+              return p.href ? <a class="lpill lplink" href={p.href}>{inner}</a> : <div class="lpill">{inner}</div>;
+            })
+          }
+        </div>
+      </section>
     </div>
+    <div id="learn" class="lanchor" aria-hidden="true"></div>
   </div>
 </header>

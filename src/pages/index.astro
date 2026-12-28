@@ -45,6 +45,7 @@ const h = profile.headings;
           if (typeof line !== 'string') {
             const i = line.text.indexOf(line.cursorAfter) + line.cursorAfter.length;
             out = [line.text.slice(0, i), <span class="cur" aria-hidden="true">_</span>, line.text.slice(i)];
+            if (line.link) out = [out, ' · ', <a class="foot-a" href={line.link.href}>{line.link.label}</a>];
           }
           return n ? [<br />, out] : out;
         })

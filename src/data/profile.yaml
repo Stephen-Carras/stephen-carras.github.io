@@ -16,6 +16,7 @@ stephen:
     subject: Hello Stephen
 
   nav:
+    - { label: Go deeper, href: "#learn" }
     - { label: Results, href: "#results" }
     - { label: About, href: "#about" }
     - { label: Experience, href: "#experience" }
@@ -47,6 +48,20 @@ stephen:
         - { lead: Technical, rest: enough to build it. }
         - { lead: Security-minded, rest: enough to trust it. }
         - { lead: Business-minded, rest: enough to know why it matters. }
+    # The last scene of the hero run: a heading and two pills (Hero.astro, motion.css).
+    # A pill with href is a link; without one it is a plain card with a status tag.
+    goDeeper:
+      heading: Go deeper.
+      pills:
+        - icon: terminal
+          title: My Journey Into Pentesting
+          description: "Documenting how I'm learning to become a penetration tester, with Burp Suite, Kali Linux, and AI as my training tools."
+          tag: Coming soon
+        - icon: shield
+          title: Security Without the Jargon
+          description: "Plain-language tips and know-how to help anyone stay safe online. Start with the everyday security guide: 65 tips for every age."
+          tag: Read the guide ›
+          href: /guide/
     experienceLead: Experience across
     experienceList: [2x Startups, Boeing, T-Mobile, FTSE Russell, InductEV, Constellation Energy]
 
@@ -100,7 +115,8 @@ stephen:
         also: Remote & Hybrid
 
   # A line can be { text, cursorAfter }: a decorative blinking cursor (aria-hidden,
-  # not part of the text) is drawn right after the cursorAfter word.
+  # not part of the text) is drawn right after the cursorAfter word. Its optional
+  # link follows the text after " · ".
   footer:
-    - { text: "Designed by stephen · built with Claude", cursorAfter: stephen }
+    - { text: "Designed by stephen · built with Claude", cursorAfter: stephen, link: { label: Security, href: /security/ } }
     - Views expressed on this site are my own.

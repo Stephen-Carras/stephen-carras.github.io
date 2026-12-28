@@ -1,0 +1,24 @@
+---
+// /guide/: "Everyday security guide", from design/Guide.dc.html. The body (section
+// chips, 65 tips with anchors #tip-1 to #tip-65, where to report, sources) is kept as
+// HTML in src/data/guide.html, copied from the design with "(opens in a new tab)"
+// added to its external links. scripts/check-dist.mjs checks the tips and links.
+import SubPage from '../components/SubPage.astro';
+import body from '../data/guide.html?raw';
+
+const lead =
+  'Two habits stop most scams: pause before you act, and check using a number or website you already trust. This guide has 65 tips, and nobody needs to do them all at once.';
+---
+
+<SubPage
+  title="Everyday security guide | Stephen Carras"
+  description={lead}
+  path="/guide/"
+  footNote="This guide is general information, not professional advice."
+>
+  <div class="sp-eyebrow">Security Without the Jargon</div>
+  <h1 class="sp-h1">Everyday security guide.</h1>
+  <p class="sp-byline">By Stephen Carras &nbsp;&middot;&nbsp; December 2026 &nbsp;&middot;&nbsp; 65 tips for every age</p>
+  <p class="sp-lead">{lead}</p>
+  <Fragment set:html={body.replace(/^<!--[\s\S]*?-->\n/, '')} />
+</SubPage>

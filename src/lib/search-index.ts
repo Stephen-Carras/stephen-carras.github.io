@@ -56,7 +56,7 @@ export async function buildSearchIndex(): Promise<SearchEntry[]> {
       const p = profile[j.action];
       out.push({ k: 'Jump to', t: j.title, s: j.sub ?? p.label, a: 'link', u: p.url, q: 1 });
     } else {
-      out.push({ k: 'Jump to', t: j.title, s: j.sub ?? '', i: j.target, a: j.action, q: 1 });
+      out.push({ k: 'Jump to', t: j.title, s: j.sub ?? '', i: j.target, a: j.action, q: 1, extra: j.keywords });
     }
   }
 

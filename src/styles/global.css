@@ -355,10 +355,10 @@ summary {
   white-space: nowrap;
   transition: color 0.2s ease, opacity 0.2s ease;
 }
-/* The full pill is about 991px wide. Tighter steps keep all seven links inside it on
-   narrower windows (links hide below 861px): first no shortcut hint, then also an
-   icon-only Search button (below) and less padding. */
-@media (min-width: 861px) and (max-width: 1040px) {
+/* The full pill is about 1080px wide. Tighter steps keep all eight links inside it on
+   narrower windows (links hide below 921px): first no shortcut hint (about 1020px),
+   then also an icon-only Search button (below) and less padding (about 883px). */
+@media (min-width: 921px) and (max-width: 1099px) {
   .navk {
     padding: 7px 10px;
   }
@@ -366,7 +366,7 @@ summary {
     display: none;
   }
 }
-@media (min-width: 861px) and (max-width: 980px) {
+@media (min-width: 921px) and (max-width: 1039px) {
   .nav-pill {
     gap: 10px;
   }
@@ -445,10 +445,12 @@ summary {
   }
 }
 
-@media (max-width: 860px) {
+@media (max-width: 920px) {
   .navl {
     display: none;
   }
+}
+@media (max-width: 860px) {
   .nav-home {
     min-height: 44px;
   }
@@ -458,10 +460,10 @@ summary {
     justify-content: center;
   }
 }
-/* On narrow screens, and where the seven links need the room, the word "Search" is
+/* On narrow screens, and where the eight links need the room, the word "Search" is
    hidden visually but kept for screen readers, so the button's name stays "Search
    this site" (WCAG 2.5.3). */
-@media (max-width: 520px), (min-width: 861px) and (max-width: 980px) {
+@media (max-width: 520px), (min-width: 921px) and (max-width: 1039px) {
   .nav-search-t {
     position: absolute;
     width: 1px;

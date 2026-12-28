@@ -3,6 +3,7 @@ import { defineConfig } from 'astro/config';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { caseStudyProblems, caseStudySelfTest } from './scripts/case-study-guard.mjs';
 
 /**
  * Astro copies the original of every imported image into dist/_astro, even when only
@@ -39,6 +40,24 @@ function pruneUnusedAssets() {
   };
 }
 
+/**
+ * Fails the build if a case study page still has a highlighted draft placeholder, or
+ * if the unpublished Compliance case study was built (scripts/case-study-guard.mjs).
+ * @returns {import('astro').AstroIntegration}
+ */
+function caseStudyGuard() {
+  return {
+    name: 'case-study-guard',
+    hooks: {
+      'astro:build:done': ({ dir }) => {
+        caseStudySelfTest();
+        const problems = caseStudyProblems(fileURLToPath(dir));
+        if (problems.length) throw new Error(`case-study guard:\n  ${problems.join('\n  ')}`);
+      },
+    },
+  };
+}
+
 // Static output only. Nothing may be inlined into the HTML: the CSP allows only
 // same-origin scripts and styles (no 'unsafe-inline'), so every stylesheet, script
 // and asset must be an external file.
@@ -59,5 +78,5 @@ export default defineConfig({
       assetsInlineLimit: 0,
     },
   },
-  integrations: [pruneUnusedAssets()],
+  integrations: [pruneUnusedAssets(), caseStudyGuard()],
 });

@@ -405,6 +405,168 @@ details:not([open]) > summary.aboutrole .ab-o {
   font-weight: 600;
   color: var(--t0);
 }
+/* "Go deeper." and its two pills. Static layout: under the statement band. The
+   stage's layers join the run's flex column (display: contents), so #learn
+   (.lanchor) can sit right before .hgo: the jump lands with the heading 60px from
+   the top, clear of the nav pill, however tall the pills are. motion.css turns this
+   into the hero's last scene. */
+.hrun {
+  display: flex;
+  flex-direction: column;
+}
+.hstage {
+  display: contents;
+}
+.hgo {
+  order: 2;
+  background: var(--bg);
+  padding: 0 32px 96px;
+  text-align: center;
+}
+.lanchor {
+  order: 1;
+  position: relative;
+  display: block;
+  height: 0;
+  top: -60px;
+  /* Its own offset already clears the nav pill (global.css gives ids 72px). */
+  scroll-margin-top: 0;
+}
+.hgo-h {
+  margin: 0;
+  font-size: clamp(32px, 4.2vw, 56px);
+  line-height: 1.07;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  color: var(--t0);
+}
+.lpills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  justify-content: center;
+  max-width: 1080px;
+  margin: 40px auto 0;
+}
+.lpill {
+  flex: 1 1 340px;
+  max-width: 520px;
+  min-height: 64px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 28px;
+  border: 1px solid var(--hair2);
+  border-radius: 36px;
+  text-align: left;
+  background: var(--card);
+  color: inherit;
+}
+a.lplink {
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+a.lplink:focus-visible {
+  border-radius: 36px;
+}
+@media (hover: hover) {
+  a.lplink:hover {
+    background: var(--cardw);
+  }
+}
+.lpg {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+}
+.lpi {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  background: var(--hair2);
+  color: var(--accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.lpc {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.lpt {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--t0);
+}
+.lpd {
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--t3);
+}
+/* Status tag. --t2 rather than the design's --t3: --t3 on --hair is about 4.4:1 in
+   both themes, under AA for 13px text. */
+.lps {
+  flex: none;
+  font-size: 13px;
+  line-height: 1;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--hair);
+  color: var(--t2);
+  white-space: nowrap;
+}
+.lpgo {
+  color: var(--t0);
+  background: var(--hair2);
+}
+/* Narrower pills: the tag moves under the text, so the text keeps a readable width
+   (beside the tag it wrapped to a few words a line and the pills grew too tall for
+   the hero stage on phones and short landscape screens). */
+@media (max-width: 900px) {
+  .lpill {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 18px 22px;
+    border-radius: 28px;
+  }
+  a.lplink:focus-visible {
+    border-radius: 28px;
+  }
+  .lps {
+    margin-left: 56px;
+  }
+  .lpills {
+    margin-top: 28px;
+    gap: 12px;
+  }
+}
+@media (max-width: 400px) {
+  .lpg {
+    gap: 12px;
+  }
+  .lpi {
+    width: 32px;
+    height: 32px;
+  }
+  .lpi svg {
+    width: 18px;
+    height: 18px;
+  }
+  .lps {
+    margin-left: 44px;
+  }
+  .lpt {
+    font-size: 18px;
+  }
+}
 /* Phones: a smaller portrait, still above the name (the intro in motion.css grows it
    to 2x at the start and brings it up into this place). */
 @media (max-width: 640px) {
@@ -2377,6 +2539,16 @@ section#contact {
   font-size: 13px;
   line-height: 1.6;
   color: var(--m);
+}
+.foot-a {
+  color: var(--m);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+@media (hover: hover) {
+  .foot-a:hover {
+    color: var(--t0);
+  }
 }
 
 /* ---- Contact popup (native <dialog>) ------------------------------------ */

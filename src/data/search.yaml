@@ -16,6 +16,7 @@
 
   # Shown when the box is empty. target = a section id; action = contact | linkedin | github.
   jumpTo:
+    - { title: Go deeper, target: learn, keywords: learn security pentesting jargon tips guide scams passwords ai safety everyday }
     - { title: Results, target: results }
     - { title: About, target: about }
     - { title: Experience, target: experience }
