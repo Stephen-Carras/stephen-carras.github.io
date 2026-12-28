@@ -311,7 +311,7 @@ if (home) {
   if (!all.some((t) => t.name === 'a' && t.attrs.get('href') === '/guide/')) fail(home, 'no link to the guide (/guide/)');
   if (!all.some((t) => t.name === 'a' && t.attrs.get('href') === '/security/')) fail(home, 'no link to the Security page');
   for (const gone of ["Things I've built recently", 'Independent Project', 'Secure AI Product Engineer']) {
-    if (s.includes(gone) || s.includes(gone.replace("'", '&#39;'))) fail(home, `removed content is back: "${gone}"`);
+    if (s.includes(gone) || s.includes(gone.replaceAll("'", '&#39;'))) fail(home, `removed content is back: "${gone}"`);
   }
 }
 
