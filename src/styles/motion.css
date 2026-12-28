@@ -317,7 +317,7 @@
 }
 
 /* ---- Space hero scroll (Hero.astro, layout in sections.css) -------------------------
-   Screen only, so print keeps the static layout. The hero becomes a 395vh run with a
+   Screen only, so print keeps the static layout. The hero becomes a 520vh run with a
    sticky full-screen stage (the nav pill floats over it). Intro (cover 100 to 162vh):
    it opens on the page background with a 2x portrait and "stephen-carras_" centred;
    both travel up into
@@ -325,9 +325,13 @@
    cursor out) and turns white as the photo and scrim fade in; then .hrest (headline,
    subline, button, location) fades in. After that, 75vh later than before: the copy
    fades up and out, the photo slowly zooms, the stage fades to the page background
-   and the statement fades in. All ranges are on the --hero view timeline. Reduced
-   motion and browsers without scroll-driven animations get the static layout: photo
-   hero with the "Stephen Carras" label, then the statement band.
+   and the statement fades in. Then the statement fades out (cover 395 to 425vh) and
+   the "Go deeper." scene (.hgo, two pills) fades in, centred (cover 425 to 465vh);
+   #learn (.lanchor, 380vh down the run) lands past that, with both pills showing,
+   while the stage is still pinned (it unpins at 420vh of scroll). All ranges are on
+   the --hero view timeline. Reduced motion and browsers without scroll-driven
+   animations get the static layout: photo hero with the "Stephen Carras" label, then
+   the statement band, then the pills under it.
    Longhands only: the minifier folds an `animation:` shorthand and a separate
    animation-timeline into one shorthand that browsers reject. */
 @media screen and (prefers-reduced-motion: no-preference) {
@@ -341,10 +345,13 @@
 
   @supports (animation-timeline: view()) {
     .hrun {
-      height: 395vh;
+      display: block;
+      position: relative;
+      height: 520vh;
       view-timeline: --hero block;
     }
     .hstage {
+      display: block;
       position: sticky;
       top: 0;
       height: 100vh;
@@ -501,30 +508,74 @@
       justify-content: center;
       pointer-events: none;
     }
-    /* Opacity only: the statement sits in its final place and fades in, no movement. */
+    /* Opacity only: the statement sits in its final place, fades in, then fades out
+       for the last scene. No movement. */
     .hstmt,
     .hsub {
       opacity: 0;
-      animation-name: hfadein;
+      animation-name: hfadein, hfadeout;
+      animation-timing-function: linear, linear;
+      animation-fill-mode: both, forwards;
+      animation-timeline: --hero, --hero;
+    }
+    .hstmt { animation-range: cover 295vh cover 345vh, cover 395vh cover 425vh; }
+    .hsub { animation-range: cover 307vh cover 357vh, cover 395vh cover 425vh; }
+    @keyframes hfadeout {
+      from { opacity: 1; }
+      to { opacity: 0; }
+    }
+    /* Last scene: "Go deeper." and the pills, centred on the stage. It takes clicks
+       only once it is in (pointer-events in the keyframes), so it never covers the
+       statement or the Contact button while hidden. */
+    .hgo {
+      position: absolute;
+      inset: 0;
+      background: transparent;
+      padding: 0 32px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      animation-name: hgoin;
       animation-timing-function: linear;
       animation-fill-mode: both;
       animation-timeline: --hero;
+      animation-range: cover 425vh cover 465vh;
     }
-    .hstmt { animation-range: cover 295vh cover 345vh; }
-    .hsub { animation-range: cover 307vh cover 357vh; }
+    /* Phones and short screens: centre below the nav pill (52px), not under it. */
+    @media (max-width: 900px), (max-height: 760px) {
+      .hgo {
+        padding: 60px 20px 12px;
+      }
+    }
+    @keyframes hgoin {
+      from { opacity: 0; pointer-events: none; }
+      to { opacity: 1; pointer-events: auto; }
+    }
+    .lanchor {
+      position: absolute;
+      left: 0;
+      top: 380vh;
+      width: 1px;
+      height: 1px;
+    }
 
     /* Phones and touch tablets: the same run in small-viewport units (svh, toolbars
        showing) so the stage fits the visible area and the ranges line up with it.
        Desktop keeps the vh values above. */
     @media (max-width: 640px), (hover: none) and (pointer: coarse) {
-      .hrun { height: 395svh; }
+      .hrun { height: 520svh; }
+      .lanchor { top: 380svh; }
+      .hgo { animation-range: cover 425svh cover 465svh; }
       .hstage { height: 100svh; }
       .himg { animation-range: cover 100svh cover 305svh; }
       .hcopy,
       .hloc { animation-range: cover 175svh cover 205svh; }
       .hblank { animation-range: cover 190svh cover 275svh; }
-      .hstmt { animation-range: cover 295svh cover 345svh; }
-      .hsub { animation-range: cover 307svh cover 357svh; }
+      .hstmt { animation-range: cover 295svh cover 345svh, cover 395svh cover 425svh; }
+      .hsub { animation-range: cover 307svh cover 357svh, cover 395svh cover 425svh; }
       .hname { animation-range: cover 100svh cover 138svh; }
       .hname .lo,
       .hname .hy i,
@@ -742,8 +793,9 @@
        reaches the screen top (cover 100svh), and the title sits a quarter screen down.
        On --sec the title fades in from cover 88svh to 100svh, How I work's lead from
        90 to 102svh, and the content right beneath from 92 to 104svh: About's
-       paragraphs, Experience's intro and first company, How I work's first row. Every
-       later company and row (.rv-own) fades on its own view() timeline as it enters (entry 0px to
+       paragraphs and How I work's first row. Experience is one block: its title, intro
+       and every company share cover 88svh to 100svh (below). Every later How I work
+       row (.rv-own) fades on its own view() timeline as it enters (entry 0px to
        260px), latched per element. Opacity only, nothing slides up. --rise-end 120 is
        the latch threshold. Anchor links land with the title just under the nav, past
        the end of every fade. */
@@ -763,7 +815,17 @@
     .wave .bstage p.rise-a {
       animation-range: cover 90svh cover 102svh;
     }
-    #experience .jr-g.rv-own,
+    /* Experience: the title and the whole body (intro and every company) fade in
+       together, on one shared range, fully in when the section top reaches the screen
+       top. --rise-end 100 latches it there. */
+    section#experience {
+      --rise-end: 100;
+    }
+    #experience .rise-a,
+    #experience .rise-b,
+    #experience .rise-c {
+      animation-range: cover 88svh cover 100svh;
+    }
     #how .hw-r.rv-own {
       animation-timeline: view();
       animation-range: entry 0px entry 260px;

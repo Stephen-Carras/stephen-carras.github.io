@@ -33,6 +33,21 @@ const profile = defineCollection({
       background: image,
       headshot: image,
       statement: z.object({ main: text, support: z.array(z.object({ lead: text, rest: text })).min(1) }),
+      goDeeper: z.object({
+        heading: text,
+        pills: z
+          .array(
+            z.object({
+              icon: z.enum(['terminal', 'shield']),
+              title: text,
+              description: text,
+              tag: text,
+              // Same-site page only: a link pill. Without it the pill is a plain card.
+              href: z.string().regex(/^\/[a-z0-9-]+\/$/).optional(),
+            }),
+          )
+          .min(1),
+      }),
       experienceLead: text,
       experienceList: z.array(text),
     }),
@@ -75,7 +90,12 @@ const profile = defineCollection({
       z.union([
         text,
         z
-          .object({ text, cursorAfter: text })
+          .object({
+            text,
+            cursorAfter: text,
+            // A same-site link after the text, joined with " · " (the Security page).
+            link: z.object({ label: text, href: z.string().regex(/^\/[a-z0-9-]+\/$/) }).optional(),
+          })
           .refine((l) => l.text.includes(l.cursorAfter), { message: 'cursorAfter must appear in text' }),
       ]),
     ),
@@ -265,6 +285,8 @@ const search = defineCollection({
           sub: text.optional(),
           target: text.optional(),
           action: z.enum(['contact', 'linkedin', 'github']).optional(),
+          // Extra search words for a section jump (not shown).
+          keywords: text.optional(),
         })
         .refine((j) => !!j.target !== !!j.action, 'Give a jump either a target or an action'),
     ),

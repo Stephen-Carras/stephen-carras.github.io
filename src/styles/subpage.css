@@ -1,0 +1,460 @@
+/* Sub-pages: the everyday security guide (/guide/) and How this site is secured
+   (/security/). Ported from design/Guide.dc.html and design/Security.dc.html: their
+   inline styles became the classes below. Tokens come from global.css, so both
+   themes work. */
+
+/* ---- Floating pill nav: name, then "Back to site" -------------------------------- */
+.sp-nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  height: 0;
+  pointer-events: none;
+}
+.sp-pill {
+  position: relative;
+  top: 8px;
+  box-sizing: border-box;
+  width: fit-content;
+  max-width: calc(100% - 20px);
+  height: 44px;
+  margin: 0 auto;
+  padding: 0 8px 0 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  border: 1px solid var(--hair2);
+  border-radius: 999px;
+  background: var(--nav);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.06);
+  pointer-events: auto;
+}
+.sp-home {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--t0);
+  white-space: nowrap;
+}
+.sp-back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: var(--cardw);
+  font-size: 13px;
+  color: var(--t2);
+  white-space: nowrap;
+}
+.sp-nav a:focus-visible {
+  border-radius: 999px;
+}
+@media (hover: hover) {
+  .sp-back:hover {
+    background: var(--hair2);
+    color: var(--t0);
+  }
+}
+@media (max-width: 860px) {
+  .sp-back {
+    min-height: 44px;
+  }
+}
+
+/* ---- Page frame ------------------------------------------------------------------- */
+.sp-main {
+  padding: 0 32px;
+}
+.sp-wrap {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 128px 0 96px;
+}
+.sp-eyebrow {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--t3);
+}
+.sp-h1 {
+  margin: 12px 0 0;
+  font-size: clamp(36px, 5vw, 64px);
+  line-height: 1.05;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  color: var(--t0);
+}
+.sp-byline {
+  margin: 16px 0 0;
+  font-size: 15px;
+  color: var(--t3);
+}
+.sp-lead {
+  margin: 24px 0 0;
+  max-width: 680px;
+  font-size: 21px;
+  line-height: 1.5;
+  color: var(--t2);
+}
+/* Footer: the home page's .foot (sections.css), at the sub-pages' 880px width. */
+.sp-foot {
+  padding: 0 32px;
+  background: var(--bga);
+}
+.sp-foot div {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 32px 0 44px;
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--m);
+}
+.sp-foot .cur {
+  display: inline-block;
+  margin-left: 0.06em;
+  font-weight: 400;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sp-foot .cur {
+    animation: spblink 1.1s step-end infinite;
+  }
+  @keyframes spblink {
+    0%, 50% { opacity: 1; }
+    50.01%, 100% { opacity: 0; }
+  }
+}
+@media (max-width: 600px) {
+  .sp-main {
+    padding: 0 20px;
+  }
+}
+
+/* ---- Guide (design/Guide.dc.html) ------------------------------------------------ */
+.gx,
+.gi {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.gi {
+  font-weight: 600;
+}
+.gc:focus-visible,
+.gx:focus-visible,
+.gi:focus-visible {
+  border-radius: 6px;
+}
+@media (hover: hover) {
+  .gx:hover,
+  .gi:hover {
+    opacity: 0.72;
+  }
+  .gc:hover {
+    background: var(--hair2);
+  }
+}
+.gh {
+  margin: 88px 0 16px;
+  font-size: clamp(28px, 3.4vw, 40px);
+  line-height: 1.1;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  color: var(--t0);
+  scroll-margin-top: 72px;
+}
+.gh3 {
+  margin: 40px 0 12px;
+  font-size: 21px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--t0);
+}
+.gp {
+  margin: 0 0 16px;
+  max-width: 720px;
+  font-size: 18px;
+  line-height: 1.55;
+  color: var(--t2);
+}
+.gp.gnote {
+  font-size: 16px;
+  color: var(--t3);
+}
+.gchips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 32px;
+}
+.gc {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: var(--cardw);
+  font-size: 15px;
+  color: var(--t1);
+  box-sizing: border-box;
+}
+.gchk {
+  list-style: none;
+  margin: 24px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+  gap: 12px;
+}
+.gchk li {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 16px 20px;
+  border-radius: 16px;
+  background: var(--cardw);
+  font-size: 17px;
+  line-height: 1.45;
+  color: var(--t1);
+}
+.gbox {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  border-radius: 6px;
+  border: 2px solid var(--t3);
+  box-sizing: border-box;
+}
+.gaud {
+  border-top: 1px solid var(--hair);
+}
+.grow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 32px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--hair);
+}
+.gwho {
+  flex: 0 0 240px;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--t0);
+}
+.gwhat {
+  flex: 1 1 320px;
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--t2);
+}
+.gul {
+  margin: 0;
+  padding: 0 0 0 22px;
+  max-width: 720px;
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--t2);
+}
+.gul li {
+  margin: 0 0 12px;
+}
+.gul strong,
+.gsteps strong {
+  color: var(--t0);
+}
+.gtips {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 24px;
+}
+.gtip {
+  display: flex;
+  gap: 20px;
+  padding: 28px;
+  border-radius: 24px;
+  background: var(--cardw);
+  scroll-margin-top: 72px;
+}
+.gn {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--t0);
+  font-size: 17px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.gb {
+  min-width: 0;
+  flex: 1;
+}
+.gt {
+  margin: 0;
+  font-size: 21px;
+  line-height: 1.3;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--t0);
+}
+.gdo {
+  margin: 8px 0 0;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--t2);
+}
+.gcols {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 16px 32px;
+  margin-top: 20px;
+}
+.gl {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--t3);
+}
+.gv {
+  margin-top: 6px;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--t2);
+}
+.gsteps {
+  margin: 0;
+  padding: 0 0 0 24px;
+  max-width: 720px;
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--t2);
+}
+.gsteps li {
+  margin: 0 0 12px;
+  padding-left: 6px;
+}
+@media (max-width: 600px) {
+  .gtip {
+    flex-direction: column;
+    gap: 12px;
+    padding: 22px;
+  }
+}
+
+/* ---- Security page (design/Security.dc.html) ---------------------------------------- */
+.sp-h2 {
+  margin: 72px 0 20px;
+  font-size: 32px;
+  line-height: 1.1;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  color: var(--t0);
+}
+.sp-h2.sp-h2-tight {
+  margin-bottom: 12px;
+}
+.sp-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 32px;
+  padding: 22px 0;
+  border-top: 1px solid var(--hair);
+}
+.sp-rows {
+  border-bottom: 1px solid var(--hair);
+}
+.sp-risk {
+  flex: 0 0 240px;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--t0);
+}
+.sp-ctl {
+  flex: 1 1 360px;
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--t2);
+}
+.sp-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 16px;
+}
+.sp-card {
+  padding: 24px;
+  border-radius: 20px;
+  background: var(--cardw);
+}
+.sp-card-t {
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--t0);
+}
+.sp-card-d {
+  margin-top: 8px;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--t2);
+}
+.sp-text {
+  max-width: 680px;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--t2);
+}
+.sp-text p {
+  margin: 0 0 16px;
+}
+.sp-text p:last-child {
+  margin: 0;
+}
+.sp-p {
+  margin: 0 0 8px;
+  max-width: 680px;
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--t2);
+}
+.sp-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 28px;
+}
+.sp-link {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  font-size: 17px;
+  font-weight: 500;
+  color: var(--accent);
+}
+@media (hover: hover) {
+  .sp-link:hover {
+    opacity: 0.72;
+  }
+}
+
+@media print {
+  .sp-nav {
+    display: none;
+  }
+  .sp-wrap {
+    padding-top: 0;
+  }
+  .gtip,
+  .sp-card {
+    break-inside: avoid;
+  }
+}

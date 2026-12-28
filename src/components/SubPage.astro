@@ -1,0 +1,37 @@
+---
+// Frame for the sub-pages (/guide/, /security/): the floating pill nav (name, then
+// "Back to site", which returns to the "Go deeper." pills on the home page, #learn),
+// the page content and the footer. From design/Guide.dc.html and Security.dc.html.
+import Base from '../layouts/Base.astro';
+import '../styles/subpage.css';
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+  /** Extra footer sentence after "Views expressed on this site are my own." */
+  footNote?: string;
+}
+const { title, description, path, footNote } = Astro.props;
+---
+
+<Base title={title} description={description} path={path}>
+  <a class="skip" href="#main">Skip to content</a>
+  <nav class="sp-nav" aria-label="Primary">
+    <div class="sp-pill">
+      <a class="sp-home" href="/">Stephen Carras</a>
+      <a class="sp-back" href="/#learn">&lsaquo; Back to site</a>
+    </div>
+  </nav>
+  <main id="main" class="sp-main" tabindex="-1">
+    <div class="sp-wrap">
+      <slot />
+    </div>
+  </main>
+  <footer class="sp-foot">
+    <div>
+      Designed by stephen<span class="cur" aria-hidden="true">_</span> &nbsp;&middot;&nbsp; built with Claude<br />Views
+      expressed on this site are my own.{footNote && ` ${footNote}`}
+    </div>
+  </footer>
+</Base>

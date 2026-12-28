@@ -11,6 +11,8 @@ interface Props {
   /** Extra pages (404) skip the share and structured-data tags. */
   minimal?: boolean;
   bodyClass?: string;
+  /** Site path of this page ("/guide/"): its canonical and share URL. Default: home. */
+  path?: string;
 }
 
 const {
@@ -18,10 +20,12 @@ const {
   description = 'Stephen Carras works across AI, strategy, operations, engineering and security, and builds AI workflows used by teams and executives. Seattle area.',
   minimal = false,
   bodyClass,
+  path = '/',
 } = Astro.props;
 
 if (!Astro.site) throw new Error('Set `site` in astro.config.mjs (used for canonical and share URLs).');
 const home = new URL('/', Astro.site).href;
+const pageUrl = new URL(path, Astro.site).href;
 const ogImage = new URL('/og-image.png', Astro.site).href;
 // Share-preview URL, versioned so social apps refetch the new image. JSON-LD keeps the plain URL.
 const ogImageShare = new URL('/og-image.png?v=3', Astro.site).href;
@@ -61,7 +65,7 @@ const jsonLd = JSON.stringify({
     <script is:inline src="/theme.js"></script>
     <title>{title}</title>
     <meta name="description" content={description} />
-    {!minimal && <link rel="canonical" href={home} />}
+    {!minimal && <link rel="canonical" href={pageUrl} />}
     <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
@@ -77,20 +81,20 @@ const jsonLd = JSON.stringify({
           <meta property="og:type" content="website" />
           <meta property="og:site_name" content="Stephen Carras" />
           <meta property="og:title" content={title} />
-          <meta property="og:description" content={summary} />
-          <meta property="og:url" content={home} />
+          <meta property="og:description" content={path === '/' ? summary : description} />
+          <meta property="og:url" content={pageUrl} />
           <meta property="og:image" content={ogImageShare} />
           <meta property="og:image:width" content="1200" />
           <meta property="og:image:height" content="630" />
           <meta property="og:image:alt" content="Stephen Carras, illustrated portrait, with the line From whiteboard to shipped, on a dark wave background." />
           <meta name="twitter:card" content="summary_large_image" />
           <meta name="twitter:title" content={title} />
-          <meta name="twitter:description" content={summary} />
+          <meta name="twitter:description" content={path === '/' ? summary : description} />
         </>
       )
     }
     <meta name="referrer" content="strict-origin-when-cross-origin" />
-    {!minimal && <script type="application/ld+json" is:inline set:html={jsonLd} />}
+    {!minimal && path === '/' && <script type="application/ld+json" is:inline set:html={jsonLd} />}
   </head>
   <body class={bodyClass}>
     <slot />
