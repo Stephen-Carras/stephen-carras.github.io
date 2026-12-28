@@ -612,6 +612,51 @@
           background: rgba(0, 0, 0, 0.6);
         }
       }
+
+      /* Go deeper, phones: not on the scroll timeline (it lagged or went stale in
+         momentum scrolling, so the pills showed early or stayed over the hero after
+         a flick back up). scripts/mobile-reveal.ts watches .hgo-zone (the run from
+         its top to 320svh) and sets .go-io on the header once it is running, and
+         .go-on while the zone is fully above the screen. Then the statement fades
+         out and the pills fade and rise in with short transitions. Off, the pills
+         are hidden and take no taps. #learn (380svh) is past the zone, so it lands
+         with both pills showing. Without the script (no JS or no
+         IntersectionObserver) the scroll-timeline version above still runs. */
+      .hgo-zone {
+        display: block;
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1px;
+        height: 320svh;
+        visibility: hidden;
+        pointer-events: none;
+      }
+      .go-io .hstmt,
+      .go-io .hsub {
+        animation-name: hfadein;
+      }
+      .go-io .hafter {
+        transition: opacity 0.3s ease;
+      }
+      .go-on .hafter {
+        opacity: 0;
+      }
+      .go-io .hgo {
+        animation-name: none;
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transform: translate3d(0, 16px, 0);
+        transition: opacity 0.3s ease, transform 0.3s ease, visibility 0s linear 0.3s;
+      }
+      .go-io.go-on .hgo {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transform: none;
+        transition: opacity 0.45s var(--ease) 0.15s, transform 0.55s var(--ease) 0.15s, visibility 0s linear 0s;
+      }
     }
 
     /* ---- Results, large screens: pinned build over the skyline ----------------------
@@ -1191,5 +1236,43 @@
   }
   @page {
     margin: 14mm;
+  }
+}
+
+/* ---- Results tiles, phones: revealed once, not on the scroll timeline ---------------
+   Phones and touch tablets only. The per-tile view() / --res reveal is off there: its
+   cover 0 to 33svh range hid tall stacked tiles while they were on screen, and
+   animating opacity on the frosted (backdrop-filter) tiles flickered on iOS.
+   scripts/mobile-reveal.ts marks the section (.rs-io) and gives each tile .in once,
+   as its top passes 88% of the screen, with a stagger (--rd); a tile never hides
+   again. The tiles have no backdrop-filter on phones (sections.css). Without the
+   script, or with reduced motion, the tiles are simply shown. */
+@media screen and (max-width: 640px), screen and (hover: none) and (pointer: coarse) {
+  #results .res-tile.rs-l,
+  #results .res-tile.rs-r,
+  #results .res-tile .rs-n {
+    animation-name: none;
+  }
+}
+@media screen and (prefers-reduced-motion: no-preference) and (max-width: 640px),
+  screen and (prefers-reduced-motion: no-preference) and (hover: none) and (pointer: coarse) {
+  #results.rs-io .res-tile {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0);
+    transition:
+      opacity 0.5s ease var(--rd, 0ms),
+      transform 0.6s var(--ease) var(--rd, 0ms);
+  }
+  #results.rs-io .res-tile .rs-n {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+    transition:
+      opacity 0.5s ease calc(var(--rd, 0ms) + 120ms),
+      transform 0.6s var(--ease) calc(var(--rd, 0ms) + 120ms);
+  }
+  #results.rs-io .res-tile.in,
+  #results.rs-io .res-tile.in .rs-n {
+    opacity: 1;
+    transform: none;
   }
 }

@@ -10,6 +10,7 @@ import { initContact } from './contact';
 import { initExperience } from './experience';
 import { initFolds } from './folds';
 import { initGoDeeper } from './go-deeper';
+import { initMobileReveal } from './mobile-reveal';
 import { initSearch } from './search';
 import { initSectionLatch } from './section-latch';
 
@@ -93,6 +94,7 @@ initPillMorphs();
 initSectionLatch();
 initSectionPhotos();
 initGoDeeper();
+initMobileReveal();
 
 /* ------------------------------------------------------------------------
    Print: expand everything. CSS handles ::details-content where supported;

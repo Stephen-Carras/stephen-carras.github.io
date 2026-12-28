@@ -432,6 +432,11 @@ details:not([open]) > summary.aboutrole .ab-o {
   /* Its own offset already clears the nav pill (global.css gives ids 72px). */
   scroll-margin-top: 0;
 }
+/* Phones only, in the scroll choreography (motion.css): the part of the hero run
+   before the Go deeper scene, watched by scripts/mobile-reveal.ts. */
+.hgo-zone {
+  display: none;
+}
 .hgo-h {
   margin: 0;
   font-size: clamp(32px, 4.2vw, 56px);
@@ -692,6 +697,16 @@ a.lplink:focus-visible {
     border: 1px solid rgba(255, 255, 255, 0.22);
     -webkit-backdrop-filter: blur(10px) saturate(1.1);
     backdrop-filter: blur(10px) saturate(1.1);
+  }
+}
+/* Phones and touch tablets: no backdrop-filter on the tiles (it flickered on iOS
+   while the tiles faded in, motion.css), so a darker translucent fill stands in
+   for the frosted glass over the skyline. */
+@media screen and (max-width: 640px), screen and (hover: none) and (pointer: coarse) {
+  #results .res-tile {
+    background: rgba(14, 16, 22, 0.58) !important;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
   }
 }
 .res-grid {
