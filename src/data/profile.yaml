@@ -21,6 +21,7 @@ stephen:
     - { label: About, href: "#about" }
     - { label: Experience, href: "#experience" }
     - { label: Education, href: "#education" }
+    - { label: How I work, href: "#how" }
     - { label: Recommendations, href: "#recommendations" }
     - { label: Beyond work, href: "#beyond" }
     - { label: Contact, href: "#contact" }
