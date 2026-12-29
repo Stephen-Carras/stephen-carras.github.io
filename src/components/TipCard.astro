@@ -1,0 +1,37 @@
+---
+// One tip of the everyday security guide: level icon and pill on the left; number,
+// title, optional extra text, "The risk" and "How the tip helps" on the right.
+// scripts/guide-guard.mjs reads this markup (id, data-level, .gt, .gv) in the build.
+import type { Tip } from '../data/guide-tips';
+import RichText from './RichText.astro';
+import TipIcon from './TipIcon.astro';
+
+interface Props {
+  tip: Tip;
+  /** Heading tag: h3 under a section, h4 under a section's sub-heading. */
+  as?: 'h3' | 'h4';
+}
+const { tip, as: Heading = 'h3' } = Astro.props;
+const { number, level, title, rest, risk, help } = tip;
+---
+
+<article class="gtip" id={`tip-${number}`} data-level={level}>
+  <div class="gk" aria-hidden="true">
+    <span class="gic"><TipIcon level={level} /></span>
+    <span class="gpl">{{ basic: 'Basic', advanced: 'Advanced' }[level]}</span>
+  </div>
+  <div class="gb">
+    <Heading class="gt"><span class="gnum" aria-hidden="true">{number}.</span><span class="sr-only">Tip {number}, {level}. </span>{title}</Heading>
+    {rest && <p class="gdo"><RichText text={rest} /></p>}
+    <div class="gcols">
+      <div>
+        <div class="gl gl-risk">The risk</div>
+        <div class="gv"><RichText text={risk} /></div>
+      </div>
+      <div>
+        <div class="gl gl-help">How the tip helps</div>
+        <div class="gv"><RichText text={help} /></div>
+      </div>
+    </div>
+  </div>
+</article>

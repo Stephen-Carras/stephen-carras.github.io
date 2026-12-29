@@ -1,0 +1,27 @@
+---
+// Inline text with [label](href) links and **bold**, as used by src/data/guide-tips.ts
+// and guide-page.ts. Two kinds of link: https:// opens in a new tab (with rel and the
+// screen-reader note), #id jumps on the page. Anything else fails the build.
+interface Props {
+  text: string;
+}
+const { text } = Astro.props;
+const parts = [...text.matchAll(/\[([^\]]+)\]\(([^()\s]+)\)|\*\*(.+?)\*\*|[^[*]+|[[*]/g)].map(([raw, label, href, bold]) => {
+  if (href && !/^(https:\/\/|#)/.test(href)) throw new Error(`RichText: link must start with https:// or #: ${raw}`);
+  return { raw, label, href, bold };
+});
+---
+
+{
+  parts.map(({ raw, label, href, bold }) =>
+    href?.startsWith('#') ? (
+      <a class="gi" href={href}>{label}</a>
+    ) : href ? (
+      <a class="gx" href={href} target="_blank" rel="noopener noreferrer">{label}<span class="sr-only"> (opens in a new tab)</span></a>
+    ) : bold ? (
+      <strong>{bold}</strong>
+    ) : (
+      <Fragment>{raw}</Fragment>
+    ),
+  )
+}

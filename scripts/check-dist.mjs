@@ -315,16 +315,21 @@ if (home) {
   }
 }
 
-// --- Guide: 65 numbered tips, #tip-1 to #tip-65 ------------------------------------
+// --- Guide: tips numbered without gaps, each with a level, risk and help -------------
 {
+  const { TIP_COUNT, guideFileProblems, guideSelfTest } = await import('./guide-guard.mjs');
+  try {
+    guideSelfTest();
+  } catch (e) {
+    console.error(`check-dist: ${e.message}`);
+    process.exit(1);
+  }
+  problems.push(...guideFileProblems(DIST));
   const f = path.join(DIST, 'guide', 'index.html');
-  if (!fs.existsSync(f)) fail(f, 'missing /guide/');
-  else {
-    const s = fs.readFileSync(f, 'utf8');
-    const ids = [...tags(s)].filter((t) => t.name === 'article' && /^tip-\d+$/.test(t.attrs.get('id') ?? '')).map((t) => t.attrs.get('id'));
-    const want = Array.from({ length: 65 }, (_, i) => `tip-${i + 1}`);
-    if (ids.join() !== want.join()) fail(f, `tips should be #tip-1 to #tip-65 in order (found ${ids.length})`);
-    if (!s.includes('href="/#learn"')) fail(f, '"Back to site" must return to /#learn');
+  if (fs.existsSync(f) && !fs.readFileSync(f, 'utf8').includes('href="/#learn"')) fail(f, '"Back to site" must return to /#learn');
+  // The home page's guide pill states the number of tips (profile.yaml, goDeeper).
+  if (home && !fs.readFileSync(home, 'utf8').includes(`${TIP_COUNT} tips for every age`)) {
+    fail(home, `the guide pill should say "${TIP_COUNT} tips for every age" (src/data/profile.yaml)`);
   }
   const sec = path.join(DIST, 'security', 'index.html');
   if (!fs.existsSync(sec)) fail(sec, 'missing /security/');

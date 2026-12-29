@@ -1,13 +1,25 @@
 ---
-// /guide/: "Everyday security guide", from design/Guide.dc.html. The body (section
-// chips, 65 tips with anchors #tip-1 to #tip-65, where to report, sources) is kept as
-// HTML in src/data/guide.html, copied from the design with "(opens in a new tab)"
-// added to its external links. scripts/check-dist.mjs checks the tips and links.
+// /guide/: "Everyday security guide". The tips and their sections come from
+// src/data/guide-tips.ts, the lists around them from src/data/guide-page.ts.
+// scripts/guide-guard.mjs checks the built page (numbers, levels, risk and help text).
+import GuideRows from '../components/GuideRows.astro';
+import RichText from '../components/RichText.astro';
 import SubPage from '../components/SubPage.astro';
-import body from '../data/guide.html?raw';
+import TipCard from '../components/TipCard.astro';
+import { helpSteps, nowFacts, reportTo, sourceNotes, startSteps, whereToLook } from '../data/guide-page';
+import { tipSections, tips, type TipSection } from '../data/guide-tips';
 
-const lead =
-  'Two habits stop most scams: pause before you act, and check using a number or website you already trust. This guide has 65 tips, and nobody needs to do them all at once.';
+const basic = tips.filter((t) => t.level === 'basic').length;
+const advanced = tips.length - basic;
+const lead = `Two habits stop most scams: pause before you act, and check using a number or website you already trust. This guide has ${tips.length} tips: ${basic} basic and ${advanced} advanced. Nobody needs to do them all at once.`;
+
+const sections: readonly TipSection[] = tipSections;
+const chips = [
+  { id: 'start', chip: 'Start here' },
+  { id: 'now', chip: 'What is happening' },
+  ...sections,
+  { id: 'help', chip: 'If it goes wrong' },
+];
 ---
 
 <SubPage
@@ -18,7 +30,56 @@ const lead =
 >
   <div class="sp-eyebrow">Security Without the Jargon</div>
   <h1 class="sp-h1">Everyday security guide.</h1>
-  <p class="sp-byline">By Stephen Carras &nbsp;&middot;&nbsp; December 2026 &nbsp;&middot;&nbsp; 65 tips for every age</p>
+  <p class="sp-byline">By Stephen Carras &nbsp;&middot;&nbsp; December 2026 &nbsp;&middot;&nbsp; {tips.length} tips for every age</p>
   <p class="sp-lead">{lead}</p>
-  <Fragment set:html={body.replace(/^<!--[\s\S]*?-->\n/, '')} />
+
+  <nav aria-label="Guide sections" class="gchips">
+    {chips.map(({ id, chip }) => <a class="gc" href={`#${id}`}>{chip}</a>)}
+  </nav>
+
+  <h2 id="start" class="gh">Start here</h2>
+  <p class="gp">These eight steps give the most protection for the least effort.</p>
+  <ol class="gchk">
+    {startSteps.map((text) => <li><span class="gbox" aria-hidden="true"></span><span><RichText text={text} /></span></li>)}
+  </ol>
+  <h3 class="gh3">Where to look first</h3>
+  <GuideRows rows={whereToLook} />
+
+  <h2 id="now" class="gh">What is happening now</h2>
+  <p class="gp">Scams are now the main security threat for most people, and AI makes them faster to produce and harder to spot. These are US figures for 2025, the latest full year.</p>
+  <ul class="gul">{nowFacts.map((text) => <li><RichText text={text} /></li>)}</ul>
+
+  {
+    sections.map(({ id, heading, intro, introIsNote, groups }) => {
+      const own = tips.filter((t) => t.section === id);
+      return (
+        <Fragment>
+          <h2 id={id} class="gh">{heading}</h2>
+          {intro && <p class:list={['gp', introIsNote && 'gnote']}>{intro}</p>}
+          {groups ? (
+            groups.map((g) => (
+              <Fragment>
+                <h3 class="gh3">{g.heading}</h3>
+                <div class="gtips">
+                  {own.filter((t) => t.number >= g.from && t.number <= g.to).map((tip) => <TipCard tip={tip} as="h4" />)}
+                </div>
+              </Fragment>
+            ))
+          ) : (
+            <div class="gtips">{own.map((tip) => <TipCard tip={tip} />)}</div>
+          )}
+        </Fragment>
+      );
+    })
+  }
+
+  <h2 id="help" class="gh">If something goes wrong</h2>
+  <p class="gp">Act quickly, and don’t be embarrassed. Scammers are professionals, and speed gives you the best chance of getting money back.</p>
+  <ol class="gsteps">{helpSteps.map((text) => <li><RichText text={text} /></li>)}</ol>
+  <h3 class="gh3">Where to report it (US)</h3>
+  <GuideRows rows={reportTo} />
+
+  <h2 id="sources" class="gh">About the sources</h2>
+  <p class="gp">Each linked claim goes to the page it came from. Most are US government pages from the FBI, FTC, CISA, NIST and IRS. The rest are news outlets, nonprofits and security companies.</p>
+  <ul class="gul">{sourceNotes.map((text) => <li><RichText text={text} /></li>)}</ul>
 </SubPage>

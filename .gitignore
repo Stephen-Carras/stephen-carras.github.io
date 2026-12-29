@@ -159,5 +159,8 @@ vite.config.ts.timestamp-*
 # macOS
 .DS_Store
 
+# Design reference files (local only, never committed)
+.design-ref/
+
 # Claude Code local settings (per machine, never committed)
 .claude/settings.local.json
