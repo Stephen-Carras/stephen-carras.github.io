@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { caseStudyProblems, caseStudySelfTest } from './scripts/case-study-guard.mjs';
+import { guideFileProblems, guideSelfTest } from './scripts/guide-guard.mjs';
 
 /**
  * Astro copies the original of every imported image into dist/_astro, even when only
@@ -58,6 +59,24 @@ function caseStudyGuard() {
   };
 }
 
+/**
+ * Fails the build if the guide has a gap or duplicate in its tip numbers, or a tip
+ * without a level, risk or help text (scripts/guide-guard.mjs).
+ * @returns {import('astro').AstroIntegration}
+ */
+function guideGuard() {
+  return {
+    name: 'guide-guard',
+    hooks: {
+      'astro:build:done': ({ dir }) => {
+        guideSelfTest();
+        const problems = guideFileProblems(fileURLToPath(dir));
+        if (problems.length) throw new Error(`guide guard:\n  ${problems.join('\n  ')}`);
+      },
+    },
+  };
+}
+
 // Static output only. Nothing may be inlined into the HTML: the CSP allows only
 // same-origin scripts and styles (no 'unsafe-inline'), so every stylesheet, script
 // and asset must be an external file.
@@ -78,5 +97,5 @@ export default defineConfig({
       assetsInlineLimit: 0,
     },
   },
-  integrations: [pruneUnusedAssets(), caseStudyGuard()],
+  integrations: [pruneUnusedAssets(), caseStudyGuard(), guideGuard()],
 });

@@ -141,7 +141,7 @@
   }
 }
 
-/* ---- Guide (design/Guide.dc.html) ------------------------------------------------ */
+/* ---- Guide (/guide/): tips in TipCard.astro, text links in RichText.astro ---------- */
 .gx,
 .gi {
   color: var(--accent);
@@ -288,18 +288,37 @@
   background: var(--cardw);
   scroll-margin-top: 72px;
 }
-.gn {
+.gk {
   flex: none;
+  width: 72px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: var(--tip-basic);
+}
+.gtip[data-level='advanced'] .gk {
+  color: var(--tip-adv);
+}
+.gic {
   width: 44px;
   height: 44px;
   border-radius: 999px;
   background: var(--bg);
-  color: var(--t0);
-  font-size: 17px;
-  font-weight: 600;
   display: flex;
   align-items: center;
   justify-content: center;
+}
+.gpl {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: var(--bg);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
 }
 .gb {
   min-width: 0;
@@ -325,12 +344,30 @@
   gap: 16px 32px;
   margin-top: 20px;
 }
+.gnum {
+  margin-right: 6px;
+  color: var(--t3);
+}
 .gl {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0 14px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  box-sizing: border-box;
   font-size: 13px;
   font-weight: 600;
   letter-spacing: 0.02em;
   text-transform: uppercase;
-  color: var(--t3);
+}
+.gl-risk {
+  color: var(--tip-risk);
+  background: var(--tip-riskbg);
+}
+.gl-help {
+  color: var(--tip-help);
+  background: var(--tip-helpbg);
 }
 .gv {
   margin-top: 6px;
@@ -355,6 +392,10 @@
     flex-direction: column;
     gap: 12px;
     padding: 22px;
+  }
+  .gk {
+    flex-direction: row;
+    width: auto;
   }
 }
 

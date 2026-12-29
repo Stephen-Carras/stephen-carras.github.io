@@ -27,6 +27,15 @@
   --awbg: #fff3dc;
   --awfg: #9a4a00;
 
+  /* Guide tips (/guide/): level icon and pill (basic, advanced) on --bg, and the
+     "The risk" / "How the tip helps" title pills (text and border, then fill). */
+  --tip-basic: #0071e3;
+  --tip-adv: #b45309;
+  --tip-risk: #b3141f;
+  --tip-riskbg: #fdecee;
+  --tip-help: #0066cc;
+  --tip-helpbg: #e8f1fc;
+
   /* Wave sections (About, Experience, How I work; sections.css .wave) and What
      people say cards. The sections have no wave photo (sections.css), so there is
      no image token. */
@@ -82,6 +91,12 @@
   --navkh: #ffffff;
   --awbg: rgba(255, 159, 10, 0.16);
   --awfg: #ffb340;
+  --tip-basic: #2997ff;
+  --tip-adv: #ffb340;
+  --tip-risk: #ff9a9f;
+  --tip-riskbg: #3a1619;
+  --tip-help: #6bb5ff;
+  --tip-helpbg: #0e2740;
   --wvov: linear-gradient(180deg, rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.38) 50%, rgba(0, 0, 0, 0.55));
   --wvfl: brightness(1) contrast(1.05);
   --wvbg: #050607;
@@ -124,6 +139,12 @@
     --navkh: #ffffff;
     --awbg: rgba(255, 159, 10, 0.16);
     --awfg: #ffb340;
+    --tip-basic: #2997ff;
+    --tip-adv: #ffb340;
+    --tip-risk: #ff9a9f;
+    --tip-riskbg: #3a1619;
+    --tip-help: #6bb5ff;
+    --tip-helpbg: #0e2740;
       --wvov: linear-gradient(180deg, rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.38) 50%, rgba(0, 0, 0, 0.55));
     --wvfl: brightness(1) contrast(1.05);
     --wvbg: #050607;

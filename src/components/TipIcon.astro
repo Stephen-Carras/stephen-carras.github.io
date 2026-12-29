@@ -1,0 +1,33 @@
+---
+// Level icon of a guide tip: shield with a check (basic) or lightning bolt (advanced).
+// Inline SVG from the design, painted currentColor.
+import type { TipLevel } from '../data/guide-tips';
+
+interface Props {
+  level: TipLevel;
+}
+const { level } = Astro.props;
+---
+
+<svg
+  width="22"
+  height="22"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.8"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+>
+  {
+    level === 'advanced' ? (
+      <polygon points="13,2 4,14 11,14 10,22 20,9 13,9" />
+    ) : (
+      <Fragment>
+        <path d="M12 3l7 3v5.5c0 4.4-3 7.9-7 9.5-4-1.6-7-5.1-7-9.5V6z" />
+        <polyline points="8.8,12 11,14.2 15.4,9.8" />
+      </Fragment>
+    )
+  }
+</svg>

@@ -1,0 +1,21 @@
+---
+// Two-column list of the guide ("Where to look first", "Where to report it").
+import type { GuideRow } from '../data/guide-page';
+import RichText from './RichText.astro';
+
+interface Props {
+  rows: readonly GuideRow[];
+}
+const { rows } = Astro.props;
+---
+
+<div class="gaud">
+  {
+    rows.map(({ who, what }) => (
+      <div class="grow">
+        <div class="gwho">{who}</div>
+        <div class="gwhat"><RichText text={what} /></div>
+      </div>
+    ))
+  }
+</div>
