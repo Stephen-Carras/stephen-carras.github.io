@@ -1,8 +1,12 @@
 ---
 // Frame for the sub-pages (/guide/, /security/): the floating pill nav (name, then
-// "Back to site", which returns to the "Go deeper." pills on the home page, #learn),
+// "Back to site", which returns to the "Go deeper." pills on the home page, #learn,
+// then the theme toggle, with the reading-progress line along the bottom; both are
+// the home nav's own components, so a new page built on this frame gets them too),
 // the page content and the footer. From design/Guide.dc.html and Security.dc.html.
 import Base from '../layouts/Base.astro';
+import ScrollProgress from './ScrollProgress.astro';
+import ThemeToggle from './ThemeToggle.astro';
 import '../styles/subpage.css';
 
 interface Props {
@@ -20,7 +24,11 @@ const { title, description, path, footNote } = Astro.props;
   <nav class="sp-nav" aria-label="Primary">
     <div class="sp-pill">
       <a class="sp-home" href="/">Stephen Carras</a>
-      <a class="sp-back" href="/#learn">&lsaquo; Back to site</a>
+      <div class="sp-right">
+        <a class="sp-back" href="/#learn">&lsaquo; Back to site</a>
+        <ThemeToggle />
+      </div>
+      <ScrollProgress />
     </div>
   </nav>
   <main id="main" class="sp-main" tabindex="-1">

@@ -412,6 +412,17 @@ summary {
 .theme-toggle:focus-visible {
   border-radius: 50%;
 }
+/* The button is drawn at 36px (it fits the 44px pill); this invisible ring makes the
+   hit area 44 by 44. */
+.theme-toggle {
+  position: relative;
+}
+.theme-toggle::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+}
 /* Show the sun in dark mode (switch to light) and the moon in light mode. */
 .ic-sun {
   display: none;
@@ -507,6 +518,48 @@ summary {
 }
 @media print {
   .sbg {
+    display: none;
+  }
+}
+
+/* ---- Scroll progress line (ScrollProgress.astro) ---------------------------------
+   A 2px accent line along the bottom of the floating nav pill (home .nav-pill and the
+   sub-pages' .sp-pill) that grows left to right with the page scroll. Decorative
+   (aria-hidden). Only with motion allowed and scroll timelines supported; otherwise
+   it stays at scaleX(0), unseen. Hidden in print. */
+.prog {
+  position: absolute;
+  left: 22px;
+  right: 22px;
+  bottom: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--accent);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    /* Longhands in two rules: the minifier would otherwise fold them into an
+       animation shorthand containing scroll(root), which browsers reject. */
+    .prog {
+      animation-name: prog;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+    }
+    .nav .prog,
+    .sp-nav .prog {
+      animation-timeline: scroll(root);
+    }
+    @keyframes prog {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+  }
+}
+@media print {
+  .prog {
     display: none;
   }
 }

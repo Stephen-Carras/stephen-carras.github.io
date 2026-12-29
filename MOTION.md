@@ -122,7 +122,7 @@ The hero is a 395vh run (`.hrun`) with a sticky full-screen stage (`.hstage`, `t
     - block: Experience
     - bar: How I work and the hero statement
   - Static code-style prefixes (`.cmt`, monospace, `--m`): `//` Expertise & Tools, `#` Education, `>` What people say, `~/` Beyond work.
-- **Scroll progress bar**: a 2px accent line along the bottom of the nav pill (`.prog`, inside `.nav-pill`, inset 22px on each side), `scaleX` 0 to 1 using `animation-timeline: scroll(root)`.
+- **Scroll progress bar**: a 2px accent line along the bottom of the nav pill (`.prog`, `ScrollProgress.astro`, inside `.nav-pill` and the sub-pages' `.sp-pill`, inset 22px on each side), `scaleX` 0 to 1 using `animation-timeline: scroll(root)`. Its CSS is in `global.css`, so the home page and the sub-pages share it.
 - Keyframe names are global: check that a name is unused before adding one (`hfade` is the hero photo's fade, so the section fade is `sfade`). Class names are global too: the hero's letter cell is `.hlc` because `.hl` is the Expertise & Tools featured row.
 
 ## Expand and collapse (click-driven, native `<details>`)
