@@ -65,5 +65,5 @@ export const sourceNotes: readonly string[] = [
   'The phone and messaging advice from CISA was written for people at high risk of being targeted, such as senior officials. The tips used here suit everyone.',
   'The report on fake phone numbers in AI answers (tip [27](#tip-27)) comes from a security company’s blog that summarizes other outlets.',
   'Current alerts are posted at [consumer.ftc.gov](https://consumer.ftc.gov/consumer-alerts).',
-  'Tips [73](#tip-73) to [87](#tip-87) are the advanced tips. Tips [72](#tip-72) and [79](#tip-79) link to news summaries of NSA guidance, not the NSA documents themselves.',
+  'Tips [73](#tip-73) to [87](#tip-87), [96](#tip-96) and [97](#tip-97) are the advanced tips. Tips [72](#tip-72) and [79](#tip-79) link to news summaries of NSA guidance, not the NSA documents themselves.',
 ];

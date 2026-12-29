@@ -259,9 +259,9 @@ GitHub Pages cannot set response headers, so Cloudflare sets them (Transform Rul
 - Differences from v3 besides the text and bar colour: the text block is one line taller, so the bar sits 60px lower and the block's middle moves from about y 312 (level with the circle's centre, y 315) to about y 342; the name did not move. A file Stephen made (`source-images/preview.webp`, 1348x676, with smudges where the old line was erased) was not used and not committed.
 
 ## Decisions made with Stephen (2026-12-28, guide to 97 tips)
-- The guide matches the 97-tip design word for word and link for link (153 external links; tips 1 to 65 unchanged). `src/data/guide.html` is gone, replaced by the typed data and components in "Other pages". Dark colors were defined here, since the design is light only.
+- The guide matches the 97-tip design word for word and link for link, except the sources line below (153 external links; tips 1 to 65 unchanged). `src/data/guide.html` is gone, replaced by the typed data and components in "Other pages". Dark colors were defined here, since the design is light only.
 - Differences from the design: plain-text tip references ("tip 13", "tip 55", the "46" in "Where to look first") are links, and Travel tips are `h4` under their sub-headings. The home page's guide pill now says "97 tips for every age" (was 65).
-- Pending Stephen: "About the sources" says "Tips 73 to 87 are the advanced tips", but 96 and 97 are advanced too. Left as in the design.
+- "About the sources" says "Tips 73 to 87, 96 and 97 are the advanced tips." (Stephen's wording; the design left out 96 and 97).
 
 ## Open items
 - Higher-resolution personal mark; use it as the favicon source once available.
