@@ -113,7 +113,7 @@ const go = hero.goDeeper;
           <div class="hrest">
             <div class="ld d5">
               <div class="hexp">
-                {hero.experienceLead} &nbsp;<span>{hero.experienceList.join('  ·  ')}</span>
+                {hero.experienceLead} &nbsp;<span>{hero.experienceList.map((c, n) => [n ? '\u00a0· ' : '', <span class="hco">{c}</span>])}</span>
               </div>
               <div>
                 {hero.location} &nbsp;·&nbsp; <a href="#education">{hero.educationLink}</a>
