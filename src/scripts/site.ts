@@ -13,55 +13,10 @@ import { initGoDeeper } from './go-deeper';
 import { initMobileReveal } from './mobile-reveal';
 import { initSearch } from './search';
 import { initSectionLatch } from './section-latch';
+import { initTheme } from './theme';
 
-/* ------------------------------------------------------------------------
-   Theme. public/theme.js already set data-theme before paint. Here: the
-   toggle, remembering the visitor's choice, and following system changes
-   until the visitor picks.
-   ------------------------------------------------------------------------ */
-type Theme = 'light' | 'dark';
-const root = document.documentElement;
-const mq = window.matchMedia('(prefers-color-scheme: dark)');
-
-function saved(): Theme | null {
-  try {
-    const t = localStorage.getItem('theme');
-    return t === 'light' || t === 'dark' ? t : null;
-  } catch {
-    return null;
-  }
-}
-
-function apply(theme: Theme) {
-  root.setAttribute('data-theme', theme);
-  const label = theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode';
-  document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]').forEach((b) => {
-    b.setAttribute('aria-label', label);
-  });
-  // Keep the browser UI color in step with the chosen theme, not just the system one.
-  const color = theme === 'dark' ? '#000000' : '#FFFFFF';
-  document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]').forEach((m) => {
-    m.content = color;
-  });
-}
-
-apply((root.getAttribute('data-theme') as Theme) || (mq.matches ? 'dark' : 'light'));
-
-document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]').forEach((b) => {
-  b.addEventListener('click', () => {
-    const next: Theme = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-    apply(next);
-    try {
-      localStorage.setItem('theme', next);
-    } catch {
-      /* storage blocked: the choice lasts for this page view only */
-    }
-  });
-});
-
-mq.addEventListener('change', (e) => {
-  if (!saved()) apply(e.matches ? 'dark' : 'light');
-});
+/* Theme toggle (shared with the sub-pages): scripts/theme.ts. */
+initTheme();
 
 /* ------------------------------------------------------------------------
    Durations. Built at build time; elements for open-ended roles carry

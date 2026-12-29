@@ -461,8 +461,10 @@ details:not([open]) > summary.aboutrole .ab-o {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  padding: 20px 28px;
+  /* 12px gaps and 22px sides (were 16px and 28px) give back the width the 60px badge
+     takes, so the titles wrap no sooner than with the old 40px one. */
+  gap: 12px;
+  padding: 20px 22px;
   border: 1px solid var(--hair2);
   border-radius: 36px;
   text-align: left;
@@ -484,13 +486,15 @@ a.lplink:focus-visible {
 .lpg {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 12px;
   min-width: 0;
 }
+/* Icon badge: a 60px circle with a 33px icon. The SVGs use stroke-width 1.2 (in their
+   24-unit box), so the drawn stroke stays about 1.65px, as at the old 22px size. */
 .lpi {
   flex: none;
-  width: 40px;
-  height: 40px;
+  width: 60px;
+  height: 60px;
   border-radius: 999px;
   background: var(--hair2);
   color: var(--accent);
@@ -546,7 +550,7 @@ a.lplink:focus-visible {
     border-radius: 28px;
   }
   .lps {
-    margin-left: 56px;
+    margin-left: 72px;
   }
   .lpills {
     margin-top: 28px;
@@ -554,19 +558,23 @@ a.lplink:focus-visible {
   }
 }
 @media (max-width: 400px) {
+  /* Tighter sides and gap for the 48px badge, so the titles get the width they had. */
+  .lpill {
+    padding: 18px 16px;
+  }
   .lpg {
-    gap: 12px;
+    gap: 8px;
   }
   .lpi {
-    width: 32px;
-    height: 32px;
+    width: 48px;
+    height: 48px;
   }
   .lpi svg {
-    width: 18px;
-    height: 18px;
+    width: 27px;
+    height: 27px;
   }
   .lps {
-    margin-left: 44px;
+    margin-left: 56px;
   }
   .lpt {
     font-size: 18px;

@@ -42,6 +42,11 @@
   color: var(--t0);
   white-space: nowrap;
 }
+.sp-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
 .sp-back {
   display: inline-flex;
   align-items: center;

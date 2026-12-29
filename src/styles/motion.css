@@ -24,19 +24,7 @@
   initial-value: 0px;
 }
 
-/* ---- Scroll progress bar (2px accent line along the bottom of the nav pill) ------- */
-.prog {
-  position: absolute;
-  left: 22px;
-  right: 22px;
-  bottom: 0;
-  height: 2px;
-  border-radius: 2px;
-  background: var(--accent);
-  transform-origin: 0 50%;
-  transform: scaleX(0);
-  pointer-events: none;
-}
+/* Scroll progress line (.prog): global.css, shared with the sub-pages. */
 
 @media (prefers-reduced-motion: no-preference) {
   /* ---- Load: hero fades up, staggered ---------------------------------------------- */
@@ -82,17 +70,6 @@
       animation-range: cover 6svh cover 33svh;
     }
 
-    /* Longhands in two rules: the minifier would otherwise fold them into an
-       animation shorthand containing scroll(root), which browsers reject. */
-    .prog {
-      animation-name: prog;
-      animation-timing-function: linear;
-      animation-fill-mode: both;
-    }
-    .nav .prog {
-      animation-timeline: scroll(root);
-    }
-
     @keyframes rvl {
       from { opacity: 0; transform: translate3d(-220px, 90px, 0) scale(0.84); }
       to { opacity: 1; transform: none; }
@@ -108,10 +85,6 @@
     @keyframes rvn {
       from { opacity: 0; transform: translate3d(0, 70px, 0) scale(0.9); }
       to { opacity: 1; transform: none; }
-    }
-    @keyframes prog {
-      from { transform: scaleX(0); }
-      to { transform: scaleX(1); }
     }
 
     /* Experience / Education, stacked layout: the company header (logo, name, pills,
@@ -1130,7 +1103,6 @@
     color-scheme: light !important;
   }
   .nav,
-  .prog,
   .skip,
   dialog,
   .gbtns,
