@@ -9,8 +9,8 @@ import path from 'node:path';
 /** Raise this when tips are added at the end. */
 export const TIP_COUNT = 97;
 
-/** Visible text of an HTML fragment. @param {string} html */
-const text = (html) => html.replace(/<[^>]*>/g, '').replace(/&nbsp;/g, ' ').trim();
+/** Whether an HTML fragment has any text outside its tags. @param {string} html */
+const hasText = (html) => /(?:^|>)\s*[^<\s]/.test(html.replaceAll('&nbsp;', ' '));
 
 /**
  * @param {string} html the built guide page
@@ -25,7 +25,7 @@ export function guideProblems(html, count = TIP_COUNT) {
   for (const [card, attrs = ''] of html.matchAll(/<article\b([^>]*)>[\s\S]*?<\/article>/g)) {
     const n = Number(attrs.match(/\bid="tip-(\d+)"/)?.[1]);
     if (!n) {
-      out.push(`a tip has no tip-N id: ${text(card).slice(0, 60)}`);
+      out.push(`the tip after ${seen.at(-1) ?? 'the start'} has no tip-N id`);
       continue;
     }
     if (seen.includes(n)) out.push(`tip ${n} appears more than once`);
@@ -36,7 +36,7 @@ export function guideProblems(html, count = TIP_COUNT) {
     else if (!card.includes(`Tip ${n}, ${level}. `)) out.push(`tip ${n}: number or level missing from its title`);
     for (const [name, cls] of [['risk', 'gl-risk'], ['help', 'gl-help']]) {
       const body = card.match(new RegExp(`class="gl ${cls}"[^>]*>[^<]*</div>\\s*<div class="gv"[^>]*>([\\s\\S]*?)</div>`))?.[1];
-      if (!body || !text(body)) out.push(`tip ${n} has no ${name} text`);
+      if (!body || !hasText(body)) out.push(`tip ${n} has no ${name} text`);
     }
   }
   for (let n = 1; n <= count; n++) if (!seen.includes(n)) out.push(`tip ${n} is missing (no id tip-${n})`);
