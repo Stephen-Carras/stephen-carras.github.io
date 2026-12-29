@@ -14,6 +14,14 @@ updates:
     groups:
       astro:
         patterns: ['astro', '@astrojs/*']
+    ignore:
+      # @astrojs/check (the type check in CI) only supports TypeScript 5 and 6; a major
+      # TypeScript update fails npm ci. Remove once @astrojs/check supports the new major.
+      - dependency-name: typescript
+        update-types: ['version-update:semver-major']
+      # Node types follow the runtime: Node 22 (.nvmrc). Raise together with .nvmrc.
+      - dependency-name: '@types/node'
+        versions: ['>=23']
 
   - package-ecosystem: github-actions
     directory: /
