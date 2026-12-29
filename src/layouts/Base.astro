@@ -28,7 +28,8 @@ const home = new URL('/', Astro.site).href;
 const pageUrl = new URL(path, Astro.site).href;
 const ogImage = new URL('/og-image.png', Astro.site).href;
 // Share-preview URL, versioned so social apps refetch the new image. JSON-LD keeps the plain URL.
-const ogImageShare = new URL('/og-image.png?v=3', Astro.site).href;
+const ogImageShare = new URL('/og-image.png?v=4', Astro.site).href;
+const ogImageAlt = 'Stephen Carras. Attacker mindset. Defender discipline.';
 
 const csp =
   "default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'";
@@ -86,10 +87,12 @@ const jsonLd = JSON.stringify({
           <meta property="og:image" content={ogImageShare} />
           <meta property="og:image:width" content="1200" />
           <meta property="og:image:height" content="630" />
-          <meta property="og:image:alt" content="Stephen Carras, illustrated portrait, with the line From whiteboard to shipped, on a dark wave background." />
+          <meta property="og:image:alt" content={ogImageAlt} />
           <meta name="twitter:card" content="summary_large_image" />
           <meta name="twitter:title" content={title} />
           <meta name="twitter:description" content={path === '/' ? summary : description} />
+          <meta name="twitter:image" content={ogImageShare} />
+          <meta name="twitter:image:alt" content={ogImageAlt} />
         </>
       )
     }

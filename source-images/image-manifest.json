@@ -204,7 +204,7 @@
   },
   {
     "file": "source-images/Waves.png",
-    "used_in": "Source of the earlier (v2) share image. Not used on the page or in the current share image.",
+    "used_in": "Source of the v2 share image, and the background texture of v3 and v4 (scaled 91.05%, shifted 32px left, brightened per channel). v4 rebuilds the strip behind its text from it. Not used on the page.",
     "alt": "Dark background with flowing wave lines."
   },
   {
@@ -214,7 +214,7 @@
   },
   {
     "file": "source-images/card for text link.png",
-    "used_in": "Source of site-assets/og-image.png, public/og-image.png and docs/design-ref/og-image.png (share image v3, metadata stripped). Not used on the page.",
+    "used_in": "Share image v3 (\"From whiteboard to shipped.\", blue bar). Base of share image v4 (og-image.png in public/, site-assets/ and docs/design-ref/): every pixel outside the text strip under the name is copied from this file (see CLAUDE.md, Decisions 2026-12-28, link preview image). Not used on the page.",
     "alt": "Stephen Carras, illustrated portrait, with the line From whiteboard to shipped, on a dark wave background."
   }
 ]
