@@ -37,10 +37,12 @@ stephen:
   hero:
     headline: [Attacker mindset., Defender discipline.]
     sub: Security, AI, and strategy. Learning to break it so I can help secure it.
-    button: Contact me
     location: Seattle, WA
     educationLink: Penn State MBA & M.S. in Cybersecurity
-    background: hero-space.jpg
+    # The looping globe video (Hero.astro): its still image, and the text screen readers get.
+    globe:
+      poster: globe-attack-poster.jpg
+      description: Animated globe with simulated cyberattacks. Not live data.
     headshot: headshot.jpg
     statement:
       main: Tech, security, and business used to be separate jobs. AI is merging them. I already operate across them.
@@ -117,7 +119,9 @@ stephen:
 
   # A line can be { text, cursorAfter }: a decorative blinking cursor (aria-hidden,
   # not part of the text) is drawn right after the cursorAfter word. Its optional
-  # link follows the text after " · ".
+  # link follows the text after " · ". A { credit } line is text with [label](https://...)
+  # links that open in a new tab (RichText.astro).
   footer:
     - { text: "Designed by stephen · built with Claude", cursorAfter: stephen, link: { label: Security, href: /security/ } }
     - Views expressed on this site are my own.
+    - { credit: "Globe city data: [GeoNames](https://www.geonames.org/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)" }

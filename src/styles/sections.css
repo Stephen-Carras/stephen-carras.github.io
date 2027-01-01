@@ -192,8 +192,10 @@ details:not([open]) > summary.aboutrole .ab-o {
 
 /* ---- Hero ---------------------------------------------------------------
    Static layout (also the fallback for reduced motion and browsers without
-   scroll-driven animations): a full-height photo hero, then the statement band on
-   the page background. The scroll choreography lives in motion.css. */
+   scroll-driven animations): a full-height hero on pure black, then the statement band
+   on the page background. The scroll choreography lives in motion.css.
+   .hbox is a flex column: the copy and the location lines keep their own height and the
+   globe (.hgw) takes what is left between them, so it never covers text. */
 .hero {
   background: var(--bg);
   text-align: center;
@@ -211,63 +213,71 @@ details:not([open]) > summary.aboutrole .ab-o {
 .hbg {
   position: absolute;
   inset: 0;
-}
-.hbg picture {
-  display: contents;
-}
-.himg {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 50% 62%;
-}
-/* Darkens the top (copy) and bottom (location) so white text clears 4.5:1 over the
-   brightest stars; the middle stays lighter so the Milky Way still reads. */
-.hscrim {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    180deg,
-    rgba(0, 0, 0, 0.55) 0%,
-    rgba(0, 0, 0, 0.42) 34%,
-    rgba(0, 0, 0, 0.22) 72%,
-    rgba(0, 0, 0, 0.6) 100%
-  );
-  pointer-events: none;
+  background: #000000;
 }
 .hcopy {
   position: relative;
   z-index: 1;
+  flex: none;
   max-width: 960px;
-  /* Top padding: at least 64px, so the portrait clears the floating nav pill (its
-     bottom edge is at 52px). Also read by the intro's centring formulas (motion.css),
-     so the two always agree, including on short phones below. */
-  --hpad: clamp(64px, 8vh, 88px);
+  /* Top padding: at least 60px, so the portrait clears the floating nav pill (its
+     bottom edge is at 52px). --hps and --hpm are the portrait's size and the gap under
+     it. The intro's start positions (motion.css) read all three, so the opening stays
+     centred and the same size whatever they are. */
+  --hpad: clamp(60px, 7vh, 80px);
+  --hps: 72px;
+  --hpm: 14px;
+  --hpsc: 2.6667; /* 192px divided by --hps */
   padding: var(--hpad) 32px 0;
   display: flex;
   flex-direction: column;
   align-items: center;
   color: #ffffff;
-  text-shadow: 0 1px 18px rgba(0, 0, 0, 0.45);
 }
 /* svh (the visible screen with toolbars showing), the same unit as the hero stage, so
    the intro's centring formulas (motion.css) line up with what is on screen. In its own
    block: the minifier drops a vh line followed by an svh line. Desktop: svh = vh. */
 @supports (height: 100svh) {
   .hcopy {
-    --hpad: clamp(64px, 8svh, 88px);
+    --hpad: clamp(60px, 7svh, 80px);
   }
 }
 .hport {
-  width: 96px;
-  height: 96px;
-  margin-bottom: 24px;
+  width: var(--hps);
+  height: var(--hps);
+  margin-bottom: var(--hpm);
   border-radius: 50%;
   object-fit: cover;
   object-position: 50% 38%;
 }
-/* Headline, subline and button (and, in .hloc, the location lines): one block that
+/* The globe. The sphere fills about 80% of the square video, so at 115% of the box
+   height it is about 92% as tall as the box, and at 124% of the width it just fits the
+   screen: always whole. The video's black margins may run under the text. */
+.hgw {
+  position: relative;
+  z-index: 0;
+  flex: 1 1 0;
+  min-height: 180px;
+  width: 100%;
+  margin-top: 6px;
+  container-type: size;
+  pointer-events: none;
+}
+.hglobe {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: block;
+  width: min(115cqh, 124cqw);
+  height: min(115cqh, 124cqw);
+  object-fit: cover;
+  transform: translate(-50%, -50%);
+}
+/* .js is set before first paint (public/theme.js). Without it: the <noscript> poster. */
+:root:not(.js) video.hglobe {
+  display: none;
+}
+/* Headline and subline (and, in .hloc, the location lines): one block that
    fades in after the name lands (motion.css). */
 .hcopy .hrest {
   display: flex;
@@ -314,55 +324,45 @@ details:not([open]) > summary.aboutrole .ab-o {
   white-space: nowrap;
 }
 .hero-h1 {
-  margin: 12px 0 0;
-  font-size: clamp(40px, 6.4vw, 80px);
+  margin: 8px 0 0;
+  font-size: clamp(34px, min(6.4vw, 8.4vh), 80px);
   line-height: 1.04;
   font-weight: 600;
   letter-spacing: -0.035em;
   color: #ffffff;
 }
+@supports (height: 100svh) {
+  .hero-h1 {
+    font-size: clamp(34px, min(6.4vw, 8.4svh), 80px);
+  }
+}
 .hero-sub {
-  margin: 28px 0 0;
+  margin: 14px 0 0;
   max-width: 780px;
-  font-size: clamp(18px, 2vw, 24px);
+  font-size: clamp(17px, 1.8vw, 22px);
   line-height: 1.4;
   font-weight: 500;
   letter-spacing: -0.01em;
   color: rgba(255, 255, 255, 0.96);
-  /* Stronger than the .hcopy shadow: the subline sits over the brightest stars. */
-  text-shadow:
-    0 1px 3px rgba(0, 0, 0, 0.45),
-    0 2px 22px rgba(0, 0, 0, 0.6);
   text-wrap: balance;
 }
-.hero-cta {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
-  gap: 8px 28px;
-  margin-top: 36px;
-  text-shadow: none;
-}
 .hloc {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 28px;
+  position: relative;
   z-index: 1;
-  padding: 0 24px;
+  flex: none;
+  width: 100%;
+  padding: 0 24px 24px;
   font-size: 15px;
   line-height: 1.5;
   color: rgba(255, 255, 255, 0.72);
-  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.5);
 }
 .hloc a {
   color: #ffffff;
 }
 .hexp {
-  margin-bottom: 10px;
-  font-size: 17px;
-  line-height: 1.6;
+  margin-bottom: 6px;
+  font-size: clamp(15px, 1.3vw, 17px);
+  line-height: 1.5;
   color: rgba(255, 255, 255, 0.72);
 }
 .hexp span {
@@ -585,51 +585,29 @@ a.lplink:focus-visible {
     font-size: 18px;
   }
 }
-/* Phones: a smaller portrait, still above the name (the intro in motion.css grows it
-   to 2x at the start and brings it up into this place). */
-@media (max-width: 640px) {
-  .hport {
-    width: 72px;
-    height: 72px;
-    margin-bottom: 14px;
-  }
-}
 /* Phones and touch tablets only (desktop rules above stay as they are). Mobile
    browsers size vh to the tallest viewport, with the toolbars hidden, so on first
    load the bottom lines sat behind the bottom toolbar. Here the hero is sized to the
-   small viewport (svh, toolbars showing; the vh line is the fallback), and .hloc is
-   in normal flow pinned to the bottom with margin-top: auto, so the Experience line
-   can wrap freely and the copy can never overlap it. */
+   small viewport (svh, toolbars showing; the vh line is the fallback). */
 @media (max-width: 640px), (hover: none) and (pointer: coarse) {
   .hbox {
     min-height: max(100vh, 480px);
     min-height: max(100svh, 480px);
   }
   .hloc {
-    position: relative;
-    left: auto;
-    right: auto;
-    bottom: auto;
-    align-self: stretch;
-    margin-top: auto;
-    padding: 24px 20px max(28px, calc(env(safe-area-inset-bottom) + 20px));
+    padding: 0 20px max(24px, calc(env(safe-area-inset-bottom) + 18px));
   }
 }
 /* Phones up to 700px of visible height (iPhone mini and 14/15 with Safari's toolbars
-   showing, SE): a smaller portrait (56px), top padding that just clears the nav pill
-   and a smaller bottom gap, so the copy and both bottom lines fit in the visible area. --hpo and --hno are the
-   intro's start offsets for this portrait size (motion.css hpupm, hnamem), so the
-   opening group stays centred. */
+   showing, SE): a smaller portrait (56px) and a smaller bottom gap, so the globe keeps a
+   good size. --hpo and --hno are the intro's start offsets for this portrait size
+   (motion.css hpupm, hnamem), so the opening group stays centred. */
 @media (max-width: 640px) and (max-height: 700px) {
   .hcopy {
-    --hpad: 68px;
+    --hps: 56px;
+    --hpm: 10px;
     --hpo: 82px;
     --hno: 40px;
-  }
-  .hcopy .hport {
-    width: 56px;
-    height: 56px;
-    margin-bottom: 10px;
   }
   .hloc {
     padding-bottom: max(16px, calc(env(safe-area-inset-bottom) + 12px));
@@ -643,23 +621,62 @@ a.lplink:focus-visible {
     font-size: clamp(28px, 9.4vw, 40px);
   }
 }
-/* Short phones (about 375x548 visible with toolbars): smaller type too. */
+/* Short phones (about 375x548 visible with toolbars, 320x568): smaller type and
+   narrower sides too, so the globe still gets its 180px. */
 @media (max-width: 640px) and (max-height: 620px) {
-  .hero-sub {
-    margin-top: 16px;
-    font-size: 17px;
+  .hero-h1 {
+    margin-top: 4px;
   }
-  .hero-cta {
-    margin-top: 20px;
+  .hero-sub {
+    margin: 10px -16px 0;
+    font-size: 16px;
+    line-height: 1.35;
   }
   .hloc {
-    padding-top: 16px;
-    font-size: 14px;
+    padding-left: 12px;
+    padding-right: 12px;
+    font-size: 13px;
+    line-height: 1.4;
   }
   .hexp {
-    margin-bottom: 6px;
-    font-size: 15px;
-    line-height: 1.45;
+    margin-bottom: 4px;
+    font-size: 14px;
+    line-height: 1.4;
+  }
+}
+/* Short, wide screens (phones on their side, low windows): everything tighter, and the
+   globe may go below 180px, so the whole hero still fits the pinned stage. */
+@media (orientation: landscape) and (max-height: 649px) {
+  .hcopy {
+    --hpad: 58px;
+    --hps: 40px;
+    --hpm: 4px;
+    --hpsc: 4.8;
+    --hpo: 74px;
+    --hno: 34px;
+  }
+  .hero-h1 {
+    margin-top: 2px;
+    font-size: clamp(28px, 7.2vh, 46px);
+  }
+  .hero-sub {
+    margin-top: 6px;
+    font-size: 16px;
+    line-height: 1.35;
+  }
+  .hgw {
+    min-height: 60px;
+    margin-top: 4px;
+  }
+  .hloc {
+    padding-bottom: max(12px, calc(env(safe-area-inset-bottom) + 4px));
+    font-size: 13px;
+    line-height: 1.4;
+  }
+  .hexp {
+    margin-bottom: 2px;
+    font-size: 14px;
+    line-height: 1.4;
   }
 }
 
@@ -2576,13 +2593,15 @@ section#contact {
   line-height: 1.6;
   color: var(--m);
 }
-.foot-a {
+.foot-a,
+.foot .gx {
   color: var(--m);
   text-decoration: underline;
   text-underline-offset: 2px;
 }
 @media (hover: hover) {
-  .foot-a:hover {
+  .foot-a:hover,
+  .foot .gx:hover {
     color: var(--t0);
   }
 }

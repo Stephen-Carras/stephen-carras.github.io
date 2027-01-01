@@ -27,10 +27,9 @@ const profile = defineCollection({
     hero: z.object({
       headline: z.array(text).min(1),
       sub: text,
-      button: text,
       location: text,
       educationLink: text,
-      background: image,
+      globe: z.object({ poster: image, description: text }),
       headshot: image,
       statement: z.object({ main: text, support: z.array(z.object({ lead: text, rest: text })).min(1) }),
       goDeeper: z.object({
@@ -97,6 +96,8 @@ const profile = defineCollection({
             link: z.object({ label: text, href: z.string().regex(/^\/[a-z0-9-]+\/$/) }).optional(),
           })
           .refine((l) => l.text.includes(l.cursorAfter), { message: 'cursorAfter must appear in text' }),
+        // A data credit: text with [label](https://...) links (RichText.astro).
+        z.object({ credit: text }),
       ]),
     ),
   }),
