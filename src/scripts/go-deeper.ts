@@ -1,7 +1,8 @@
 // "Go deeper." scene at the end of the hero run (Hero.astro, motion.css .hgo).
 // - Arriving at /#learn (the guide's and Security page's "Back to site" link): the
 //   browser jumps before the page has settled, so jump again once it has, landing
-//   where both pills are fully in.
+//   where both pills are fully in (420vh, the same spot as the last scene of
+//   hero-steps.ts).
 // - The pills stay in the tab order while the scene is still faded out (it is a
 //   scroll-driven fade on a pinned stage, so focusing them scrolls nothing). When focus
 //   reaches them early, scroll to #learn so the focused pill is visible.
