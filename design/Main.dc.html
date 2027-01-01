@@ -54,18 +54,20 @@ a:hover{opacity:0.72}
 #results::before{content:"";position:absolute;inset:0;z-index:-2;background:url(/_blob/a97784e85c9da99fa535180c67540820) 30% 62%/cover no-repeat;filter:saturate(.85) brightness(.92)}
 #results::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(0,0,0,.4),rgba(0,0,0,.2) 40%,rgba(0,0,0,.46))}
 #results .rs-l,#results .rs-r{background:rgba(12,14,20,.3)!important;border:1px solid rgba(255,255,255,.22);-webkit-backdrop-filter:blur(10px) saturate(1.1);backdrop-filter:blur(10px) saturate(1.1)}
-.hbox{--hp:clamp(60px,7svh,80px);position:relative;min-height:max(100vh,640px);display:flex;flex-direction:column;align-items:center;overflow:hidden;background:#000}
-.hbg{position:absolute;inset:0;background:#000}
+.hbox{--hp:clamp(60px,7svh,80px);position:relative;min-height:max(100vh,640px);display:flex;flex-direction:column;align-items:center;overflow:hidden;background:var(--hvbg)}
+.hbg{position:absolute;inset:0;background:var(--hvbg)}
 .hgw{position:relative;z-index:0;flex:1 1 0;min-height:180px;margin-top:6px;width:100%;container-type:size;pointer-events:none}
-.hglobe{position:absolute;left:50%;top:50%;width:min(115cqh,124cqw);height:min(115cqh,124cqw);transform:translate(-50%,-50%);display:block;object-fit:cover}
+.hgsq{position:absolute;left:50%;top:50%;width:min(115cqh,124cqw);height:min(115cqh,124cqw);transform:translate(-50%,-50%);clip-path:inset(.6%)}
+.hglobe{display:block;width:100%;height:100%;object-fit:cover;filter:var(--hvb)}
+
 .himg{width:100%;height:100%;object-fit:cover;object-position:50% 62%}
 .hcopy{position:relative;z-index:1;max-width:960px;padding:var(--hp) 32px 0;flex:none;display:flex;flex-direction:column;align-items:center}
-.hloc{position:relative;flex:none;width:100%;box-sizing:border-box;padding:0 24px 24px;z-index:1;font-size:15px;line-height:1.5;color:rgba(255,255,255,.72)}
-.hloc a{color:#FFFFFF}
+.hloc{position:relative;flex:none;width:100%;box-sizing:border-box;padding:0 24px 24px;z-index:1;font-size:15px;line-height:1.5;color:var(--hvm)}
+.hloc a{color:var(--hvt)}
 .hblank{display:none}
 .hcopy .hrest{display:flex;flex-direction:column;align-items:center}
-.hname{font-size:22px;line-height:1.2;font-weight:600;letter-spacing:-0.01em;color:rgba(255,255,255,.95);white-space:nowrap}
-.hni{text-shadow:0 1px 14px rgba(0,0,0,.4)}
+.hname{font-size:22px;line-height:1.2;font-weight:600;letter-spacing:-0.01em;color:var(--hvn);white-space:nowrap}
+.hni{text-shadow:0 1px 14px var(--hvsh)}
 .hname .hl{display:inline-grid}
 .hname .hl>span{grid-area:1/1}
 .hname .lo{opacity:0}
@@ -100,7 +102,7 @@ a:hover{opacity:0.72}
 .hbg,.hgw{opacity:0;animation:hfadein linear both;animation-timeline:--hero;animation-range:cover 105vh cover 140vh}
 .hgw{animation-range:cover 140vh cover 162vh}
 .hni{animation:hncol linear both;animation-timeline:--hero;animation-range:cover 105vh cover 140vh}
-@keyframes hncol{from{color:var(--t0);text-shadow:0 1px 14px rgba(0,0,0,0)}to{color:rgba(255,255,255,.95);text-shadow:0 1px 14px rgba(0,0,0,.4)}}
+@keyframes hncol{from{color:var(--t0);text-shadow:0 1px 14px rgba(0,0,0,0)}to{color:var(--hvn);text-shadow:0 1px 14px var(--hvsh)}}
 .hrest{opacity:0;animation:hfadein linear both;animation-timeline:--hero;animation-range:cover 140vh cover 162vh}
 @keyframes hmin{from{opacity:0}to{opacity:1}}
 @keyframes hmout{from{opacity:1}to{opacity:0}}
@@ -453,15 +455,15 @@ a.lplink:focus-visible{outline:2px solid #0071E3;outline-offset:2px}
 <div class="hbox">
 <div class="hbg"></div>
 <div class="hcopy">
-<div class="ld" style="--d:0"><img class="hport" src="/_blob/c1e6d598379208bb16fd137bdfc6f84d" alt="Portrait of Stephen" style="display:block;width:72px;height:72px;border-radius:50%;object-fit:cover;object-position:50% 38%;margin-bottom:14px;box-shadow:0 0 0 1px rgba(255,255,255,.28)"></div>
+<div class="ld" style="--d:0"><img class="hport" src="/_blob/c1e6d598379208bb16fd137bdfc6f84d" alt="Portrait of Stephen" style="display:block;width:72px;height:72px;border-radius:50%;object-fit:cover;object-position:50% 38%;margin-bottom:14px;box-shadow:0 0 0 1px var(--hvr)"></div>
 <div class="ld" style="--d:1"><div class="hname"><span class="sr-only">Stephen Carras</span><span class="hni" aria-hidden="true"><span class="hl"><span class="lo">s</span><span class="up">S</span></span>tephen<span class="hy"><i>-</i></span><span class="hl"><span class="lo">c</span><span class="up">C</span></span>arras<span class="hus"><span class="cur">_</span></span></span></div></div>
 <div class="hrest">
-<h1 class="ld" style="--d:2;margin:8px 0 0;font-size:clamp(34px,min(6.4vw,8.4svh),80px);line-height:1.04;font-weight:600;letter-spacing:-0.035em;color:#FFFFFF">Attacker mindset.<br>Defender discipline.</h1>
-<p class="ld" style="--d:3;margin:14px 0 0;max-width:780px;font-size:clamp(17px,1.8vw,22px);line-height:1.4;font-weight:500;letter-spacing:-0.01em;text-wrap:balance;color:rgba(255,255,255,.96);text-shadow:0 1px 3px rgba(0,0,0,.45),0 2px 22px rgba(0,0,0,.6)">Security, AI, and strategy. Learning to break it so I can help secure it.</p>
+<h1 class="ld" style="--d:2;margin:8px 0 0;font-size:clamp(34px,min(6.4vw,8.4svh),80px);line-height:1.04;font-weight:600;letter-spacing:-0.035em;color:var(--hvt)">Attacker mindset.<br>Defender discipline.</h1>
+<p class="ld" style="--d:3;margin:14px 0 0;max-width:780px;font-size:clamp(17px,1.8vw,22px);line-height:1.4;font-weight:500;letter-spacing:-0.01em;text-wrap:balance;color:var(--hvs);text-shadow:0 1px 3px var(--hvsh),0 2px 22px var(--hvsh)">Security, AI, and strategy. Learning to break it so I can help secure it.</p>
 </div>
 </div>
-<div class="hgw"><video class="hglobe" autoplay muted loop playsinline preload="auto" poster="/_blob/437829a0c4a775e3ef26bd73ae2eb1b5" aria-hidden="true" tabindex="-1"><source src="/_blob/35794b489fc16e71dc7d90d06f2d6fd9" type="video/webm; codecs=av01.0.08M.10"><source src="/_blob/fc8d7dbe2173adba1530808858fe86a4" type="video/mp4; codecs=hvc1.2.4.L120.90"><source src="/_blob/5c766db9fe8f03eb85ef369f06cbbc07" type="video/mp4"></video></div>
-<div class="hloc"><div class="hrest"><div class="ld" style="--d:5"><div class="hexp" style="margin-bottom:6px;font-size:clamp(15px,1.3vw,17px);line-height:1.5;color:rgba(255,255,255,.72)">Experience across &nbsp;<span style="color:#FFFFFF;font-weight:500">2x Startups &nbsp;·&nbsp; Boeing &nbsp;·&nbsp; <span style="white-space:nowrap">T-Mobile</span> &nbsp;·&nbsp; FTSE Russell &nbsp;·&nbsp; InductEV &nbsp;·&nbsp; Constellation Energy</span></div>Seattle, WA &nbsp;·&nbsp; <a href="#education">Penn State MBA &amp; M.S. in Cybersecurity</a></div>
+<div class="hgw"><div class="hgsq"><video class="hglobe" autoplay muted loop playsinline preload="auto" poster="/_blob/437829a0c4a775e3ef26bd73ae2eb1b5" aria-hidden="true" tabindex="-1"><source src="/_blob/35794b489fc16e71dc7d90d06f2d6fd9" type="video/webm; codecs=av01.0.08M.10"><source src="/_blob/fc8d7dbe2173adba1530808858fe86a4" type="video/mp4; codecs=hvc1.2.4.L120.90"><source src="/_blob/5c766db9fe8f03eb85ef369f06cbbc07" type="video/mp4"></video></div></div>
+<div class="hloc"><div class="hrest"><div class="ld" style="--d:5"><div class="hexp" style="margin-bottom:6px;font-size:clamp(15px,1.3vw,17px);line-height:1.5;color:var(--hvm)">Experience across &nbsp;<span style="color:var(--hvt);font-weight:500">2x Startups &nbsp;·&nbsp; Boeing &nbsp;·&nbsp; <span style="white-space:nowrap">T-Mobile</span> &nbsp;·&nbsp; FTSE Russell &nbsp;·&nbsp; InductEV &nbsp;·&nbsp; Constellation Energy</span></div>Seattle, WA &nbsp;·&nbsp; <a href="#education">Penn State MBA &amp; M.S. in Cybersecurity</a></div>
 </div></div></div>
 <div class="hblank"></div>
 <div class="hafter">
@@ -553,8 +555,8 @@ class Component extends DCLogic {
     const tr = 'transition:height .65s cubic-bezier(.22,.7,.2,1)';
     const clamped = 'height:144px;overflow:hidden;-webkit-mask-image:linear-gradient(#000 62%,transparent);mask-image:linear-gradient(#000 62%,transparent);' + tr;
     const opened = (h) => (h ? 'height:' + h + 'px;overflow:hidden;' + tr : 'height:auto');
-    const light = '--bg:#FFFFFF;--bga:#F5F5F7;--card:#FFFFFF;--cardw:#F5F5F7;--hair:#D2D2D7;--hair2:#E8E8ED;--t0:#1D1D1F;--t1:#1D1D1F;--t2:#424245;--t3:#5C5C61;--m:#6E6E73;--nav:rgba(255,255,255,0.8);--on-accent:#FFFFFF;--markf:none';
-    const dark = '--bg:#000000;--bga:#121214;--card:#1D1D1F;--cardw:#1D1D1F;--hair:#3A3A3C;--hair2:#2A2A2D;--t0:#F5F5F7;--t1:#F5F5F7;--t2:#D2D2D7;--t3:#A1A1A6;--m:#86868B;--nav:rgba(0,0,0,0.72);--on-accent:#FFFFFF;--markf:none';
+    const light = '--bg:#FFFFFF;--bga:#F5F5F7;--card:#FFFFFF;--cardw:#F5F5F7;--hair:#D2D2D7;--hair2:#E8E8ED;--t0:#1D1D1F;--t1:#1D1D1F;--t2:#424245;--t3:#5C5C61;--m:#6E6E73;--nav:rgba(255,255,255,0.8);--on-accent:#FFFFFF;--markf:none;--hvbg:#FFFFFF;--hvt:#1D1D1F;--hvn:#1D1D1F;--hvs:#424245;--hvm:#6E6E73;--hvsh:rgba(0,0,0,0);--hvr:rgba(0,0,0,.12);--hvb:brightness(1.35) invert(1) hue-rotate(180deg) saturate(1.35)';
+    const dark = '--bg:#000000;--bga:#121214;--card:#1D1D1F;--cardw:#1D1D1F;--hair:#3A3A3C;--hair2:#2A2A2D;--t0:#F5F5F7;--t1:#F5F5F7;--t2:#D2D2D7;--t3:#A1A1A6;--m:#86868B;--nav:rgba(0,0,0,0.72);--on-accent:#FFFFFF;--markf:none;--hvbg:#000000;--hvt:#FFFFFF;--hvn:rgba(255,255,255,.95);--hvs:rgba(255,255,255,.96);--hvm:rgba(255,255,255,.72);--hvsh:rgba(0,0,0,.4);--hvr:rgba(255,255,255,.28);--hvb:none';
     const lighter = { '#0071E3': '#2997FF', '#5E5CE6': '#7D7AFF', '#30B0C7': '#5AC8E0', '#BF5AF2': '#DA8FFF', '#FF9F0A': '#FFB340' };
     const hexA = { '#0071E3': 'rgba(0,113,227,0.1)', '#5E5CE6': 'rgba(94,92,230,0.1)', '#30B0C7': 'rgba(48,176,199,0.12)', '#BF5AF2': 'rgba(191,90,242,0.1)', '#FF9F0A': 'rgba(255,159,10,0.14)' };
 

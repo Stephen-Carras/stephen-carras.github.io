@@ -27,6 +27,17 @@
   --awbg: #fff3dc;
   --awfg: #9a4a00;
 
+  /* Hero (sections.css): background, headline, name, tagline, small text, name shadow,
+     and the filter that turns the globe video (drawn light on black) into a pale blue
+     globe on white. The order of the filter functions matters. */
+  --hvbg: #ffffff;
+  --hvt: #1d1d1f;
+  --hvn: #1d1d1f;
+  --hvs: #424245;
+  --hvm: #6e6e73;
+  --hvsh: rgba(0, 0, 0, 0);
+  --hvb: brightness(1.35) invert(1) hue-rotate(180deg) saturate(1.35);
+
   /* Guide tips (/guide/): level icon and pill (basic, advanced) on --bg, and the
      "The risk" / "How the tip helps" title pills (text and border, then fill). */
   --tip-basic: #0071e3;
@@ -91,6 +102,13 @@
   --navkh: #ffffff;
   --awbg: rgba(255, 159, 10, 0.16);
   --awfg: #ffb340;
+  --hvbg: #000000;
+  --hvt: #ffffff;
+  --hvn: rgba(255, 255, 255, 0.95);
+  --hvs: rgba(255, 255, 255, 0.96);
+  --hvm: rgba(255, 255, 255, 0.72);
+  --hvsh: rgba(0, 0, 0, 0.4);
+  --hvb: none;
   --tip-basic: #2997ff;
   --tip-adv: #ffb340;
   --tip-risk: #ff9a9f;
@@ -139,6 +157,13 @@
     --navkh: #ffffff;
     --awbg: rgba(255, 159, 10, 0.16);
     --awfg: #ffb340;
+    --hvbg: #000000;
+    --hvt: #ffffff;
+    --hvn: rgba(255, 255, 255, 0.95);
+    --hvs: rgba(255, 255, 255, 0.96);
+    --hvm: rgba(255, 255, 255, 0.72);
+    --hvsh: rgba(0, 0, 0, 0.4);
+    --hvb: none;
     --tip-basic: #2997ff;
     --tip-adv: #ffb340;
     --tip-risk: #ff9a9f;
