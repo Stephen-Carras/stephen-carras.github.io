@@ -196,6 +196,66 @@ function htmlProblems(s) {
   }
 }
 
+// --- Hero globe video: markup and file rules ---------------------------------------
+// scripts/hero-globe.ts starts playback, so visitors who reduce motion or save data never
+// download the video. An autoplay attribute would bypass that.
+const VIDEO_FILE = /\.(mp4|m4v|mov|webm|ogv)$/i;
+const MAX_VIDEO_BYTES = 6.5 * 1000 * 1000;
+
+/** Problems with the home page's hero video (<video class="hglobe">). */
+function heroVideoProblems(s) {
+  const out = [];
+  const video = [...tags(s)].find((t) => t.name === 'video' && (t.attrs.get('class') ?? '').split(/\s+/).includes('hglobe'));
+  if (!video) return ['no hero video (<video class="hglobe">)'];
+  for (const k of ['muted', 'loop', 'playsinline']) if (!video.attrs.has(k)) out.push(`hero video has no ${k} attribute`);
+  if (!video.attrs.get('poster')?.trim()) out.push('hero video has no poster');
+  if (video.attrs.has('autoplay')) out.push('hero video has an autoplay attribute (scripts/hero-globe.ts starts it)');
+  return out;
+}
+
+/** Problems with one built file: an oversized video, or the former hero photo. */
+function mediaFileProblems(name, bytes) {
+  const out = [];
+  if (VIDEO_FILE.test(name) && bytes > MAX_VIDEO_BYTES) out.push(`video is ${(bytes / 1e6).toFixed(1)} MB (limit 6.5 MB)`);
+  // Astro keeps the source name in every copy it makes (hero-space.<hash>.avif).
+  if (/^hero-space\b/i.test(name)) out.push('the former hero photo must not ship');
+  return out;
+}
+
+{
+  const good = '<video class="hglobe" muted loop playsinline preload="none" poster="/_astro/p.webp"></video>';
+  const flagHtml = [
+    ['no video', '<p>muted loop playsinline</p>'],
+    ['video only in a comment', `<!-- ${good} -->`],
+    ['another video', good.replace('hglobe', 'other')],
+    ...['muted', 'loop', 'playsinline'].map((k) => [`no ${k}`, good.replace(` ${k}`, '')]),
+    ['no poster', good.replace(' poster="/_astro/p.webp"', '')],
+    ['empty poster', good.replace('/_astro/p.webp', '')],
+    ['autoplay', good.replace(' loop', ' loop AUTOPLAY')],
+  ];
+  const flagFile = [
+    ['oversized mp4', 'a.Xy1.mp4', MAX_VIDEO_BYTES + 1],
+    ['oversized WEBM', 'a.Xy1.WEBM', MAX_VIDEO_BYTES + 1],
+    ['hero photo original', 'hero-space.CqX1.jpg', 10],
+    ['hero photo resized', 'hero-space.CqX1_Z2a.avif', 10],
+  ];
+  const cleanFile = [
+    ['video at the limit', 'a.mp4', MAX_VIDEO_BYTES],
+    ['globe poster', 'globe-attack-poster.Ab1_Z2.webp', 10],
+  ];
+  const broken = [
+    ...flagHtml.filter(([, h]) => !heroVideoProblems(h).length).map(([n]) => `not flagged: ${n}`),
+    ...flagFile.filter(([, f, b]) => !mediaFileProblems(f, b).length).map(([n]) => `not flagged: ${n}`),
+    ...cleanFile.filter(([, f, b]) => mediaFileProblems(f, b).length).map(([n]) => `false alarm: ${n}`),
+    ...(heroVideoProblems(good).length ? ['false alarm: correct hero video'] : []),
+  ];
+  if (broken.length) {
+    console.error(`check-dist: self-test failed, the hero video checks are broken\n  ${broken.join('\n  ')}`);
+    process.exit(1);
+  }
+}
+for (const f of files) for (const p of mediaFileProblems(path.basename(f), fs.statSync(f).size)) fail(f, p);
+
 // --- HTML: nothing the CSP would block --------------------------------------------
 for (const f of html) {
   for (const p of htmlProblems(fs.readFileSync(f, 'utf8'))) fail(f, p);
@@ -299,6 +359,10 @@ for (const f of html) {
   }
   for (const p of caseStudyProblems(DIST)) problems.push(p);
 }
+
+// --- Home: the hero globe video -------------------------------------------------------
+if (!home) problems.push('index.html: missing home page');
+else for (const p of heroVideoProblems(fs.readFileSync(home, 'utf8'))) fail(home, p);
 
 // --- Home: the "Go deeper." scene, its #learn jump, and the sections removed in 2026-12 --
 if (home) {

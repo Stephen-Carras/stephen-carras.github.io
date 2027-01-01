@@ -8,14 +8,20 @@
   {
     "file": "source-images/headshot.jpg",
     "artifact_blob_id": "c1e6d598379208bb16fd137bdfc6f84d",
-    "used_in": "Hero round headshot (96px, hidden at 640px and below)",
+    "used_in": "Hero round headshot (72px; 56px on short phones, 40px on short landscape screens)",
     "alt": "Portrait of Stephen"
   },
   {
     "file": "source-images/hero-space.jpg",
     "artifact_blob_id": "b72f5606d19773a244a96b2c382de527",
-    "used_in": "Hero full-bleed background (16:9, 2688x1512, object-position 50% 62%)",
+    "used_in": "Former hero background (16:9, 2688x1512), kept as a source since the globe video replaced it on 2026-12-31. Not used on the page; check:dist fails if it ships.",
     "alt": "A lone figure stands on a mountain ridge beneath the Milky Way at night"
+  },
+  {
+    "file": "source-images/globe-attack-poster.jpg",
+    "artifact_blob_id": "24bb8aaa4b362bc06e94540104c4f93b",
+    "used_in": "Hero globe video poster (first frame, 1080x1080, served as WebP). Decorative: the video is aria-hidden and hidden text describes it.",
+    "alt": ""
   },
   {
     "file": "source-images/results-seattle-skyline.jpg",

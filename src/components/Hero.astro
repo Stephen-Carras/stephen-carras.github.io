@@ -1,30 +1,36 @@
 ---
-// Full-bleed space hero. Layers inside .hstage: .hbox (photo, scrim, copy, location),
-// .hblank (fades to the page background) and .hafter (the statement). The scroll
-// choreography is CSS only (motion.css, under prefers-reduced-motion: no-preference and
-// @supports (animation-timeline: view())): it opens on the page background with a
-// large portrait and "stephen-carras_", which travel up and morph into the normal
-// "Stephen Carras" label while the photo fades in; then .hrest (headline, subline,
-// button, location) fades in. Everyone else sees the static layout: the photo hero
-// with the "Stephen Carras" label, then the statement band on the page background.
+// Globe hero on pure black. Layers inside .hstage: .hbox (black layer .hbg, copy, globe
+// .hgw, location lines), .hblank (fades to the page background) and .hafter (the
+// statement). The scroll choreography is CSS only (motion.css, under
+// prefers-reduced-motion: no-preference and @supports (animation-timeline: view())): it
+// opens on the page background with a large portrait and "stephen-carras_", which travel
+// up and morph into the normal "Stephen Carras" label while the black fades in; then
+// .hrest (headline, subline, location) and the globe fade in. The globe must come after
+// the black: fading together, the video's square edge shows in light mode. Everyone else
+// sees the static layout: the same hero at rest, then the statement band.
+// The globe is a looping video with no autoplay attribute and preload="none":
+// scripts/hero-globe.ts starts and pauses it. Without the script, with reduced motion or
+// with data saver on, the poster shows and no video file is downloaded.
 // .ld (load entrance) sits on wrapper divs only, never on a scroll-animated element.
 // Last scene: the statement fades out and .hgo ("Go deeper." and two pills) fades in.
 // #learn (.lanchor) marks the scroll point where both pills are fully in. Without the
 // scroll choreography .hgo sits under the statement band and #learn just above it.
 // On phones the pills are not tied to the scroll timeline: .hgo-zone and
 // scripts/mobile-reveal.ts switch them on and off with a class (.go-on).
-import { Image, Picture } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 import { img } from '../lib/images';
+import globeWebm from '../../source-images/globe-attack-loop.webm';
+import globeMp4 from '../../source-images/globe-attack-loop.mp4';
+import globePhoneMp4 from '../../source-images/globe-attack-loop-phone.mp4';
 
 interface Props {
   name: string;
   hero: {
     headline: string[];
     sub: string;
-    button: string;
     location: string;
     educationLink: string;
-    background: string;
+    globe: { poster: string; description: string };
     headshot: string;
     statement: { main: string; support: { lead: string; rest: string }[] };
     goDeeper: {
@@ -40,7 +46,7 @@ const { name, hero } = Astro.props;
 // capital stacked in one cell (.hlc; .hl is taken by Expertise & Tools), words joined by a hyphen that fades to a space.
 const nameWords = name.split(' ').map((w) => ({ lo: w[0]!.toLowerCase(), up: w[0]!.toUpperCase(), rest: w.slice(1) }));
 const headshot = img(hero.headshot);
-const bg = img(hero.background);
+const poster = await getImage({ src: img(hero.globe.poster).src, format: 'webp', width: 1080 });
 const go = hero.goDeeper;
 ---
 
@@ -48,19 +54,7 @@ const go = hero.goDeeper;
   <div class="hrun">
     <div class="hstage">
       <div class="hbox">
-        <div class="hbg">
-          <Picture
-            class="himg"
-            src={bg.src}
-            alt={bg.alt}
-            formats={['avif', 'webp']}
-            widths={[640, 960, 1280, 1920, 2688]}
-            sizes="100vw"
-            loading="eager"
-            fetchpriority="high"
-          />
-        </div>
-        <div class="hscrim" aria-hidden="true"></div>
+        <div class="hbg" aria-hidden="true"></div>
         <div class="hcopy">
           <div class="ld">
             <Image
@@ -102,10 +96,19 @@ const go = hero.goDeeper;
             <p class="hero-sub ld d3">
               {hero.sub}
             </p>
-            <div class="hero-cta ld d4">
-              <button class="btp" type="button" data-open-contact aria-haspopup="dialog">{hero.button}</button>
-            </div>
           </div>
+        </div>
+        <div class="hgw">
+          {/* The phone file comes first: the browser takes the first source that fits. */}
+          <video class="hglobe" muted loop playsinline preload="none" poster={poster.src} aria-hidden="true" tabindex="-1">
+            <source src={globePhoneMp4} type="video/mp4" media="(max-width: 640px)" />
+            <source src={globeWebm} type='video/webm; codecs="av01.0.08M.10"' />
+            <source src={globeMp4} type="video/mp4" />
+          </video>
+          {/* Scripting off: browsers force their own controls onto a video, so it is
+               hidden (sections.css) and the poster shows as a plain image. */}
+          <noscript><img class="hglobe" src={poster.src} alt="" width="1080" height="1080" /></noscript>
+          <p class="sr-only">{hero.globe.description}</p>
         </div>
         <div class="hloc">
           {/* .ld sits on this inner wrapper: its animation shorthand would otherwise

@@ -16,6 +16,7 @@ import HowIWork from '../components/HowIWork.astro';
 import Beyond from '../components/Beyond.astro';
 import Contact from '../components/Contact.astro';
 import ContactDialog from '../components/ContactDialog.astro';
+import RichText from '../components/RichText.astro';
 import Search from '../components/Search.astro';
 
 const profile = (await getEntry('profile', 'stephen'))!.data;
@@ -40,9 +41,12 @@ const h = profile.headings;
     <div>
       {
         profile.footer.map((line, n) => {
+          // { credit }: text with links that open in a new tab (RichText.astro).
           // { text, cursorAfter }: a decorative blinking cursor after that word (.cur).
           let out: unknown = line;
-          if (typeof line !== 'string') {
+          if (typeof line !== 'string' && 'credit' in line) {
+            out = <RichText text={line.credit} />;
+          } else if (typeof line !== 'string') {
             const i = line.text.indexOf(line.cursorAfter) + line.cursorAfter.length;
             out = [line.text.slice(0, i), <span class="cur" aria-hidden="true">_</span>, line.text.slice(i)];
             if (line.link) out = [out, ' · ', <a class="foot-a" href={line.link.href}>{line.link.label}</a>];

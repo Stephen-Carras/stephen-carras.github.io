@@ -289,26 +289,28 @@
   }
 }
 
-/* ---- Space hero scroll (Hero.astro, layout in sections.css) -------------------------
+/* ---- Hero scroll (Hero.astro, layout in sections.css) -------------------------
    Screen only, so print keeps the static layout. The hero becomes a 520vh run with a
    sticky full-screen stage (the nav pill floats over it). Intro (cover 100 to 162vh):
    it opens on the page background with a 2x portrait and "stephen-carras_" centred;
    both travel up into
    place while the name morphs into "Stephen Carras" (s/c to S/C, hyphen to a space,
-   cursor out) and turns white as the photo and scrim fade in; then .hrest (headline,
-   subline, button, location) fades in. After that, 75vh later than before: the copy
-   fades up and out, the photo slowly zooms, the stage fades to the page background
+   cursor out) and turns white as the black layer (.hbg) fades in; then .hrest (headline,
+   subline, location) and the globe (.hgw) fade in. The globe waits until the black is
+   fully in (cover 140vh): the video is a black square, so over a half-faded black its
+   edge would show in light mode. After that, 75vh later than before: the copy
+   fades up and out, the stage fades to the page background
    and the statement fades in. Then the statement fades out (cover 395 to 425vh) and
    the "Go deeper." scene (.hgo, two pills) fades in, centred (cover 425 to 465vh);
    #learn (.lanchor, 380vh down the run) lands past that, with both pills showing,
    while the stage is still pinned (it unpins at 420vh of scroll). All ranges are on
    the --hero view timeline. Reduced motion and browsers without scroll-driven
-   animations get the static layout: photo hero with the "Stephen Carras" label, then
+   animations get the static layout: globe hero with the "Stephen Carras" label, then
    the statement band, then the pills under it.
    Longhands only: the minifier folds an `animation:` shorthand and a separate
    animation-timeline into one shorthand that browsers reject. */
 @media screen and (prefers-reduced-motion: no-preference) {
-  .hbg {
+  .hgw {
     animation: hfade 2.2s var(--ease) both;
   }
   @keyframes hfade {
@@ -336,16 +338,9 @@
       min-height: 0;
       background: var(--bg);
     }
-    .himg {
-      animation-name: hzoom;
-      animation-timing-function: linear;
-      animation-fill-mode: both;
-      animation-timeline: --hero;
-      animation-range: cover 100vh cover 305vh;
-    }
 
     /* Intro: portrait and name travel up from the centre (ease), the letters morph
-       (linear), the photo, scrim and name colour follow, then the rest fades in. */
+       (linear), the black and the name colour follow, then the rest fades in. */
     .hname {
       animation-name: hnameup;
       animation-timing-function: ease;
@@ -373,10 +368,10 @@
       animation-timeline: --hero;
       animation-range: cover 100vh cover 138vh;
     }
-    /* 1ms duration: overrides the 2.2s load fade (hfade) above, which stays for the
-       fallback only. */
+    /* 1ms duration: overrides the globe's 2.2s load fade (hfade) above, which stays for
+       the fallback only. */
     .hbg,
-    .hscrim {
+    .hgw {
       opacity: 0;
       animation-name: hfadein;
       animation-duration: 1ms;
@@ -385,6 +380,8 @@
       animation-timeline: --hero;
       animation-range: cover 105vh cover 140vh;
     }
+    /* After the black, never with it (see the note at the top of this block). */
+    .hgw { animation-range: cover 140vh cover 162vh; }
     .hni {
       animation-name: hncol;
       animation-timing-function: linear;
@@ -418,7 +415,7 @@
     }
     @keyframes hnameup {
       from {
-        transform: translate3d(0, calc(50svh - 76px - var(--hpad)), 0);
+        transform: translate3d(0, calc(50svh + 44px - var(--hps) - var(--hpm) - var(--hpad)), 0);
         font-size: clamp(48px, 7vw, 92px);
         line-height: 1;
         letter-spacing: -0.045em;
@@ -436,13 +433,17 @@
     }
     /* All hero centring is in svh, the same unit as the stage (.hstage), so the opening
        group is centred in the visible screen on phones too (vh there is the screen with
-       the toolbars hidden). Desktop: svh = vh. */
+       the toolbars hidden). Desktop: svh = vh. Whatever the resting size (--hps, --hpm,
+       sections.css), the portrait opens 192px wide with its middle 86px above the middle
+       of the screen, and the name opens 44px below it. */
     @keyframes hpup {
-      from { transform: translate3d(0, calc(50svh - 134px - var(--hpad)), 0) scale(2); }
+      from {
+        transform: translate3d(0, calc(50svh - 86px - var(--hps) / 2 - var(--hpad)), 0) scale(var(--hpsc));
+      }
       to { transform: none; }
     }
-    /* Phones: 72px portrait (sections.css), so the start offset differs; short phones
-       (56px portrait) set --hpo and --hno in sections.css. */
+    /* Phones: a smaller opening (2x), so the start offset differs; short phones set --hpo
+       and --hno for their portrait size in sections.css. */
     @keyframes hpupm {
       from { transform: translate3d(0, calc(50svh - var(--hpo, 90px) - var(--hpad)), 0) scale(2); }
       to { transform: none; }
@@ -469,7 +470,7 @@
       animation-timeline: --hero;
       animation-range: cover 190vh cover 275vh;
     }
-    /* Covers the stage, so it must not swallow clicks on the Contact button or links. */
+    /* Covers the stage, so it must not swallow clicks on the hero's link. */
     .hafter {
       position: absolute;
       inset: 0;
@@ -499,7 +500,7 @@
     }
     /* Last scene: "Go deeper." and the pills, centred on the stage. It takes clicks
        only once it is in (pointer-events in the keyframes), so it never covers the
-       statement or the Contact button while hidden. */
+       statement or the hero's link while hidden. */
     .hgo {
       position: absolute;
       inset: 0;
@@ -543,7 +544,6 @@
       .lanchor { top: 380svh; }
       .hgo { animation-range: cover 425svh cover 465svh; }
       .hstage { height: 100svh; }
-      .himg { animation-range: cover 100svh cover 305svh; }
       .hcopy,
       .hloc { animation-range: cover 175svh cover 205svh; }
       .hblank { animation-range: cover 190svh cover 275svh; }
@@ -557,33 +557,20 @@
       .hport { animation-range: cover 100svh cover 138svh; }
       .hrest { animation-range: cover 140svh cover 162svh; }
       .hbg,
-      .hscrim,
       .hni { animation-range: cover 105svh cover 140svh; }
+      .hgw { animation-range: cover 140svh cover 162svh; }
 
       /* When the browser bar slides away the screen is 100lvh tall but the stage stays
          100svh, so only the background layers reach down the extra (lvh - svh): the
-         photo (clipped at its own box, for the zoom), the cover that fades it out, and
-         a continuation of the scrim's last stop under the scrim. The copy, portrait
+         black and the cover that fades it out. The copy, globe, portrait
          and statement keep the svh stage and do not move. The run clips the overhang
          at its end so nothing reaches into Results. */
       @supports (height: 100lvh) {
         .hrun { overflow: clip; }
         .hstage,
         .hbox { overflow: visible; }
-        .hbg {
-          bottom: calc(100svh - 100lvh);
-          overflow: hidden;
-        }
+        .hbg,
         .hblank { bottom: calc(100svh - 100lvh); }
-        .hscrim::after {
-          content: '';
-          position: absolute;
-          top: 100%;
-          left: 0;
-          right: 0;
-          height: calc(100lvh - 100svh);
-          background: rgba(0, 0, 0, 0.6);
-        }
       }
 
       /* Go deeper, phones: not on the scroll timeline (it lagged or went stale in
@@ -997,7 +984,7 @@
       from { opacity: 0; }
       to { opacity: 1; }
     }
-    /* Named sfade, not hfade: hfade is the hero photo's load fade above. */
+    /* Named sfade, not hfade: hfade is the hero globe's load fade above. */
     @keyframes sfade {
       from { opacity: 0; transform: translate3d(0, 24px, 0); }
       to { opacity: 1; transform: none; }
@@ -1040,26 +1027,15 @@
   pointer-events: none;
 }
 
-/* ---- Space hero intro, phones (640px and narrower) --------------------------------------
-   As on larger screens, the portrait starts at 2x above the centred name and shrinks
-   and rises into its place (72px on phones, sections.css), where it stays. Its range
-   is the touch block's svh range for .hport above. */
+/* ---- Hero intro, phones (640px and narrower) ------------------------------------------
+   As on larger screens, the portrait starts above the centred name and shrinks and rises
+   into its place, but it opens at 2x and the name at 9.5vw. The ranges are the touch
+   block's svh ranges above. */
 @media screen and (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
     @media (max-width: 640px) {
-      .hcopy .hport {
-        display: block !important;
-        width: 72px !important;
-        height: 72px !important;
-        margin: 0 0 14px !important;
+      .hport {
         animation-name: hpupm;
-      }
-      @media (max-height: 700px) {
-        .hcopy .hport {
-          width: 56px !important;
-          height: 56px !important;
-          margin: 0 0 10px !important;
-        }
       }
       .hname {
         animation-name: hnamem;
@@ -1164,9 +1140,9 @@
     opacity: 1 !important;
     transform: none !important;
   }
-  /* Space hero prints as plain text: no photo, dark text on white. */
+  /* The hero prints as plain text: no globe, dark text on white. */
   .hbg,
-  .hscrim,
+  .hgw,
   .hport {
     display: none !important;
   }
@@ -1188,7 +1164,6 @@
     text-shadow: none !important;
   }
   .hloc {
-    position: static !important;
     margin-top: 24px;
   }
   figure,

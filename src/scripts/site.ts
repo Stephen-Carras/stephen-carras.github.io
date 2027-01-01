@@ -10,6 +10,7 @@ import { initContact } from './contact';
 import { initExperience } from './experience';
 import { initFolds } from './folds';
 import { initGoDeeper } from './go-deeper';
+import { initHeroGlobe } from './hero-globe';
 import { initMobileReveal } from './mobile-reveal';
 import { initSearch } from './search';
 import { initSectionLatch } from './section-latch';
@@ -50,6 +51,7 @@ initSectionLatch();
 initSectionPhotos();
 initGoDeeper();
 initMobileReveal();
+initHeroGlobe();
 
 /* ------------------------------------------------------------------------
    Print: expand everything. CSS handles ::details-content where supported;
