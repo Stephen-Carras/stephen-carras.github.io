@@ -20,7 +20,9 @@
 import { Image, getImage } from 'astro:assets';
 import { img } from '../lib/images';
 import globeWebm from '../../source-images/globe-attack-loop.webm';
+import globeHevc from '../../source-images/globe-attack-loop-hevc.mp4';
 import globeMp4 from '../../source-images/globe-attack-loop.mp4';
+import globePhoneHevc from '../../source-images/globe-attack-loop-phone-hevc.mp4';
 import globePhoneMp4 from '../../source-images/globe-attack-loop-phone.mp4';
 
 interface Props {
@@ -46,7 +48,7 @@ const { name, hero } = Astro.props;
 // capital stacked in one cell (.hlc; .hl is taken by Expertise & Tools), words joined by a hyphen that fades to a space.
 const nameWords = name.split(' ').map((w) => ({ lo: w[0]!.toLowerCase(), up: w[0]!.toUpperCase(), rest: w.slice(1) }));
 const headshot = img(hero.headshot);
-const poster = await getImage({ src: img(hero.globe.poster).src, format: 'webp', width: 1080 });
+const poster = await getImage({ src: img(hero.globe.poster).src, format: 'webp', width: 1440 });
 const go = hero.goDeeper;
 ---
 
@@ -99,15 +101,20 @@ const go = hero.goDeeper;
           </div>
         </div>
         <div class="hgw">
-          {/* The phone file comes first: the browser takes the first source that fits. */}
+          {/* The browser takes the first source that fits, so the phone files come first and
+               H.264 is last for each screen size: it makes the thin map lines soft. The
+               codecs strings are read from the files' own headers (av1C, hvcC); without
+               them a browser can pick a file it cannot play. check:dist checks the order. */}
           <video class="hglobe" muted loop playsinline preload="none" poster={poster.src} aria-hidden="true" tabindex="-1">
+            <source src={globePhoneHevc} type='video/mp4; codecs="hvc1.2.4.L120.90"' media="(max-width: 640px)" />
             <source src={globePhoneMp4} type="video/mp4" media="(max-width: 640px)" />
             <source src={globeWebm} type='video/webm; codecs="av01.0.08M.10"' />
+            <source src={globeHevc} type='video/mp4; codecs="hvc1.2.4.L120.90"' />
             <source src={globeMp4} type="video/mp4" />
           </video>
           {/* Scripting off: browsers force their own controls onto a video, so it is
                hidden (sections.css) and the poster shows as a plain image. */}
-          <noscript><img class="hglobe" src={poster.src} alt="" width="1080" height="1080" /></noscript>
+          <noscript><img class="hglobe" src={poster.src} alt="" width="1440" height="1440" /></noscript>
           <p class="sr-only">{hero.globe.description}</p>
         </div>
         <div class="hloc">
