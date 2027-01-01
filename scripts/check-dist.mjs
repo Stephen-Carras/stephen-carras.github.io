@@ -202,14 +202,43 @@ function htmlProblems(s) {
 const VIDEO_FILE = /\.(mp4|m4v|mov|webm|ogv)$/i;
 const MAX_VIDEO_BYTES = 6.5 * 1000 * 1000;
 
+/**
+ * Problems with the hero video's sources, per screen size (media attribute). Browsers take
+ * the first source they can play, and H.264 makes the globe's thin map lines visibly soft,
+ * so each size needs an HEVC source (with a codecs string, or a browser may pick a file it
+ * cannot play) and its H.264 source must come last.
+ */
+function heroSourceProblems(sources) {
+  const out = [];
+  const sizes = new Map();
+  for (const { attrs } of sources) {
+    const media = (attrs.get('media') ?? '').replace(/\s+/g, '').toLowerCase();
+    const type = (attrs.get('type') ?? '').trim().toLowerCase();
+    const codecs = /;\s*codecs\s*=\s*["']?([^"']+)/.exec(type)?.[1].trim() ?? '';
+    const kind = /^(?:hvc1|hev1)\./.test(codecs) ? 'hevc' : /^video\/mp4/.test(type) && (!codecs || /^avc[13]\./.test(codecs)) ? 'h264' : 'other';
+    sizes.set(media, [...(sizes.get(media) ?? []), kind]);
+  }
+  if (!sizes.has('')) out.push('hero video has no source for every screen size (one without media)');
+  for (const [media, kinds] of sizes) {
+    const size = media || 'all screens';
+    if (!kinds.includes('hevc')) out.push(`hero video has no HEVC source with a codecs string (${size})`);
+    const h264 = kinds.indexOf('h264');
+    if (h264 >= 0 && kinds.slice(h264).some((k) => k !== 'h264')) out.push(`hero video's H.264 source is not last (${size})`);
+  }
+  return out;
+}
+
 /** Problems with the home page's hero video (<video class="hglobe">). */
 function heroVideoProblems(s) {
   const out = [];
-  const video = [...tags(s)].find((t) => t.name === 'video' && (t.attrs.get('class') ?? '').split(/\s+/).includes('hglobe'));
+  const all = [...tags(s)];
+  const video = all.find((t) => t.name === 'video' && (t.attrs.get('class') ?? '').split(/\s+/).includes('hglobe'));
   if (!video) return ['no hero video (<video class="hglobe">)'];
   for (const k of ['muted', 'loop', 'playsinline']) if (!video.attrs.has(k)) out.push(`hero video has no ${k} attribute`);
   if (!video.attrs.get('poster')?.trim()) out.push('hero video has no poster');
   if (video.attrs.has('autoplay')) out.push('hero video has an autoplay attribute (scripts/hero-globe.ts starts it)');
+  const end = s.indexOf('</video', video.pos);
+  out.push(...heroSourceProblems(all.filter((t) => t.name === 'source' && t.pos > video.pos && (end < 0 || t.pos < end))));
   return out;
 }
 
@@ -223,7 +252,15 @@ function mediaFileProblems(name, bytes) {
 }
 
 {
-  const good = '<video class="hglobe" muted loop playsinline preload="none" poster="/_astro/p.webp"></video>';
+  const PHONE_HEVC = '<source src="/a.mp4" type="video/mp4; codecs=&quot;hvc1.2.4.L120.90&quot;" media="(max-width: 640px)">';
+  const PHONE_H264 = '<source src="/b.mp4" type="video/mp4" media="(max-width: 640px)">';
+  const WEBM = `<source src="/c.webm" type='video/webm; codecs="av01.0.08M.10"'>`;
+  const HEVC = `<source src="/d.mp4" type='video/mp4; codecs="hvc1.2.4.L120.90"'>`;
+  const H264 = '<source src="/e.mp4" type="video/mp4">';
+  const good = '<video class="hglobe" muted loop playsinline preload="none" poster="/_astro/p.webp">SOURCES</video>'.replace(
+    'SOURCES',
+    PHONE_HEVC + PHONE_H264 + WEBM + HEVC + H264,
+  );
   const flagHtml = [
     ['no video', '<p>muted loop playsinline</p>'],
     ['video only in a comment', `<!-- ${good} -->`],
@@ -232,6 +269,18 @@ function mediaFileProblems(name, bytes) {
     ['no poster', good.replace(' poster="/_astro/p.webp"', '')],
     ['empty poster', good.replace('/_astro/p.webp', '')],
     ['autoplay', good.replace(' loop', ' loop AUTOPLAY')],
+    ['no sources', good.replace(/<source[^>]*>/g, '')],
+    ['no phone HEVC', good.replace(PHONE_HEVC, '')],
+    ['no large HEVC', good.replace(HEVC, '')],
+    ['no large sources', good.replace(WEBM + HEVC + H264, '')],
+    ['HEVC only after the video', good.replace(HEVC, '') + HEVC],
+    ['HEVC only in a comment', good.replace(HEVC, `<!-- ${HEVC} -->`)],
+    ['phone HEVC without codecs', good.replace('; codecs=&quot;hvc1.2.4.L120.90&quot;', '')],
+    ['large HEVC without codecs', good.replace(HEVC, HEVC.replace('; codecs="hvc1.2.4.L120.90"', ''))],
+    ['phone H.264 before HEVC', good.replace(PHONE_HEVC + PHONE_H264, PHONE_H264 + PHONE_HEVC)],
+    ['large H.264 before HEVC', good.replace(HEVC + H264, H264 + HEVC)],
+    ['H.264 with codecs before HEVC', good.replace(HEVC + H264, H264.replace('video/mp4', 'video/mp4; codecs=avc1.640028') + HEVC)],
+    ['H.264 before WebM', good.replace(WEBM + HEVC + H264, HEVC + H264 + WEBM)],
   ];
   const flagFile = [
     ['oversized mp4', 'a.Xy1.mp4', MAX_VIDEO_BYTES + 1],
