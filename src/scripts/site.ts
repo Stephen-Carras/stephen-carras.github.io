@@ -11,6 +11,7 @@ import { initExperience } from './experience';
 import { initFolds } from './folds';
 import { initGoDeeper } from './go-deeper';
 import { initHeroGlobe } from './hero-globe';
+import { initHeroSteps } from './hero-steps';
 import { initMobileReveal } from './mobile-reveal';
 import { initSearch } from './search';
 import { initSectionLatch } from './section-latch';
@@ -52,6 +53,7 @@ initSectionPhotos();
 initGoDeeper();
 initMobileReveal();
 initHeroGlobe();
+initHeroSteps();
 
 /* ------------------------------------------------------------------------
    Print: expand everything. CSS handles ::details-content where supported;

@@ -114,7 +114,7 @@ a:hover{opacity:0.72}
 @keyframes hout{to{opacity:0;transform:translate3d(0,-40px,0)}}
 @keyframes hfadein{to{opacity:1}}
 @keyframes hrise{from{opacity:0;transform:translate3d(0,40px,0)}to{opacity:1;transform:none}}
-.lanchor{position:absolute;left:0;top:380vh;width:1px;height:1px}
+.lanchor{position:absolute;left:0;top:420vh;width:1px;height:1px}
 .hgo{position:absolute;inset:0;background:transparent;padding:0 32px;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;pointer-events:none;animation:hgoin linear both;animation-timeline:--hero;animation-range:cover 425vh cover 465vh}
 .hstmt,.hsub{animation-name:hfadein,hfadeout;animation-timeline:--hero,--hero;animation-fill-mode:both,forwards}
 .hstmt{animation-range:cover 295vh cover 345vh,cover 395vh cover 425vh}
@@ -126,7 +126,7 @@ a:hover{opacity:0.72}
 .hcopy .hport{display:block!important;width:72px!important;height:72px!important;margin:0 0 14px!important;animation-name:hpupm}
 .hname{animation-name:hnamem}
 }}}
-@media (max-width:640px),(hover:none) and (pointer:coarse){.hrun{height:520svh}.lanchor{top:380svh}.hgo{animation-range:cover 425svh cover 465svh}.hstage{height:100svh}.himg{animation-range:cover 100svh cover 305svh}.hcopy,.hloc{animation-range:cover 175svh cover 205svh}.hblank{animation-range:cover 190svh cover 275svh}.hstmt{animation-range:cover 295svh cover 345svh,cover 395svh cover 425svh}.hsub{animation-range:cover 307svh cover 357svh,cover 395svh cover 425svh}.hname{animation-range:cover 100svh cover 138svh}.hname .lo,.hname .hy i,.hname .up,.hname .hus{animation-range:cover 108svh cover 132svh}.hport{animation-range:cover 100svh cover 138svh}.hrest{animation-range:cover 140svh cover 162svh}.hbg,.hni{animation-range:cover 105svh cover 140svh}.hgw{animation-range:cover 140svh cover 162svh}.hloc{padding-bottom:max(24px,calc(env(safe-area-inset-bottom) + 18px))}}
+@media (max-width:640px),(hover:none) and (pointer:coarse){.hrun{height:520svh}.lanchor{top:420svh}.hgo{animation-range:cover 425svh cover 465svh}.hstage{height:100svh}.himg{animation-range:cover 100svh cover 305svh}.hcopy,.hloc{animation-range:cover 175svh cover 205svh}.hblank{animation-range:cover 190svh cover 275svh}.hstmt{animation-range:cover 295svh cover 345svh,cover 395svh cover 425svh}.hsub{animation-range:cover 307svh cover 357svh,cover 395svh cover 425svh}.hname{animation-range:cover 100svh cover 138svh}.hname .lo,.hname .hy i,.hname .up,.hname .hus{animation-range:cover 108svh cover 132svh}.hport{animation-range:cover 100svh cover 138svh}.hrest{animation-range:cover 140svh cover 162svh}.hbg,.hni{animation-range:cover 105svh cover 140svh}.hgw{animation-range:cover 140svh cover 162svh}.hloc{padding-bottom:max(24px,calc(env(safe-area-inset-bottom) + 18px))}}
 section#focus{padding-top:20svh!important;min-height:130svh;box-sizing:border-box}
 section#focus .rise-a,section#focus .rise-b,section#focus .rise-c{animation-range:cover 92svh cover 99.5svh}
 section#focus#focus{padding-top:calc(40svh - 96px)!important}
@@ -898,6 +898,102 @@ class Component extends DCLogic {
         }
       }
     } catch (e) {}
+    const initHeroSteps = (run, opts) => {
+      // One scroll gesture moves one scene: opening, headline and globe, statement, Go deeper.
+      // After Go deeper the page scrolls normally. Positions are in units of the run (520 screens of 1%).
+      const STOPS = [0, 68, 274, 420], MS = [0, 1200, 1700, 1400];
+      const findBox = () => { let e = run.parentElement; while (e && e !== document.body && e !== document.documentElement) { const o = getComputedStyle(e).overflowY; if ((o === 'auto' || o === 'scroll') && e.scrollHeight > e.clientHeight + 2) return e; e = e.parentElement; } return null; };
+      let box = findBox(), idx = 0, anim = 0, moving = false, hold = false, quiet = 0, last = 0, lastD = 0, sum = 0, sumT = 0, prevY = 0, settle = 0, touchY = null, touchDone = false, alive = true, user = false, on = false;
+      const el = () => box || document.scrollingElement || document.documentElement;
+      const view = () => (box ? box.clientHeight : window.innerHeight);
+      const y = () => el().scrollTop;
+      const put = (v) => { const t = el(); try { t.scrollTo({ top: v, behavior: 'instant' }); } catch (e) { t.scrollTop = v; } };
+      const top = () => run.getBoundingClientRect().top + y() - (box ? box.getBoundingClientRect().top : 0);
+      const unit = () => run.offsetHeight / 520;
+      const at = (i) => Math.round(top() + STOPS[i] * unit());
+      const LASTI = STOPS.length - 1;
+      const zoomed = () => !!(window.visualViewport && window.visualViewport.scale > 1.05); // pinch zoom: leave panning alone
+      const active = () => { const h = view(); return alive && !zoomed() && h > 200 && h < 2400 && run.offsetHeight > h * 4 && !(opts.blocked && opts.blocked()); };
+      const inside = () => y() < at(LASTI) - 2;
+      const near = () => { let b = 0, d = 1e9; const c = y(); STOPS.forEach((s, i) => { const q = Math.abs(at(i) - c); if (q < d) { d = q; b = i; } }); return { i: b, d }; };
+      const release = () => { clearTimeout(quiet); quiet = setTimeout(() => { hold = false; sum = 0; }, 140); };
+      const go = (i) => {
+        i = Math.max(0, Math.min(LASTI, i));
+        const from = y(), to = at(i), ms = Math.max(500, MS[Math.max(1, Math.max(i, idx))] * Math.min(1, Math.abs(to - from) / (Math.abs(at(Math.max(1, i)) - at(Math.max(1, i) - 1)) || 1)));
+        idx = i; if (Math.abs(to - from) < 1) { prevY = y(); return; }
+        cancelAnimationFrame(anim); moving = true; hold = true; const t0 = performance.now();
+        const step = (n) => {
+          if (!alive) return;
+          const t = Math.min(1, (n - t0) / ms), k = t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2, s = t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+          put(from + (to - from) * (k * .35 + s * .65));
+          if (t < 1) anim = requestAnimationFrame(step); else { put(at(i)); moving = false; prevY = y(); release(); }
+        };
+        anim = requestAnimationFrame(step);
+      };
+      const stepBy = (dir) => { const n = near(), c = y(); let i = n.i; if (n.d > 3) { i = dir > 0 ? STOPS.findIndex((s, k) => at(k) > c + 3) : LASTI - [...STOPS].reverse().findIndex((s, k) => at(LASTI - k) < c - 3); go(i); } else go(i + dir); };
+      const wheel = (e) => {
+        user = true;
+        if (e.ctrlKey || e.metaKey || !active() || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+        const d = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? view() : 1), now = performance.now(), gap = now - last; last = now;
+        const fresh = gap > 140 || (Math.abs(d) > 24 && Math.abs(d) > lastD * 1.8); lastD = Math.abs(d);
+        if (moving) { e.preventDefault(); return; }
+        if (hold) { if (fresh) { hold = false; clearTimeout(quiet); } else { e.preventDefault(); release(); return; } }
+        if (!inside()) {
+          if (d < 0 && y() + d <= at(LASTI) + 1) { // back up to Go deeper: stop there first
+            e.preventDefault();
+            if (y() > at(LASTI) + 2) { put(at(LASTI)); idx = LASTI; prevY = y(); hold = true; release(); } else if (fresh || gap > 140) go(LASTI - 1); else { hold = true; release(); }
+          }
+          return;
+        }
+        e.preventDefault(); if (now - sumT > 220) sum = 0; sumT = now; sum += d;
+        if (Math.abs(sum) >= 10) { const dir = sum > 0 ? 1 : -1; sum = 0; stepBy(dir); }
+      };
+      const key = (e) => {
+        user = /^(Arrow|Page)/.test(e.key) || e.key === ' ';
+        if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || !active()) return;
+        const t = e.target; if (t && (/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || t.isContentEditable)) return;
+        const sp = e.key === ' '; if (sp && t && /^(BUTTON|A|SUMMARY)$/.test(t.tagName)) return;
+        const dn = e.key === 'ArrowDown' || e.key === 'PageDown' || (sp && !e.shiftKey), up = e.key === 'ArrowUp' || e.key === 'PageUp' || (sp && e.shiftKey);
+        if (!dn && !up) return;
+        const c = y(), L = at(LASTI);
+        if (dn && c >= L - 2) { if (moving) e.preventDefault(); return; }
+        if (up && c > L + 2) return;
+        e.preventDefault(); if (!moving) stepBy(dn ? 1 : -1);
+      };
+      const ts = (e) => { user = true; touchY = e.touches.length === 1 ? e.touches[0].clientY : null; touchDone = y() > at(LASTI) + 2; }; // a swipe that starts below the hero only returns to Go deeper
+      const tm = (e) => {
+        if (touchY == null || e.touches.length !== 1 || !active()) return;
+        const d = touchY - e.touches[0].clientY, c = y(), L = at(LASTI);
+        if (c > L + 2 || (c >= L - 2 && d > 0 && !touchDone && !moving)) return;
+        if (e.cancelable) e.preventDefault();
+        if (!touchDone && !moving && Math.abs(d) > 28) { touchDone = true; stepBy(d > 0 ? 1 : -1); }
+      };
+      const te = () => { touchY = null; };
+      const rest = () => { if (moving || touchY != null || !active()) return; const n = near(); if (inside()) { if (n.d > 3) go(n.i); else idx = n.i; } };
+      const scr = () => {
+        if (moving) return; const c = y(), L = at(LASTI);
+        if (active() && prevY > L + 2 && c < L - 2 && prevY - c < view() && user) { put(L); idx = LASTI; hold = true; release(); }
+        prevY = y(); clearTimeout(settle); settle = setTimeout(rest, 180);
+      };
+      const size = () => { box = findBox(); if (active() && y() < at(LASTI) + 2 && !moving) { put(at(idx)); prevY = y(); } };
+      const o = { passive: false };
+      // A click (nav link, search result) is a jump, so it is never stopped at Go deeper.
+      const click = () => { user = false; };
+      // The two blocking listeners exist only while the hero is on screen, so the rest of the page scrolls natively.
+      const listen = (v) => { if (v === on) return; on = v; const f = v ? 'addEventListener' : 'removeEventListener'; window[f]('wheel', wheel, o); window[f]('touchmove', tm, o); };
+      const io = new IntersectionObserver((es) => listen(es[es.length - 1].isIntersecting)); io.observe(run);
+      window.addEventListener('keydown', key); window.addEventListener('touchstart', ts, { passive: true }); window.addEventListener('touchend', te); window.addEventListener('touchcancel', te); document.addEventListener('click', click, true);
+      window.addEventListener('scroll', scr, { passive: true, capture: true }); window.addEventListener('resize', size);
+      const n0 = near(); idx = n0.i; prevY = y();
+      return { go, state: () => ({ idx, moving, hold, y: y(), stops: STOPS.map((s, i) => at(i)) }), destroy() { alive = false; cancelAnimationFrame(anim); clearTimeout(quiet); clearTimeout(settle); io.disconnect(); listen(false); document.removeEventListener('click', click, true); window.removeEventListener('keydown', key); window.removeEventListener('touchstart', ts); window.removeEventListener('touchend', te); window.removeEventListener('touchcancel', te); window.removeEventListener('scroll', scr, true); window.removeEventListener('resize', size); } };
+    };
+    try {
+      const still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const run = document.querySelector('.hrun');
+      if (run && !still && window.CSS && CSS.supports && CSS.supports('animation-timeline: view()') && !this._steps) {
+        this._steps = initHeroSteps(run, { blocked: () => { const q = this.state || {}; return !!(q.search || q.contact); } });
+      }
+    } catch (e) {}
     // Latch: once a section's text has fully faded in it stays visible until the section is scrolled completely off the bottom of the screen.
     try {
       const rm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -928,7 +1024,7 @@ class Component extends DCLogic {
       }
     } catch (e) {}
   }
-  componentWillUnmount() { try { if (this._gio) this._gio.disconnect(); } catch (e) {} window.removeEventListener('keydown', this._kd); try { if (this._latch) { window.removeEventListener('scroll', this._latch, true); window.removeEventListener('resize', this._latch); } if (this._probe && this._probe.remove) this._probe.remove(); } catch (e) {} try { if (this._mq && this._mq.removeEventListener) this._mq.removeEventListener('change', this._mqf); } catch (e) {} }
+  componentWillUnmount() { try { if (this._gio) this._gio.disconnect(); if (this._steps) this._steps.destroy(); this._steps = null; } catch (e) {} window.removeEventListener('keydown', this._kd); try { if (this._latch) { window.removeEventListener('scroll', this._latch, true); window.removeEventListener('resize', this._latch); } if (this._probe && this._probe.remove) this._probe.remove(); } catch (e) {} try { if (this._mq && this._mq.removeEventListener) this._mq.removeEventListener('change', this._mqf); } catch (e) {} }
   componentDidUpdate(pp, ps) {
     const s = this.state || {};
     const was = !!(ps && (ps.search || ps.contact)), now = !!(s.search || s.contact);

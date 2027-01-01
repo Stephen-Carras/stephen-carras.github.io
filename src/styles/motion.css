@@ -302,8 +302,10 @@
    fades up and out, the stage fades to the page background
    and the statement fades in. Then the statement fades out (cover 395 to 425vh) and
    the "Go deeper." scene (.hgo, two pills) fades in, centred (cover 425 to 465vh);
-   #learn (.lanchor, 380vh down the run) lands past that, with both pills showing,
-   while the stage is still pinned (it unpins at 420vh of scroll). All ranges are on
+   #learn (.lanchor, 420vh down the run) lands past that, with both pills showing,
+   on the last point where the stage is still pinned. That is also the last scene of
+   the step-by-step scrolling (scripts/hero-steps.ts), which reads its positions from
+   the run's height: 520 must stay in step with the script. All ranges are on
    the --hero view timeline. Reduced motion and browsers without scroll-driven
    animations get the static layout: globe hero with the "Stephen Carras" label, then
    the statement band, then the pills under it.
@@ -531,7 +533,7 @@
     .lanchor {
       position: absolute;
       left: 0;
-      top: 380vh;
+      top: 420vh;
       width: 1px;
       height: 1px;
     }
@@ -541,7 +543,7 @@
        Desktop keeps the vh values above. */
     @media (max-width: 640px), (hover: none) and (pointer: coarse) {
       .hrun { height: 520svh; }
-      .lanchor { top: 380svh; }
+      .lanchor { top: 420svh; }
       .hgo { animation-range: cover 425svh cover 465svh; }
       .hstage { height: 100svh; }
       .hcopy,
@@ -579,7 +581,7 @@
          its top to 320svh) and sets .go-io on the header once it is running, and
          .go-on while the zone is fully above the screen. Then the statement fades
          out and the pills fade and rise in with short transitions. Off, the pills
-         are hidden and take no taps. #learn (380svh) is past the zone, so it lands
+         are hidden and take no taps. #learn (420svh) is past the zone, so it lands
          with both pills showing. Without the script (no JS or no
          IntersectionObserver) the scroll-timeline version above still runs. */
       .hgo-zone {
