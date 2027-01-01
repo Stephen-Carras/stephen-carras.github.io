@@ -295,10 +295,11 @@
    it opens on the page background with a 2x portrait and "stephen-carras_" centred;
    both travel up into
    place while the name morphs into "Stephen Carras" (s/c to S/C, hyphen to a space,
-   cursor out) and turns white as the black layer (.hbg) fades in; then .hrest (headline,
-   subline, location) and the globe (.hgw) fade in. The globe waits until the black is
-   fully in (cover 140vh): the video is a black square, so over a half-faded black its
-   edge would show in light mode. After that, 75vh later than before: the copy
+   cursor out) and takes its hero color as the hero background (.hbg: white or
+   black by theme, --hvbg) fades in; then .hrest (headline,
+   subline, location) and the globe (.hgw) fade in. The globe waits until that
+   background is fully in (cover 140vh): the video is an opaque square of the same
+   color, so over a half-faded background its edge could show. After that, 75vh later than before: the copy
    fades up and out, the stage fades to the page background
    and the statement fades in. Then the statement fades out (cover 395 to 425vh) and
    the "Go deeper." scene (.hgo, two pills) fades in, centred (cover 425 to 465vh);
@@ -342,7 +343,7 @@
     }
 
     /* Intro: portrait and name travel up from the centre (ease), the letters morph
-       (linear), the black and the name colour follow, then the rest fades in. */
+       (linear), the background and the name colour follow, then the rest fades in. */
     .hname {
       animation-name: hnameup;
       animation-timing-function: ease;
@@ -382,7 +383,7 @@
       animation-timeline: --hero;
       animation-range: cover 105vh cover 140vh;
     }
-    /* After the black, never with it (see the note at the top of this block). */
+    /* After the background, never with it (see the note at the top of this block). */
     .hgw { animation-range: cover 140vh cover 162vh; }
     .hni {
       animation-name: hncol;
@@ -401,7 +402,7 @@
     }
     @keyframes hncol {
       from { color: var(--t0); text-shadow: 0 1px 14px rgba(0, 0, 0, 0); }
-      to { color: rgba(255, 255, 255, 0.95); text-shadow: 0 1px 14px rgba(0, 0, 0, 0.4); }
+      to { color: var(--hvn); text-shadow: 0 1px 14px var(--hvsh); }
     }
     @keyframes hmin {
       from { opacity: 0; }
@@ -564,7 +565,7 @@
 
       /* When the browser bar slides away the screen is 100lvh tall but the stage stays
          100svh, so only the background layers reach down the extra (lvh - svh): the
-         black and the cover that fades it out. The copy, globe, portrait
+         hero background and the cover that fades it out. The copy, globe, portrait
          and statement keep the svh stage and do not move. The run clips the overhang
          at its end so nothing reaches into Results. */
       @supports (height: 100lvh) {

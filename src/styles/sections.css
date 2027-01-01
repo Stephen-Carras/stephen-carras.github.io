@@ -192,8 +192,9 @@ details:not([open]) > summary.aboutrole .ab-o {
 
 /* ---- Hero ---------------------------------------------------------------
    Static layout (also the fallback for reduced motion and browsers without
-   scroll-driven animations): a full-height hero on pure black, then the statement band
-   on the page background. The scroll choreography lives in motion.css.
+   scroll-driven animations): a full-height hero in the theme's colors (--hv*,
+   global.css: white page or pure black), then the statement band on the
+   page background. The scroll choreography lives in motion.css.
    .hbox is a flex column: the copy and the location lines keep their own height and the
    globe (.hgw) takes what is left between them, so it never covers text. */
 .hero {
@@ -208,12 +209,12 @@ details:not([open]) > summary.aboutrole .ab-o {
   align-items: center;
   overflow: hidden;
   isolation: isolate;
-  background: #000000;
+  background: var(--hvbg);
 }
 .hbg {
   position: absolute;
   inset: 0;
-  background: #000000;
+  background: var(--hvbg);
 }
 .hcopy {
   position: relative;
@@ -232,7 +233,7 @@ details:not([open]) > summary.aboutrole .ab-o {
   display: flex;
   flex-direction: column;
   align-items: center;
-  color: #ffffff;
+  color: var(--hvt);
 }
 /* svh (the visible screen with toolbars showing), the same unit as the hero stage, so
    the intro's centring formulas (motion.css) line up with what is on screen. In its own
@@ -252,7 +253,11 @@ details:not([open]) > summary.aboutrole .ab-o {
 }
 /* The globe. The sphere fills about 80% of the square video, so at 115% of the box
    height it is about 92% as tall as the box, and at 124% of the width it just fits the
-   screen: always whole. The video's black margins may run under the text. */
+   screen: always whole. The video's empty margins may run under the text.
+   .hgsq is that square. Its clip-path trims the video's outermost pixels, whose
+   compression noise could show as a faint outline once the light theme inverts them.
+   --hvb recolors the video, its poster and the no-JS image alike, so the theme button
+   never touches playback. */
 .hgw {
   position: relative;
   z-index: 0;
@@ -263,15 +268,21 @@ details:not([open]) > summary.aboutrole .ab-o {
   container-type: size;
   pointer-events: none;
 }
-.hglobe {
+.hgsq {
   position: absolute;
   left: 50%;
   top: 50%;
-  display: block;
   width: min(115cqh, 124cqw);
   height: min(115cqh, 124cqw);
-  object-fit: cover;
   transform: translate(-50%, -50%);
+  clip-path: inset(0.6%);
+}
+.hglobe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: var(--hvb);
 }
 /* .js is set before first paint (public/theme.js). Without it: the <noscript> poster. */
 :root:not(.js) video.hglobe {
@@ -293,11 +304,11 @@ details:not([open]) > summary.aboutrole .ab-o {
   line-height: 1.2;
   font-weight: 600;
   letter-spacing: -0.01em;
-  color: rgba(255, 255, 255, 0.95);
+  color: var(--hvn);
   white-space: nowrap;
 }
 .hni {
-  text-shadow: 0 1px 14px rgba(0, 0, 0, 0.4);
+  text-shadow: 0 1px 14px var(--hvsh);
 }
 .hname .hlc {
   display: inline-grid;
@@ -329,7 +340,7 @@ details:not([open]) > summary.aboutrole .ab-o {
   line-height: 1.04;
   font-weight: 600;
   letter-spacing: -0.035em;
-  color: #ffffff;
+  color: var(--hvt);
 }
 @supports (height: 100svh) {
   .hero-h1 {
@@ -343,7 +354,7 @@ details:not([open]) > summary.aboutrole .ab-o {
   line-height: 1.4;
   font-weight: 500;
   letter-spacing: -0.01em;
-  color: rgba(255, 255, 255, 0.96);
+  color: var(--hvs);
   text-wrap: balance;
 }
 .hloc {
@@ -354,19 +365,19 @@ details:not([open]) > summary.aboutrole .ab-o {
   padding: 0 24px 24px;
   font-size: 15px;
   line-height: 1.5;
-  color: rgba(255, 255, 255, 0.72);
+  color: var(--hvm);
 }
 .hloc a {
-  color: #ffffff;
+  color: var(--hvt);
 }
 .hexp {
   margin-bottom: 6px;
   font-size: clamp(15px, 1.3vw, 17px);
   line-height: 1.5;
-  color: rgba(255, 255, 255, 0.72);
+  color: var(--hvm);
 }
 .hexp span {
-  color: #ffffff;
+  color: var(--hvt);
   font-weight: 500;
 }
 /* Each company stays on one line ("T-Mobile" never splits at its hyphen); the list

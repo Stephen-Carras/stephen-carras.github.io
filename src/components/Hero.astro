@@ -1,12 +1,12 @@
 ---
-// Globe hero on pure black. Layers inside .hstage: .hbox (black layer .hbg, copy, globe
-// .hgw, location lines), .hblank (fades to the page background) and .hafter (the
-// statement). The scroll choreography is CSS only (motion.css, under
+// Globe hero, white or pure black by theme (--hv*, global.css). Layers inside .hstage:
+// .hbox (background layer .hbg, copy, globe .hgw, location lines), .hblank (fades to the
+// page background) and .hafter (the statement). The scroll choreography is CSS only (motion.css, under
 // prefers-reduced-motion: no-preference and @supports (animation-timeline: view())): it
 // opens on the page background with a large portrait and "stephen-carras_", which travel
-// up and morph into the normal "Stephen Carras" label while the black fades in; then
+// up and morph into the normal "Stephen Carras" label while the hero background fades in; then
 // .hrest (headline, subline, location) and the globe fade in. The globe must come after
-// the black: fading together, the video's square edge shows in light mode. Everyone else
+// the background: fading together, the video's square edge could show. Everyone else
 // sees the static layout: the same hero at rest, then the statement band.
 // The globe is a looping video with no autoplay attribute and preload="none":
 // scripts/hero-globe.ts starts and pauses it. Without the script, with reduced motion or
@@ -102,20 +102,23 @@ const go = hero.goDeeper;
           </div>
         </div>
         <div class="hgw">
-          {/* The browser takes the first source that fits, so the phone files come first and
-               H.264 is last for each screen size: it makes the thin map lines soft. The
-               codecs strings are read from the files' own headers (av1C, hvcC); without
-               them a browser can pick a file it cannot play. check:dist checks the order. */}
-          <video class="hglobe" muted loop playsinline preload="none" poster={poster.src} aria-hidden="true" tabindex="-1">
-            <source src={globePhoneHevc} type='video/mp4; codecs="hvc1.2.4.L120.90"' media="(max-width: 640px)" />
-            <source src={globePhoneMp4} type="video/mp4" media="(max-width: 640px)" />
-            <source src={globeWebm} type='video/webm; codecs="av01.0.08M.10"' />
-            <source src={globeHevc} type='video/mp4; codecs="hvc1.2.4.L120.90"' />
-            <source src={globeMp4} type="video/mp4" />
-          </video>
-          {/* Scripting off: browsers force their own controls onto a video, so it is
-               hidden (sections.css) and the poster shows as a plain image. */}
-          <noscript><img class="hglobe" src={poster.src} alt="" width="1440" height="1440" /></noscript>
+          {/* One video for both themes: in light mode .hglobe has a CSS filter (--hvb). */}
+          <div class="hgsq">
+            {/* The browser takes the first source that fits, so the phone files come first and
+                 H.264 is last for each screen size: it makes the thin map lines soft. The
+                 codecs strings are read from the files' own headers (av1C, hvcC); without
+                 them a browser can pick a file it cannot play. check:dist checks the order. */}
+            <video class="hglobe" muted loop playsinline preload="none" poster={poster.src} aria-hidden="true" tabindex="-1">
+              <source src={globePhoneHevc} type='video/mp4; codecs="hvc1.2.4.L120.90"' media="(max-width: 640px)" />
+              <source src={globePhoneMp4} type="video/mp4" media="(max-width: 640px)" />
+              <source src={globeWebm} type='video/webm; codecs="av01.0.08M.10"' />
+              <source src={globeHevc} type='video/mp4; codecs="hvc1.2.4.L120.90"' />
+              <source src={globeMp4} type="video/mp4" />
+            </video>
+            {/* Scripting off: browsers force their own controls onto a video, so it is
+                 hidden (sections.css) and the poster shows as a plain image. */}
+            <noscript><img class="hglobe" src={poster.src} alt="" width="1440" height="1440" /></noscript>
+          </div>
           <p class="sr-only">{hero.globe.description}</p>
         </div>
         <div class="hloc">
